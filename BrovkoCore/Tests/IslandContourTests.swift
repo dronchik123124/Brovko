@@ -32,8 +32,23 @@ struct IslandContourTests {
     }
 
     @Test func restingNotchStaysInsideTheHardware() {
-        let box = IslandContour(left: -92.5, right: 92.5, bottom: 32, topRadius: 0, bottomRadius: 12).path().boundingBoxOfPath
-        #expect(box == CGRect(x: -92.5, y: 0, width: 185, height: 32))
+        // The outline macOS itself keeps for the 14 inch display, left half, from the top edge down
+        let hardware = CGMutablePath()
+        hardware.move(to: CGPoint(x: -6.81, y: 0))
+        hardware.addCurve(to: CGPoint(x: 0, y: 6.81), control1: CGPoint(x: -1.53, y: 0), control2: CGPoint(x: 0, y: 1.53))
+        hardware.addLine(to: CGPoint(x: 0, y: 17.56))
+        hardware.addCurve(to: CGPoint(x: 3.02, y: 28.98), control1: CGPoint(x: 0, y: 22.12), control2: CGPoint(x: -0.2, y: 25.76))
+        hardware.addCurve(to: CGPoint(x: 14.44, y: 32), control1: CGPoint(x: 6.24, y: 32.2), control2: CGPoint(x: 9.88, y: 32))
+        hardware.addLine(to: CGPoint(x: 92.5, y: 32))
+        hardware.addLine(to: CGPoint(x: 92.5, y: 0))
+        hardware.closeSubpath()
+        let ours = IslandLayoutTests.layout([]).contour.path()
+        for x in stride(from: CGFloat(-9), to: 92, by: 0.25) {
+            for y in stride(from: CGFloat(0.25), to: 34, by: 0.25) where ours.contains(CGPoint(x: x - 92.5, y: y)) {
+                let isCovered = hardware.contains(CGPoint(x: x, y: y)) || hardware.contains(CGPoint(x: x + 0.15, y: y - 0.15))
+                #expect(isCovered, "visible at \(x), \(y)")
+            }
+        }
     }
 
     @Test func capsuleHasRoundEnds() {

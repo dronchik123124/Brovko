@@ -20,11 +20,13 @@ struct NotchGeometryTests {
         #expect(geometry.gap == 0)
     }
 
-    @Test func notchThatIsNotInTheMiddleMovesTheIsland() {
+    @Test func islandStaysInTheMiddleWhenTheReportedGapIsShifted() {
         var screen = Self.builtIn
-        screen.leftOfNotch?.size.width = 653.5
-        #expect(NotchGeometry(screen: screen).anchor.x == 751)
-        #expect(NotchGeometry(screen: screen).restSize.width == 195)
+        screen.leftOfNotch?.size.width = 665
+        screen.rightOfNotch?.origin.x = 850
+        let geometry = NotchGeometry(screen: screen)
+        #expect(geometry.anchor.x == 756)
+        #expect(geometry.restSize.width == 185)
     }
 
     @Test func tuningIsAddedAndCannotMakeTheNotchVanish() {
@@ -55,12 +57,22 @@ struct NotchGeometryTests {
         #expect(NotchGeometry(screen: Self.builtIn, forceDrawnNotch: true) == NotchGeometry(screen: Self.builtIn))
     }
 
+    /// Numbers other developers measured on a Mac17,13.
+    static let systemIsland = ScreenMetrics(
+        frame: CGRect(x: 0, y: 0, width: 1512, height: 993),
+        topInset: 40,
+        leftOfNotch: CGRect(x: 0, y: 953, width: 726.5, height: 40),
+        rightOfNotch: CGRect(x: 785.5, y: 953, width: 726.5, height: 40),
+        menuBarHeight: 40
+    )
+
     @Test func screenWithASystemIslandGetsACapsuleBelowTheCamera() {
-        var screen = Self.builtIn
-        screen.hasSystemIsland = true
-        let geometry = NotchGeometry(screen: screen, forceDrawnNotch: true)
+        #expect(Self.systemIsland.hasSystemIsland)
+        #expect(!Self.builtIn.hasSystemIsland)
+        #expect(!Self.external.hasSystemIsland)
+        let geometry = NotchGeometry(screen: Self.systemIsland, forceDrawnNotch: true)
         #expect(geometry.style == .capsule)
-        #expect(geometry.gap > 32)
+        #expect(geometry.gap > 40)
     }
 
     @Test func windowTouchesTheTopEdgeOnWholePixels() {

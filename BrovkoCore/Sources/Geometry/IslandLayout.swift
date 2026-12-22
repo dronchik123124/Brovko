@@ -19,7 +19,8 @@ public struct IslandLayout: Equatable, Sendable {
     static let peekWidth: CGFloat = 270
     static let capsuleMiddle: CGFloat = 46
     static let cardRadius: CGFloat = 30
-    static let restingRadius: CGFloat = 11
+    /// A touch inside the outline of the hardware, whose corners measure 5 and 10.25 points.
+    static let restingRadii = (top: CGFloat(4.5), bottom: CGFloat(10.6))
 
     /// Room for the largest card with its overshoot and shadow.
     public static let canvas = CGSize(width: 620, height: 320)
@@ -37,17 +38,17 @@ public struct IslandLayout: Equatable, Sendable {
         switch state.phase {
         case .hidden, .hover:
             width = rest.width
-            topRadius = state.phase == .hover ? 5 : 0
-            bottomRadius = Self.restingRadius
+            topRadius = state.phase == .hover ? 6 : Self.restingRadii.top
+            bottomRadius = state.phase == .hover ? 12 : Self.restingRadii.bottom
             content = .none
         case .compact:
             width = middle + 2 * maximumWing
-            topRadius = 6
+            topRadius = 7
             bottomRadius = 13
             content = .compact
         case .hud:
             width = middle + 2 * Self.hudWing
-            topRadius = 6
+            topRadius = 7
             bottomRadius = 14
             content = .overlay
         case .peek:

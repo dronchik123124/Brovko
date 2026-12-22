@@ -25,7 +25,8 @@ struct IslandLayoutTests {
     @Test func restingIslandIsExactlyTheNotch() {
         let layout = Self.layout([])
         #expect(layout.contour.body == CGRect(x: -92.5, y: 0, width: 185, height: 32))
-        #expect(layout.contour.topRadius == 0)
+        #expect(layout.contour.topRadius < 5)
+        #expect(layout.contour.bottomRadius > 10.25)
         #expect(layout.lift == 0)
         #expect(layout.content == .none)
     }

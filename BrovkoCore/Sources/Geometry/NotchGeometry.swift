@@ -9,8 +9,6 @@ public struct ScreenMetrics: Equatable, Sendable {
     public var rightOfNotch: CGRect?
     public var menuBarHeight: CGFloat
     public var scale: CGFloat
-    /// The newest MacBook Pro draws its own island around the camera, and no public API tells it from a notch.
-    public var hasSystemIsland: Bool
 
     public init(
         frame: CGRect,
@@ -18,8 +16,7 @@ public struct ScreenMetrics: Equatable, Sendable {
         leftOfNotch: CGRect? = nil,
         rightOfNotch: CGRect? = nil,
         menuBarHeight: CGFloat = 24,
-        scale: CGFloat = 2,
-        hasSystemIsland: Bool = false
+        scale: CGFloat = 2
     ) {
         self.frame = frame
         self.topInset = topInset
@@ -27,7 +24,19 @@ public struct ScreenMetrics: Equatable, Sendable {
         self.rightOfNotch = rightOfNotch
         self.menuBarHeight = menuBarHeight
         self.scale = scale
-        self.hasSystemIsland = hasSystemIsland
+    }
+
+    /// The gap in the menu bar that macOS keeps for the camera.
+    public var cameraHousing: CGRect? {
+        guard topInset > 0, let left = leftOfNotch, let right = rightOfNotch, right.minX > left.maxX else { return nil }
+        return CGRect(x: left.maxX, y: frame.maxY - topInset, width: right.minX - left.maxX, height: topInset)
+    }
+
+    /// The newest MacBook Pro has a real island around the camera, and macOS draws its own activities there.
+    /// No API tells it from a notch, but its gap is about 1.5 times wider than tall, while a notch is over 5 times.
+    public var hasSystemIsland: Bool {
+        guard let cameraHousing else { return false }
+        return cameraHousing.width < cameraHousing.height * 3
     }
 }
 
@@ -68,15 +77,12 @@ public struct NotchGeometry: Equatable, Sendable {
     static let capsuleGap: CGFloat = 6
 
     public init(screen: ScreenMetrics, tuning: NotchTuning = NotchTuning(), forceDrawnNotch: Bool = false) {
-        let top = screen.frame.maxY
-        var middle = screen.frame.midX
         var size: CGSize
         scale = screen.scale
 
-        if let notch = Self.hardwareNotch(of: screen), !screen.hasSystemIsland {
+        if let notch = screen.cameraHousing, !screen.hasSystemIsland {
             style = .notch
             size = notch.size
-            middle = notch.midX
             gap = 0
         } else if forceDrawnNotch, !screen.hasSystemIsland {
             style = .drawnNotch
@@ -91,14 +97,8 @@ public struct NotchGeometry: Equatable, Sendable {
         size.width = max(size.width + tuning.width, 40)
         size.height = max(size.height + tuning.height, 16)
         restSize = size
-        anchor = CGPoint(x: middle, y: top)
-    }
-
-    public static func hardwareNotch(of screen: ScreenMetrics) -> CGRect? {
-        guard screen.topInset > 0, let left = screen.leftOfNotch, let right = screen.rightOfNotch else { return nil }
-        let width = right.minX - left.maxX
-        guard width > 0 else { return nil }
-        return CGRect(x: left.maxX, y: screen.frame.maxY - screen.topInset, width: width, height: screen.topInset)
+        // The camera is always in the middle. Some macOS versions report the areas beside it a little off.
+        anchor = CGPoint(x: screen.frame.midX, y: screen.frame.maxY)
     }
 
     /// A window of a constant size around the island, aligned to whole pixels so the shape stays sharp.
