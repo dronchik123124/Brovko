@@ -102,10 +102,89 @@ struct LevelKeeperTests {
 
     @Test mutating func aHeldKeyFindsADeafDeviceWithinASecond() {
         for _ in 0..<14 {
-            press(up: true, isFine: true, reading: 0.5, after: 0.083)
+            press(up: true, reading: 0.5, after: 0.083)
             keeper.answered(0.5)
         }
         #expect(!keeper.isObeyed)
+    }
+
+    /// What was asked for reaches the end long before the patience does.
+    @Test(arguments: [(0.8, true), (0.2, false), (0.95, false)])
+    mutating func aDeafDeviceNearTheEndIsFoundToo(stuck: Double, up: Bool) {
+        for _ in 0..<6 {
+            press(up: up, reading: stuck)
+            keeper.answered(stuck)
+        }
+        #expect(!keeper.isObeyed)
+    }
+
+    @Test(arguments: [4.0, 5, 10, 15])
+    mutating func fineStepsNeedMorePatience(levels: Double) {
+        var actual = 0.0
+        for _ in 0..<64 {
+            actual = (press(up: true, isFine: true, reading: actual, after: 0.3).level * levels).rounded() / levels
+            keeper.answered(actual)
+        }
+        #expect(actual == 1)
+        #expect(keeper.isObeyed)
+    }
+
+    @Test mutating func aDeviceThatHasNotAnsweredIsNotDeaf() {
+        for _ in 0..<20 { press(up: true, reading: 0.3, after: 0.083) }
+        #expect(keeper.isObeyed)
+    }
+
+    @Test mutating func goingBackAndForthIsNotDisobedience() {
+        for count in 0..<20 {
+            press(up: count.isMultiple(of: 2), reading: 0.5)
+            keeper.answered(0.5)
+        }
+        #expect(keeper.isObeyed)
+    }
+
+    @Test mutating func afterGivingUpOnlyTheDeviceIsBelieved() {
+        for _ in 0..<5 {
+            press(up: true, reading: 0.5)
+            keeper.answered(0.5)
+        }
+        #expect(keeper.level(for: 0.5, at: time) == 0.5)
+    }
+
+    @Test mutating func aLateAnswerReplacesTheFirstOne() {
+        press(up: true, reading: 0.5)
+        keeper.answered(0.5)
+        keeper.noticed(0.55, at: time + 0.2)
+        #expect(keeper.level(for: 0.55, at: time + 60) == 0.5625)
+        // A minute later somebody goes back to where it was
+        keeper.noticed(0.5, at: time + 60)
+        #expect(keeper.level(for: 0.5, at: time + 60) == 0.5)
+        #expect(press(up: true, reading: 0.5, after: 61).level == 0.5625)
+    }
+
+    @Test mutating func aChangeByOthersRightAfterThePressDoesNotCountAsTheAnswer() {
+        press(up: true, reading: 0.5)
+        keeper.answered(0.5)
+        keeper.noticed(0.9, at: time + 0.1)
+        #expect(keeper.level(for: 0.9, at: time + 1) == 0.9)
+        #expect(keeper.level(for: 0.5, at: time + 1) == 0.5)
+    }
+
+    @Test mutating func aLateDeviceWithItsOwnStepsLosesNoPress() {
+        var actual = 0.0
+        for count in 1...16 {
+            let step = press(up: true, reading: actual)
+            #expect(step.level == Double(count) / 16)
+            keeper.answered(actual)
+            actual = (step.level * 15).rounded() / 15
+            keeper.noticed(actual, at: time + 0.2)
+        }
+    }
+
+    @Test mutating func aReadingCloseToTheRequestIsTheRequest() {
+        press(up: true, reading: 0.5)
+        keeper.answered(0.5)
+        #expect(keeper.level(for: 0.567, at: time + 5) == 0.5625)
+        #expect(keeper.level(for: 0.58, at: time + 5) == 0.58)
     }
 
     @Test mutating func pressingAtTheEndIsNotDisobedience() {
