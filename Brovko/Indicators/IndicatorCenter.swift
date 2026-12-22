@@ -120,7 +120,7 @@ final class IndicatorCenter {
     private func keyboardChanged() {
         guard let keyboard else { return }
         present(keyboardIndicator.changed(
-            to: keyboard.level, isAutomatic: keyboard.isAutomatic, isDimmed: keyboard.isDimmed, at: now
+            to: keyboard.level, isAutomatic: keyboard.isAutomatic, isDimmed: keyboard.isDimmed, isSuppressed: keyboard.isSuppressed, at: now
         ))
     }
 

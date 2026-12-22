@@ -208,8 +208,8 @@ struct LightIndicatorTests {
 struct KeyboardLightIndicatorTests {
     var indicator = KeyboardLightIndicator()
 
-    private mutating func change(_ level: Double, isAutomatic: Bool = false, isDimmed: Bool = false, at time: Double) -> HUD? {
-        indicator.changed(to: level, isAutomatic: isAutomatic, isDimmed: isDimmed, at: time)
+    private mutating func change(_ level: Double, isAutomatic: Bool = false, isDimmed: Bool = false, isSuppressed: Bool = false, at time: Double) -> HUD? {
+        indicator.changed(to: level, isAutomatic: isAutomatic, isDimmed: isDimmed, isSuppressed: isSuppressed, at: time)
     }
 
     @Test mutating func aChangeIsShownAndTheFirstReadingIsNot() {
@@ -228,6 +228,14 @@ struct KeyboardLightIndicatorTests {
         _ = change(0.5, at: 0)
         #expect(change(0, isDimmed: true, at: 1) == nil)
         #expect(change(0.5, at: 2) == nil)
+    }
+
+    @Test mutating func aClosedLidIsNotAChangeButTheLastStepIs() {
+        _ = change(0.5, at: 0)
+        #expect(change(0, isSuppressed: true, at: 1) == nil)
+        #expect(change(0.5, at: 2) == nil)
+        _ = change(0.0625, at: 3)
+        #expect(change(0, isSuppressed: true, at: 4) == HUD(kind: .keyboardLight, level: 0))
     }
 
     @Test mutating func itIsQuietRightAfterTheLaunch() {
