@@ -163,7 +163,7 @@ final class MediaKeyTap: Sendable {
         // Closing the tap brings us here too
         guard state.withLock({ $0.ending == nil }) else { return }
         // There is time to ask properly: until the tap works again, macOS does not wait for us
-        guard KeyAccess.ask() == .granted else { return stop(.accessLost) }
+        guard KeyAccess.isGrantedNow() else { return stop(.accessLost) }
         let now = ContinuousClock.now
         stalls = stalls.filter { now - $0 < Self.stallMemory } + [now]
         guard stalls.count <= Self.maximumStalls else { return stop(.tooSlow) }

@@ -40,8 +40,9 @@ final class MediaKeys {
     private func lookAgain() {
         if let watcher { return watcher.look() }
         Task {
-            let access = await Task.detached { KeyAccess.ask() }.value
-            if watcher == nil { self.access = access }
+            let isGranted = await Task.detached { KeyAccess.isGrantedNow() }.value
+            guard watcher == nil else { return }
+            if isGranted { access = .granted } else if access == .granted { access = .missing }
         }
     }
 
@@ -53,8 +54,9 @@ final class MediaKeys {
             isFailed = false
             isAccessFresh = false
             sight = SightWatcher { [weak self] _ in self?.update() }
-            let watcher = KeyAccessWatcher { [tap] in
+            let watcher = KeyAccessWatcher { [weak self, tap] in
                 tap.withLock(\.self)?.stop(.accessLost)
+                DispatchQueue.main.async { self?.accessDoubted() }
             } answered: { [weak self] access in
                 DispatchQueue.main.async { self?.accessAnswered(access) }
             }
@@ -80,6 +82,12 @@ final class MediaKeys {
     /// Once more after macOS refused.
     func retry() {
         isFailed = false
+        update()
+    }
+
+    /// An answer from before the change may still have been on its way, and a tap started since then.
+    private func accessDoubted() {
+        isAccessFresh = false
         update()
     }
 

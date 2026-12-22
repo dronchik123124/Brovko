@@ -4,7 +4,7 @@ import IOKit.hidsystem
 import notify
 
 /// The permission to take keys. macOS keeps it in the same list as the control of other apps.
-enum KeyAccess: Int32, Sendable {
+enum KeyAccess: Sendable {
     case granted
     /// macOS 27.3 can let an app control other apps and still keep the keys away from it.
     case partial
@@ -14,35 +14,44 @@ enum KeyAccess: Int32, Sendable {
     private static let patience = DispatchTimeInterval.seconds(3)
 
     /// The first answer this process got. macOS repeats it until the process ends, even after the permission is gone.
-    /// Never shows a question.
+    /// Does not know `partial`: a question about that would put the app into the list before anybody wanted it there.
     static var remembered: KeyAccess {
-        if IOHIDCheckAccess(kIOHIDRequestTypePostEvent) == kIOHIDAccessTypeGranted { return .granted }
+        IOHIDCheckAccess(kIOHIDRequestTypePostEvent) == kIOHIDAccessTypeGranted ? .granted : .missing
+    }
+
+    /// How things are right now. Takes about a tenth of a second, so not for the main thread.
+    static func ask() -> KeyAccess {
+        if isGrantedNow() { return .granted }
         // Older versions have no such half
         guard #available(macOS 27.3, *) else { return .missing }
+        // Without permission the first call in every process counts as a change of the permissions and wakes up
+        // the watcher. That is why it is made here and never in the copy.
         return AXIsProcessTrusted() ? .partial : .missing
     }
 
-    /// How things are right now. A second copy of the app asks for us, because a new process remembers nothing,
-    /// and macOS answers it as if it was this one. Takes about a tenth of a second, so not for the main thread.
-    static func ask() -> KeyAccess {
+    /// The same without `partial`, and without a trace in the list of macOS.
+    /// A second copy of the app asks for us, because a new process remembers nothing,
+    /// and macOS answers it as if it was this one.
+    /// - Returns: false also when there is no answer, because then it is safer to leave the keys alone.
+    static func isGrantedNow() -> Bool {
         let copy = Process(), ended = DispatchSemaphore(value: 0)
         copy.executableURL = Bundle.main.executableURL
         copy.arguments = [question]
         copy.standardOutput = FileHandle.nullDevice
         copy.standardError = FileHandle.nullDevice
         copy.terminationHandler = { _ in ended.signal() }
-        // Without an answer it is safer to leave the keys alone
-        guard (try? copy.run()) != nil else { return .missing }
+        guard (try? copy.run()) != nil else { return false }
         guard ended.wait(timeout: .now() + patience) == .success else {
             copy.terminate()
-            return .missing
+            return false
         }
-        return copy.terminationReason == .exit ? KeyAccess(rawValue: copy.terminationStatus) ?? .missing : .missing
+        return copy.terminationReason == .exit && copy.terminationStatus == EXIT_SUCCESS
     }
 
     /// Ends the process right here when it is only a copy that has to look at the permission.
     static func answerIfAsked() {
-        if CommandLine.arguments.dropFirst().first == question { exit(remembered.rawValue) }
+        guard CommandLine.arguments.dropFirst().first == question else { return }
+        exit(remembered == .granted ? EXIT_SUCCESS : EXIT_FAILURE)
     }
 
     /// Opens the right list on every version of macOS, although the list has three different names.
@@ -67,6 +76,8 @@ final class KeyAccessWatcher: @unchecked Sendable {
     private static let pause = 2.0
     /// How long to look closely after the person was sent to the settings.
     private static let attention = 120.0
+    /// The shortest time between two looks. Every look starts a process, and changes can come in bursts.
+    private static let breath = 1.0
 
     private let queue = DispatchQueue(label: "Brovko.keyAccess", qos: .userInitiated)
     private let alarmed: @Sendable () -> Void
@@ -75,6 +86,8 @@ final class KeyAccessWatcher: @unchecked Sendable {
     private var timer: (any DispatchSourceTimer)?
     private var wasTrusted: Bool?
     private var attentiveUntil = DispatchTime.now()
+    private var lastLook = DispatchTime.now()
+    private var isLookPlanned = false
 
     /// Both are called on the queue of the watcher.
     /// - Parameter alarmed: something about the permissions of some app has changed. Who holds the keys must let go now.
@@ -94,7 +107,7 @@ final class KeyAccessWatcher: @unchecked Sendable {
             timer.resume()
             self.timer = timer
             wasTrusted = AXIsProcessTrusted()
-            answered(KeyAccess.ask())
+            lookNow()
         }
     }
 
@@ -108,9 +121,7 @@ final class KeyAccessWatcher: @unchecked Sendable {
     }
 
     func look() {
-        queue.async { [self] in
-            if timer != nil { answered(KeyAccess.ask()) }
-        }
+        queue.async { [self] in planLook() }
     }
 
     func expectAChange() {
@@ -119,7 +130,22 @@ final class KeyAccessWatcher: @unchecked Sendable {
 
     private func beAlarmed() {
         alarmed()
+        planLook()
+    }
+
+    private func planLook() {
+        guard !isLookPlanned else { return }
+        isLookPlanned = true
+        queue.asyncAfter(deadline: max(.now(), lastLook + Self.breath)) { [weak self] in
+            guard let self else { return }
+            isLookPlanned = false
+            if timer != nil { lookNow() }
+        }
+    }
+
+    private func lookNow() {
         answered(KeyAccess.ask())
+        lastLook = .now()
     }
 
     /// Nobody promises that the notification comes. This costs next to nothing and hears of a change another way.
@@ -129,7 +155,7 @@ final class KeyAccessWatcher: @unchecked Sendable {
             wasTrusted = isTrusted
             beAlarmed()
         } else if DispatchTime.now() < attentiveUntil {
-            answered(KeyAccess.ask())
+            planLook()
         }
     }
 }
