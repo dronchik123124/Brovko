@@ -5,7 +5,9 @@ struct RandomStateTests: IslandStateSuite {
     var state = IslandState()
     var rules = IslandRules()
 
-    @Test mutating func randomEventsNeverLeaveTheIslandStuck() {
+    @Test(arguments: [false, true])
+    mutating func randomEventsNeverLeaveTheIslandStuck(expandOnHover: Bool) {
+        rules.expandOnHover = expandOnHover
         var random = SeededRandom(seed: 21)
         let events: [IslandEvent] = [
             .pointerEntered, .pointerExited, .clicked, .clickedOutside, .escapePressed,
@@ -29,6 +31,7 @@ struct RandomStateTests: IslandStateSuite {
                 #expect(state.overlay == nil || running.contains(.overlay))
                 #expect(state.attention != .calling || running.contains(.calmDown))
                 #expect(state.attention == .none || state.activities.contains(.agentSessions))
+                if expandOnHover, state.isRaised, state.isPointerInside { #expect(running.contains(.openOnHover)) }
             }
             track(send(.paused(false), .concealed(false), .activityEnded(.nowPlaying), .activityEnded(.agentSessions), .pointerExited), in: &running)
             for _ in 0..<10 {

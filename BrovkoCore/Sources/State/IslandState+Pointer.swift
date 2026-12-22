@@ -17,7 +17,10 @@ extension IslandState {
                 }
                 openness = .hovered
                 effects.append(.haptic(.bump))
-                if rules.expandOnHover { effects.append(.startTimer(.openOnHover, rules.openOnHoverDelay)) }
+            }
+            // Also after a quick trip out and back, when the island has not gone down yet
+            if openness == .hovered, rules.expandOnHover {
+                effects.append(.startTimer(.openOnHover, rules.openOnHoverDelay))
             }
             return effects
 

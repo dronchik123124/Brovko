@@ -91,5 +91,13 @@ struct PointerStateTests: IslandStateSuite {
         rules.expandOnHover = true
         #expect(send(.pointerEntered).contains { $0.isTimer(.openOnHover) })
         #expect(send(.pointerExited).contains(.cancelTimer(.openOnHover)))
+        #expect(state.phase == .hover)
+        #expect(send(.pointerEntered).contains { $0.isTimer(.openOnHover) })
+    }
+
+    @Test mutating func pointerThatComesDuringAHoverPreviewStillOpensTheCard() {
+        rules.expandOnHover = true
+        send(.preview(.hover))
+        #expect(send(.pointerEntered).contains { $0.isTimer(.openOnHover) })
     }
 }
