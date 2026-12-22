@@ -1,0 +1,91 @@
+import Foundation
+
+public enum AppLanguage: String, CaseIterable, Codable, Sendable {
+    case system
+    case english = "en"
+    case ukrainian = "uk"
+
+    /// The code of a language the app really has.
+    public func resolved(preferred: [String]) -> String {
+        guard self == .system else { return rawValue }
+        for language in preferred {
+            if language.hasPrefix("uk") { return "uk" }
+            if language.hasPrefix("en") { return "en" }
+        }
+        return "en"
+    }
+}
+
+public enum DisplayChoice: String, CaseIterable, Codable, Sendable {
+    case main
+    case builtIn
+    case pointer
+    case all
+}
+
+/// Everything the person can change, in one value that is saved as a whole.
+public struct Preferences: Codable, Equatable, Sendable {
+    public var language = AppLanguage.system
+
+    public var hideInFullscreen = true
+    public var hideInMissionControl = true
+    public var hideWhileGaming = false
+    public var hideFromScreenCapture = false
+    public var forceDrawnNotch = false
+    public var display = DisplayChoice.main
+
+    public var contrastOutline = true
+    public var hapticFeedback = true
+    public var expandOnHover = false
+
+    public var naturalSwipes = true
+    public var swipeToToggle = true
+    public var swipeToCycle = true
+    public var swipeToDismiss = true
+
+    public var tuning = NotchTuning()
+    public var maximumWing = 40.0
+    public var motion = MotionSettings()
+
+    public static let wingRange: ClosedRange<Double> = 30...60
+
+    public init() {}
+
+    public var rules: IslandRules {
+        var rules = IslandRules()
+        rules.expandOnHover = expandOnHover
+        rules.swipes = [.skipMedia]
+        if swipeToToggle { rules.swipes.insert(.toggleOpen) }
+        if swipeToCycle { rules.swipes.insert(.cycleActivity) }
+        if swipeToDismiss { rules.swipes.insert(.dismissActivity) }
+        return rules
+    }
+
+    public func encoded() -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        return (try? encoder.encode(self)) ?? Data()
+    }
+
+    /// Reads saved settings from any version of the app. A missing or damaged value
+    /// falls back to its default and never takes the others with it.
+    public static func decoded(from data: Data?) -> Preferences {
+        guard
+            let data,
+            let saved = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+            var merged = try? JSONSerialization.jsonObject(with: Preferences().encoded()) as? [String: Any]
+        else { return Preferences() }
+
+        var result = Preferences()
+        for (key, value) in saved where merged[key] != nil {
+            let fallback = merged[key]
+            merged[key] = value
+            if let attempt = try? JSONDecoder().decode(Preferences.self, from: JSONSerialization.data(withJSONObject: merged)) {
+                result = attempt
+            } else {
+                merged[key] = fallback
+            }
+        }
+        return result
+    }
+}
