@@ -31,6 +31,11 @@ final class MediaKeyTap: Sendable {
         var port: CFMachPort?
         var loop: CFRunLoop?
         var ending: Ending?
+        /// Presses the owner has not dealt with yet, and since when nothing moves.
+        var waiting = 0
+        var waitingSince = ContinuousClock.now
+
+        var isOwnerStuck: Bool { waiting > 0 && ContinuousClock.now - waitingSince > MediaKeyTap.patience }
     }
 
     // NX_SYSDEFINED and the fields of its record have no names in the SDK
@@ -40,6 +45,8 @@ final class MediaKeyTap: Sendable {
     /// The same event type also carries every click of the mouse.
     private static let mouseSubtype = 7
 
+    /// After that the owner of the keys counts as stuck, and new presses go to macOS.
+    private static let patience = Duration.seconds(1)
     private static let maximumStalls = 3
     private static let stallMemory = Duration.seconds(60)
 
@@ -63,6 +70,14 @@ final class MediaKeyTap: Sendable {
     var claimed: Set<MediaKey> {
         get { state.withLock { $0.filter.claimed } }
         set { state.withLock { $0.filter.claimed = newValue } }
+    }
+
+    /// To be called once for every press that was handed over.
+    func pressHandled() {
+        state.withLock { state in
+            state.waiting -= 1
+            state.waitingSince = .now
+        }
     }
 
     /// Only with the permission in hand: without it macOS answers with a question on the screen.
@@ -131,7 +146,14 @@ final class MediaKeyTap: Sendable {
         guard subtype != Self.mouseSubtype else { return false }
         let data = Int(event.getIntegerValueField(Self.data))
         let press = MediaKeyPress(subtype: subtype, data: data, flags: event.flags.rawValue)
-        let isTaken = press.map { press in state.withLock { $0.filter.takes(press) } } ?? false
+        let isTaken = press.map { press in
+            state.withLock { state in
+                guard state.filter.takes(press, isReady: !state.isOwnerStuck) else { return false }
+                if state.waiting == 0 { state.waitingSince = .now }
+                state.waiting += 1
+                return true
+            }
+        } ?? false
         seen?(Sighting(subtype: subtype, data: data, flags: event.flags.rawValue, isTaken: isTaken))
         if isTaken, let press { pressed(press) }
         return isTaken

@@ -67,9 +67,12 @@ public struct KeyFilter: Equatable, Sendable {
 
     public init() {}
 
-    public mutating func takes(_ press: MediaKeyPress) -> Bool {
+    /// - Parameter isReady: false when nobody would act on a new press for now.
+    public mutating func takes(_ press: MediaKeyPress, isReady: Bool = true) -> Bool {
         guard press.isDown else { return held.remove(press.key) != nil }
-        let isOurs = press.isPlain && claimed.contains(press.key)
+        // Whoever got the first press gets the repeats too
+        let isExpected = press.isRepeat ? held.contains(press.key) : isReady
+        let isOurs = press.isPlain && claimed.contains(press.key) && isExpected
         if isOurs { held.insert(press.key) } else { held.remove(press.key) }
         return isOurs
     }

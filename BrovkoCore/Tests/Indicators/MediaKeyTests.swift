@@ -52,8 +52,31 @@ struct MediaKeyTests {
 struct KeyFilterTests {
     var filter = KeyFilter()
 
-    private mutating func takes(_ key: MediaKey, down: Bool = true, isRepeat: Bool = false, _ modifiers: MediaKeyPress.Modifiers = []) -> Bool {
-        filter.takes(MediaKeyTests.press(key, down: down, isRepeat: isRepeat, modifiers))
+    private mutating func takes(_ key: MediaKey, down: Bool = true, isRepeat: Bool = false, isReady: Bool = true, _ modifiers: MediaKeyPress.Modifiers = []) -> Bool {
+        filter.takes(MediaKeyTests.press(key, down: down, isRepeat: isRepeat, modifiers), isReady: isReady)
+    }
+
+    @Test mutating func repeatsGoWhereTheirPressWent() {
+        filter.claimed = [.volumeUp]
+        #expect(!takes(.volumeUp, [.option]))
+        #expect(!takes(.volumeUp, isRepeat: true))
+        #expect(!takes(.volumeUp, down: false))
+
+        filter.claimed = []
+        #expect(!takes(.volumeUp))
+        filter.claimed = [.volumeUp]
+        #expect(!takes(.volumeUp, isRepeat: true))
+        #expect(!takes(.volumeUp, down: false))
+        #expect(takes(.volumeUp))
+    }
+
+    @Test mutating func whileNobodyIsReadyNewPressesGoToTheSystem() {
+        filter.claimed = [.volumeUp, .volumeDown]
+        #expect(takes(.volumeUp))
+        #expect(takes(.volumeUp, isRepeat: true, isReady: false))
+        #expect(takes(.volumeUp, down: false, isReady: false))
+        #expect(!takes(.volumeDown, isReady: false))
+        #expect(!takes(.volumeDown, down: false, isReady: false))
     }
 
     @Test mutating func takesOnlyWhatWasClaimed() {

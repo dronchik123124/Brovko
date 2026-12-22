@@ -15,6 +15,8 @@ final class MediaKeys {
     /// Hears about everything that goes through the tap. Only the debug panel sets it.
     @ObservationIgnored var seen: (@Sendable (MediaKeyTap.Sighting) -> Void)?
 
+    private static let freshness = Duration.seconds(0.5)
+
     @ObservationIgnored private var wanted: Set<MediaKey> = []
     /// Shared with the queue of the watcher, which has to stop the tap without waiting for the main thread.
     @ObservationIgnored private let tap = OSAllocatedUnfairLock<MediaKeyTap?>(initialState: nil)
@@ -106,8 +108,9 @@ final class MediaKeys {
 
     private func start() {
         lastRun += 1
-        let run = MediaKeyTap { [weak self] press in
-            DispatchQueue.main.async { self?.pressed?(press) }
+        let run = MediaKeyTap { [weak self, lastRun] press in
+            let time = ContinuousClock.now
+            DispatchQueue.main.async { self?.handle(press, from: time, run: lastRun) }
         } seen: { [seen] sighting in
             seen?(sighting)
         } ended: { [weak self, lastRun] ending in
@@ -117,6 +120,12 @@ final class MediaKeys {
         tap.withLock { $0 = run }
         run.start()
         Log.app.notice("Started to take media keys")
+    }
+
+    /// Presses that waited for too long are dropped: all of them at once would be a jump to the end.
+    private func handle(_ press: MediaKeyPress, from time: ContinuousClock.Instant, run: Int) {
+        if run == lastRun { tap.withLock(\.self)?.pressHandled() }
+        if ContinuousClock.now - time < Self.freshness { pressed?(press) }
     }
 
     private func ended(_ ending: MediaKeyTap.Ending, run: Int) {
