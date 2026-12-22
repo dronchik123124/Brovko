@@ -4,7 +4,7 @@ English | [Українська](README-ua.md)
 
 A native macOS app that lives in the MacBook notch.
 
-Brovko is at an early stage. The notch already opens, closes and follows your fingers, but it does not show music, volume or anything else from your Mac yet. There is nothing to download, for now you can only build it yourself.
+Brovko is at an early stage. The island around the notch already opens, closes and follows your fingers, but it does not show music, volume or anything else from your Mac yet. There is nothing to download, for now you can only build it yourself.
 
 ## What works now
 
