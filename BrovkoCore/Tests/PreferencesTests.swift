@@ -28,6 +28,19 @@ struct PreferencesTests {
         #expect(preferences.language == .ukrainian)
     }
 
+    @Test func numbersOutOfRangeComeBackIntoIt() {
+        var broken = Preferences()
+        broken.maximumWing = 5000
+        broken.tuning = NotchTuning(width: -900, height: 900)
+        broken.motion = MotionSettings(preset: .custom)
+        broken.motion.custom.open = MotionTuning(speed: 0, bounce: 7)
+        let preferences = Preferences.decoded(from: broken.encoded())
+        #expect(preferences.maximumWing == Preferences.wingRange.upperBound)
+        #expect(preferences.tuning == NotchTuning(width: -20, height: 20))
+        #expect(preferences.motion.custom.open == MotionTuning(speed: 0.5, bounce: 0.6))
+        #expect(preferences.motion.custom.hover == MotionPreset.standard.tunings.hover)
+    }
+
     @Test(arguments: ["", "[]", "not json"])
     func damagedFileGivesDefaults(text: String) {
         #expect(Preferences.decoded(from: Data(text.utf8)) == Preferences())

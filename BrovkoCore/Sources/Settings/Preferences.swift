@@ -86,6 +86,22 @@ public struct Preferences: Codable, Equatable, Sendable {
                 merged[key] = fallback
             }
         }
+        result.clamp()
         return result
     }
+
+    /// The sliders cannot go past their ends, but a damaged file can, and a speed of zero would never finish moving.
+    private mutating func clamp() {
+        tuning.width = tuning.width.clamped(to: NotchTuning.range)
+        tuning.height = tuning.height.clamped(to: NotchTuning.range)
+        maximumWing = maximumWing.clamped(to: Self.wingRange)
+        for tuning in [\MotionTunings.hover, \.open, \.hud, \.edge] {
+            motion.custom[keyPath: tuning].speed = motion.custom[keyPath: tuning].speed.clamped(to: MotionTuning.speedRange)
+            motion.custom[keyPath: tuning].bounce = motion.custom[keyPath: tuning].bounce.clamped(to: MotionTuning.bounceRange)
+        }
+    }
+}
+
+extension Comparable {
+    func clamped(to range: ClosedRange<Self>) -> Self { min(max(self, range.lowerBound), range.upperBound) }
 }
