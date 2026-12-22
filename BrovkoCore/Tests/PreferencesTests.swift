@@ -42,10 +42,14 @@ struct PreferencesTests {
         broken.volume.duration = 600
         broken.brightness.duration = -1
         broken.volume.colors.single = BarColor(red: 7, green: -2, blue: 0.5)
+        broken.volume.colors.start = BarColor(red: -1, green: 3, blue: 1)
+        broken.volume.colors.end = BarColor(red: 1, green: 9, blue: -9)
         let preferences = Preferences.decoded(from: broken.encoded())
         #expect(preferences.volume.duration == IndicatorSettings.durationRange.upperBound)
         #expect(preferences.brightness.duration == IndicatorSettings.durationRange.lowerBound)
         #expect(preferences.volume.colors.single == BarColor(red: 1, green: 0, blue: 0.5))
+        #expect(preferences.volume.colors.start == BarColor(red: 0, green: 1, blue: 1))
+        #expect(preferences.volume.colors.end == BarColor(red: 1, green: 1, blue: 0))
     }
 
     @Test func nothingIsTakenFromTheSystemUntilThePersonAsks() {

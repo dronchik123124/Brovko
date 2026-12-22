@@ -87,6 +87,12 @@ struct IslandPresentationTests {
         #expect(island.frame.level == 0.3)
     }
 
+    @Test func aMutedBarIsEmpty() {
+        var island = IslandPresentation(layout: Self.closed)
+        island.setLevel(of: .hud(HUD(kind: .volume, level: 0.8, isMuted: true)))
+        #expect(island.frame.level == 0)
+    }
+
     @Test func barDoesNotGrowOutOfANotice() {
         var island = IslandPresentation(layout: Self.closed)
         island.setLevel(of: Self.bar(.volume, 0.3))

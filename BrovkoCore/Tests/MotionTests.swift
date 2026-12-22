@@ -68,6 +68,8 @@ struct MotionTests {
         #expect(Motion.Move(from: after(.clicked), to: after(playing)) == .close)
         #expect(Motion.Move(from: after(playing), to: after(playing, volume)) == .hudIn)
         #expect(Motion.Move(from: after(playing, volume), to: after(playing)) == .hudOut)
+        #expect(Motion.Move(from: after(.clicked), to: after(.clicked, volume)) == .hudIn)
+        #expect(Motion.Move(from: after(.clicked, volume), to: after(.clicked)) == .hudOut)
         #expect(Motion.Move(from: after(), to: after(playing)) == .hudIn)
         #expect(Motion.Move(from: after(playing), to: after()) == .hudOut)
         #expect(Motion.Move(from: after(playing), to: after(playing, .pointerEntered)) == .hoverIn)
