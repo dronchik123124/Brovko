@@ -62,14 +62,14 @@ public struct MediaKeyPress: Equatable, Sendable {
 
 /// Decides which presses stay with us. It runs before macOS sees the key, so it only looks and never waits.
 public struct KeyFilter: Equatable, Sendable {
-    public var claimed: Set<HUD.Kind> = []
+    public var claimed: Set<MediaKey> = []
     private var held: Set<MediaKey> = []
 
     public init() {}
 
     public mutating func takes(_ press: MediaKeyPress) -> Bool {
         guard press.isDown else { return held.remove(press.key) != nil }
-        let isOurs = press.isPlain && claimed.contains(press.key.kind)
+        let isOurs = press.isPlain && claimed.contains(press.key)
         if isOurs { held.insert(press.key) } else { held.remove(press.key) }
         return isOurs
     }

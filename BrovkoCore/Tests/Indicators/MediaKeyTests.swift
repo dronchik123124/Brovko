@@ -57,26 +57,26 @@ struct KeyFilterTests {
     }
 
     @Test mutating func takesOnlyWhatWasClaimed() {
-        filter.claimed = [.volume]
+        filter.claimed = [.volumeUp, .volumeDown]
         #expect(takes(.volumeUp))
-        #expect(takes(.mute))
+        #expect(!takes(.mute))
         #expect(!takes(.brightnessUp))
         #expect(!takes(.volumeUp, [.option]))
     }
 
     @Test mutating func aReleaseGoesWhereItsPressWent() {
-        filter.claimed = [.volume]
+        filter.claimed = [.volumeUp, .volumeDown]
         #expect(takes(.volumeUp))
         filter.claimed = []
         #expect(takes(.volumeUp, down: false))
 
         #expect(!takes(.volumeDown))
-        filter.claimed = [.volume]
+        filter.claimed = [.volumeUp, .volumeDown]
         #expect(!takes(.volumeDown, down: false))
     }
 
     @Test mutating func aHeldKeyGoesBackToTheSystemAsSoonAsItIsNotClaimed() {
-        filter.claimed = [.volume]
+        filter.claimed = [.volumeUp, .volumeDown]
         #expect(takes(.volumeUp))
         filter.claimed = []
         #expect(!takes(.volumeUp, isRepeat: true))
