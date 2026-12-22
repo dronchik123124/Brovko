@@ -24,10 +24,10 @@ struct DisplayBrightness {
     }
 
     func level(of display: CGDirectDisplayID) -> Double? {
-        // A failed call leaves the value alone
+        // A failed call leaves the value alone. A good one may be a hair above 1.
         var level: Float = -1
-        guard canChange(display), get(display, &level) == 0, (0...1).contains(level) else { return nil }
-        return Double(level)
+        guard canChange(display), get(display, &level) == 0, level >= 0 else { return nil }
+        return min(Double(level), 1)
     }
 
     /// Despite its name in the library, the call wants the distance and not the new level.
