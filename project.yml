@@ -53,8 +53,15 @@ targets:
         type: syncedFolder
     dependencies:
       - target: BrovkoCore
+      # Only has to be built: the localization test compares its texts with the catalog
+      - target: Brovko
+        link: false
     settings:
       PRODUCT_NAME: BrovkoCoreTests
+      SWIFT_EMIT_LOC_STRINGS: NO
+      # The dependency above would otherwise make the app the host, and the tests do not need one
+      TEST_HOST: ""
+      BUNDLE_LOADER: ""
       PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.BrovkoCoreTests
       GENERATE_INFOPLIST_FILE: YES
 schemes:

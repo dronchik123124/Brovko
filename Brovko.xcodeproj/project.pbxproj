@@ -26,6 +26,13 @@
 			remoteGlobalIDString = 809FF71D676232EF08C1F31F;
 			remoteInfo = BrovkoCore;
 		};
+		D152EF048C81D1EE4DB7A641 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 555A48EB5C355C775C4D21D7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F28444CCC817C18A70679F7;
+			remoteInfo = Brovko;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -149,6 +156,7 @@
 			);
 			dependencies = (
 				B170BDDD2AF9904A72E22BA2 /* PBXTargetDependency */,
+				FEEA134917826D5C78FD683F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				D5AF8F898330E96B2F715EC3 /* Tests */,
@@ -307,6 +315,11 @@
 			target = 809FF71D676232EF08C1F31F /* BrovkoCore */;
 			targetProxy = C4FA1B0B1F721FAB2EEEE3C2 /* PBXContainerItemProxy */;
 		};
+		FEEA134917826D5C78FD683F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F28444CCC817C18A70679F7 /* Brovko */;
+			targetProxy = D152EF048C81D1EE4DB7A641 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -333,6 +346,7 @@
 		118EAD32E23AC8C472FEF335 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				BUNDLE_LOADER = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -340,6 +354,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.BrovkoCoreTests;
 				PRODUCT_NAME = BrovkoCoreTests;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "";
 			};
 			name = Release;
 		};
@@ -366,6 +382,7 @@
 		5059B4B19C39534B1F894320 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				BUNDLE_LOADER = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -373,6 +390,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.BrovkoCoreTests;
 				PRODUCT_NAME = BrovkoCoreTests;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "";
 			};
 			name = Debug;
 		};
