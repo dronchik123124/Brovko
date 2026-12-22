@@ -2,38 +2,49 @@ import BrovkoCore
 import SwiftUI
 
 /// Everything that can be set for one indicator. The volume and the brightness differ only in a few words.
-struct IndicatorCards<Extra: View>: View {
+struct IndicatorCards: View {
     @Environment(NotchDemo.self) private var notch
+    @Environment(AppSettings.self) private var app
     private let title: LocalizedStringResource
     private let replacing: LocalizedStringResource
     private let kind: HUD.Kind
+    private let lendsLook: Bool
     @Binding private var settings: IndicatorSettings
-    private let extra: Extra
 
     /// - Parameter replacing: explains what happens with the keys when the system indicator is replaced.
-    /// - Parameter extra: more rows at the end of the second card.
+    /// - Parameter lendsLook: another indicator that is on looks the same, so the look matters even when this one is off.
     init(
-        _ title: LocalizedStringResource, replacing: LocalizedStringResource, kind: HUD.Kind,
-        settings: Binding<IndicatorSettings>, @ViewBuilder extra: () -> Extra
+        _ title: LocalizedStringResource, replacing: LocalizedStringResource, kind: HUD.Kind, lendsLook: Bool = false,
+        settings: Binding<IndicatorSettings>
     ) {
         self.title = title
         self.replacing = replacing
         self.kind = kind
+        self.lendsLook = lendsLook
         _settings = settings
-        self.extra = extra()
     }
 
     var body: some View {
+        @Bindable var app = app
+
         SettingsCard {
             ToggleRow(title, isOn: $settings.isOn)
             if settings.isOn {
                 RowDivider()
                 ToggleRow("Replace the system indicator", note: replacing, isOn: $settings.replacesSystem)
-                if settings.replacesSystem { KeyAccessRow() }
+                if settings.replacesSystem {
+                    KeyAccessRow()
+                    RowDivider()
+                    ToggleRow(
+                        "Push at the limit",
+                        note: "When there is nowhere left to go, another press stretches the island a little. One switch for volume and brightness.",
+                        isOn: $app.preferences.pushesAtTheLimit
+                    )
+                }
             }
         }
 
-        if settings.isOn {
+        if settings.isOn || lendsLook {
             SettingsCard {
                 SliderRow(
                     "Duration", value: $settings.duration, in: IndicatorSettings.durationRange, step: 0.1, dots: 10,
@@ -41,7 +52,6 @@ struct IndicatorCards<Extra: View>: View {
                 )
                 RowDivider()
                 ToggleRow("Show percentage", isOn: $settings.showsPercent)
-                extra
             }
             .onChange(of: settings.showsPercent, demonstrate)
 

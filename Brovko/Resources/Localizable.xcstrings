@@ -1,36 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Appears next to the one from macOS. Stays away while macOS adjusts the keyboard light by itself, because then it would come up all day long." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "З'являється поруч із системним. Не показується, поки macOS сама підлаштовує підсвітку клавіатури, бо інакше вискакував би цілий день."
-          }
-        }
-      }
-    },
-    "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Brovko забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS."
-          }
-        }
-      }
-    },
-    "When there is nowhere left to go, another press stretches the island a little. The same happens with brightness." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Коли далі вже нікуди, ще одне натискання трохи розтягує острівець. З яскравістю так само."
-          }
-        }
-      }
-    },
     "%.1f s" : {
       "localizations" : {
         "uk" : {
@@ -110,6 +80,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Усі екрани"
+          }
+        }
+      }
+    },
+    "Appears next to the one from macOS. Stays away while macOS adjusts the keyboard light by itself, because then it would come up all day long. Looks like the brightness indicator." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З'являється поруч із системним. Не показується, поки macOS сама підлаштовує підсвітку клавіатури, бо інакше вискакував би цілий день. Має такий самий вигляд, як індикатор яскравості."
           }
         }
       }
@@ -253,6 +233,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brovko забирає клавіші яскравості, сам змінює яскравість і показує лише свій індикатор. Без цього з'являються обидва. Працює для вбудованого екрана, решта лишаються за macOS."
+          }
+        }
+      }
+    },
+    "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS."
           }
         }
       }
@@ -1046,6 +1036,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коли картка відкрита й активностей кілька, свайп вниз показує наступну."
+          }
+        }
+      }
+    },
+    "When there is nowhere left to go, another press stretches the island a little. One switch for volume and brightness." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли далі вже нікуди, ще одне натискання трохи розтягує острівець. Один перемикач для гучності та яскравості."
           }
         }
       }
