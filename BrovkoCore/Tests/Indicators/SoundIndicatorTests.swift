@@ -4,11 +4,13 @@ import Testing
 struct SoundIndicatorTests {
     var indicator = SoundIndicator()
     var sound = SoundState(device: 1, level: 0.5)
+    var time = 0.0
 
     /// Presses a key and lets the device do exactly what it was told.
     @discardableResult
     private mutating func press(_ key: MediaKey, isRepeat: Bool = false, _ modifiers: MediaKeyPress.Modifiers = []) -> SoundIndicator.Order? {
-        let order = indicator.press(MediaKeyPress(key: key, isRepeat: isRepeat, modifiers: modifiers), sound: sound)
+        time += 1
+        let order = indicator.press(MediaKeyPress(key: key, isRepeat: isRepeat, modifiers: modifiers), sound: sound, at: time)
         if let level = order?.level {
             sound.level = level
             indicator.answered(level)
@@ -60,7 +62,7 @@ struct SoundIndicatorTests {
     }
 
     @Test mutating func releasesAndOtherKeysDoNothing() {
-        #expect(indicator.press(MediaKeyPress(key: .volumeUp, isDown: false), sound: sound) == nil)
+        #expect(indicator.press(MediaKeyPress(key: .volumeUp, isDown: false), sound: sound, at: 0) == nil)
         #expect(press(.brightnessUp) == nil)
     }
 
@@ -144,10 +146,10 @@ struct LightIndicatorTests {
 
     @Test mutating func aStepMovesTheLevelAndShowsIt() {
         let press = MediaKeyPress(key: .brightnessUp)
-        #expect(indicator.press(press, level: 0.5) == LightIndicator.Order(level: 0.5625, hud: HUD(kind: .brightness, level: 0.5625)))
-        #expect(indicator.press(press, level: 1) == LightIndicator.Order(hud: HUD(kind: .brightness, level: 1, limit: .upper)))
-        #expect(indicator.press(MediaKeyPress(key: .volumeUp), level: 0.5) == nil)
-        #expect(indicator.press(MediaKeyPress(key: .brightnessUp, isDown: false), level: 0.5) == nil)
+        #expect(indicator.press(press, level: 0.5, at: 0) == LightIndicator.Order(level: 0.5625, hud: HUD(kind: .brightness, level: 0.5625)))
+        #expect(indicator.press(press, level: 1, at: 1) == LightIndicator.Order(hud: HUD(kind: .brightness, level: 1, limit: .upper)))
+        #expect(indicator.press(MediaKeyPress(key: .volumeUp), level: 0.5, at: 2) == nil)
+        #expect(indicator.press(MediaKeyPress(key: .brightnessUp, isDown: false), level: 0.5, at: 2) == nil)
     }
 
     @Test mutating func withoutADisplayTheKeysBelongToTheSystem() {
@@ -162,7 +164,7 @@ struct LightIndicatorTests {
     @Test mutating func aChangeMadeByAPersonIsShownOnce() {
         #expect(indicator.changedByPerson(to: 0.4, at: 0) == HUD(kind: .brightness, level: 0.4))
         #expect(indicator.changedByPerson(to: 0.4, at: 0.1) == nil)
-        _ = indicator.press(MediaKeyPress(key: .brightnessUp), level: 0.4)
+        _ = indicator.press(MediaKeyPress(key: .brightnessUp), level: 0.4, at: 0.15)
         #expect(indicator.changedByPerson(to: 0.4375, at: 0.2) == nil)
     }
 

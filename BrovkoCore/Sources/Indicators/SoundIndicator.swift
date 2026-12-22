@@ -40,16 +40,16 @@ public struct SoundIndicator: Equatable, Sendable {
         return sound.canMute ? [.volumeUp, .volumeDown, .mute] : [.volumeUp, .volumeDown]
     }
 
-    public mutating func press(_ press: MediaKeyPress, sound: SoundState) -> Order? {
+    public mutating func press(_ press: MediaKeyPress, sound: SoundState, at time: Double) -> Order? {
         guard press.isDown else { return nil }
         meet(sound)
         let order: Order
         switch press.key {
         case .mute:
             guard sound.canMute, !press.isRepeat else { return nil }
-            order = Order(isMuted: !sound.isMuted, hud: hud(level: keeper.level(for: sound.level), isMuted: !sound.isMuted, sound))
+            order = Order(isMuted: !sound.isMuted, hud: hud(level: keeper.level(for: sound.level, at: time), isMuted: !sound.isMuted, sound))
         case .volumeUp, .volumeDown:
-            let step = keeper.press(up: press.key == .volumeUp, isFine: press.isFine, reading: sound.level)
+            let step = keeper.press(up: press.key == .volumeUp, isFine: press.isFine, reading: sound.level, at: time)
             // As in macOS, any step brings the sound back, and the last one down takes it away
             let isMuted = sound.canMute ? step.level == 0 : sound.isMuted
             let changesMute = isMuted != sound.isMuted
@@ -79,7 +79,7 @@ public struct SoundIndicator: Equatable, Sendable {
         // Another device brings its own level along, and nobody turned anything
         if meet(sound) { quiet.extend(from: time, by: QuietTime.afterSwitch) }
         var view = sound
-        view.level = keeper.level(for: sound.level)
+        view.level = keeper.level(for: sound.level, at: time)
         defer { known = view }
         guard let known, !quiet.contains(time) else { return nil }
         guard abs(view.level - known.level) >= Self.smallestChange || view.isMuted != known.isMuted else {

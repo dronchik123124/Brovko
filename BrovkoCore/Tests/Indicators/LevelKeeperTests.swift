@@ -3,10 +3,13 @@ import Testing
 
 struct LevelKeeperTests {
     var keeper = LevelKeeper()
+    var time = 0.0
 
+    /// By default the presses are so far apart that every device had the time to answer.
     @discardableResult
-    private mutating func press(up: Bool, isFine: Bool = false, reading: Double) -> LevelKeeper.Step {
-        keeper.press(up: up, isFine: isFine, reading: reading)
+    private mutating func press(up: Bool, isFine: Bool = false, reading: Double, after pause: Double = 1) -> LevelKeeper.Step {
+        time += pause
+        return keeper.press(up: up, isFine: isFine, reading: reading, at: time)
     }
 
     @Test(arguments: [
@@ -49,7 +52,7 @@ struct LevelKeeperTests {
                 #expect(step == LevelKeeper.Step(level: up ? Double(count) / 16 : 1 - Double(count) / 16))
                 actual = (step.level * steps).rounded() / steps
                 keeper.answered(actual)
-                #expect(keeper.level(for: actual) == step.level)
+                #expect(keeper.level(for: actual, at: time + 1) == step.level)
             }
             #expect(actual == (up ? 1 : 0))
             #expect(press(up: up, reading: actual).limit != nil)
@@ -85,6 +88,24 @@ struct LevelKeeperTests {
         #expect(!keeper.isObeyed)
         keeper.forget()
         #expect(keeper.isObeyed)
+    }
+
+    @Test mutating func aHeldKeyRunsAheadOfASlowDevice() {
+        // The device reports the old level for a while and then slides to the new one
+        for (count, reading) in [0.5, 0.5, 0.5, 0.52, 0.55, 0.6].enumerated() {
+            let step = press(up: true, reading: reading, after: 0.083)
+            #expect(step.level == 0.5 + Double(count + 1) / 16)
+            keeper.answered(reading)
+        }
+        #expect(keeper.isObeyed)
+    }
+
+    @Test mutating func aHeldKeyFindsADeafDeviceWithinASecond() {
+        for _ in 0..<14 {
+            press(up: true, isFine: true, reading: 0.5, after: 0.083)
+            keeper.answered(0.5)
+        }
+        #expect(!keeper.isObeyed)
     }
 
     @Test mutating func pressingAtTheEndIsNotDisobedience() {

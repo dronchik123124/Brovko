@@ -17,9 +17,9 @@ public struct LightIndicator: Equatable, Sendable {
         level != nil && keeper.isObeyed ? [.brightnessUp, .brightnessDown] : []
     }
 
-    public mutating func press(_ press: MediaKeyPress, level: Double) -> Order? {
+    public mutating func press(_ press: MediaKeyPress, level: Double, at time: Double) -> Order? {
         guard press.isDown, press.key.kind == .brightness else { return nil }
-        let step = keeper.press(up: press.key == .brightnessUp, isFine: press.isFine, reading: level)
+        let step = keeper.press(up: press.key == .brightnessUp, isFine: press.isFine, reading: level, at: time)
         shown = step.level
         return Order(
             level: step.limit == nil ? step.level : nil,
@@ -31,7 +31,7 @@ public struct LightIndicator: Equatable, Sendable {
 
     /// A person moved the brightness somewhere else: with a key that macOS handled or with a slider.
     public mutating func changedByPerson(to level: Double, at time: Double) -> HUD? {
-        let level = keeper.level(for: level)
+        let level = keeper.level(for: level, at: time)
         defer { shown = level }
         guard !quiet.contains(time), level != shown else { return nil }
         return HUD(kind: .brightness, level: level)
