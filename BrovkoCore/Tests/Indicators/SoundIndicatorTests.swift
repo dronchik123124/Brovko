@@ -143,6 +143,14 @@ struct SoundIndicatorTests {
         #expect(indicator.claims(sound).contains(.mute))
     }
 
+    @Test mutating func aSlowMuteDoesNotFlicker() {
+        _ = change(level: 0.5, at: 0)
+        _ = indicator.press(MediaKeyPress(key: .mute), sound: sound, at: 10)
+        #expect(change(level: 0.5, at: 10.1) == nil)
+        #expect(change(level: 0.5, isMuted: true, at: 10.3) == nil)
+        #expect(change(level: 0.5, at: 20) == HUD(kind: .volume, level: 0.5))
+    }
+
     @Test mutating func aDeviceWithItsOwnStepsShowsOneNumber() throws {
         _ = change(level: 0.5, at: 0)
         let pressed = indicator.press(MediaKeyPress(key: .volumeUp), sound: sound, at: 5)

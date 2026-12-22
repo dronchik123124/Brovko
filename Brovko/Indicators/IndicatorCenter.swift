@@ -100,7 +100,7 @@ final class IndicatorCenter {
         sound.apply(order) { [weak self] answer in
             guard let self else { return }
             soundIndicator.answered(answer, to: order)
-            if order.clicks { click.play(isInverted: press.modifiers == .shift) }
+            if order.clicks, answer.isDone { click.play(isInverted: press.modifiers == .shift) }
             claimKeys()
         }
     }

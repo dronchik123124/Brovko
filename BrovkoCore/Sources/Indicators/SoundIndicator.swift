@@ -29,6 +29,8 @@ public enum SoundAnswer: Equatable, Sendable {
     case refused(SoundState?)
     /// By then the sound went to another device, and nothing was changed there.
     case late
+
+    public var isDone: Bool { if case .done = self { true } else { false } }
 }
 
 /// Decides what a volume key does and which changes made by others are worth showing.
@@ -139,6 +141,8 @@ public struct SoundIndicator: Equatable, Sendable {
         keeper.noticed(sound.level, at: time)
         var view = sound
         view.level = keeper.level(for: sound.level, at: time)
+        // A slow device still says how it was before the key
+        if let muteRequest, time - muteRequest.time < LevelKeeper.settleTime { view.isMuted = muteRequest.isMuted }
         defer { known = view }
         guard let known, !quiet.contains(time) else { return nil }
         guard abs(view.level - known.level) >= Self.smallestChange || view.isMuted != known.isMuted else {
