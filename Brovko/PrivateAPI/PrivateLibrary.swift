@@ -20,4 +20,14 @@ struct PrivateLibrary {
         }
         return unsafeBitCast(address, to: type)
     }
+
+    /// Makes an object of a class that has every method we are going to call.
+    func object(of name: String, with selectors: [String]) -> NSObject? {
+        guard let type = NSClassFromString(name) as? NSObject.Type,
+              selectors.allSatisfy({ type.instancesRespond(to: NSSelectorFromString($0)) }) else {
+            Log.app.notice("\(name, privacy: .public) is gone or different")
+            return nil
+        }
+        return type.init()
+    }
 }
