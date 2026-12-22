@@ -27,6 +27,13 @@ public struct PointerRegion: Equatable, Sendable {
         return drawn.contains(point, margin: wasInside ? Self.stickiness : 0)
     }
 
+    /// Pointer moves are worth watching only after it gets here.
+    public var wakeZone: CGRect {
+        let body = layout.contour.body
+        guard layout.contour.isFloating, body.maxY <= 0 else { return body }
+        return CGRect(x: -Self.edgeZone.width / 2, y: 0, width: Self.edgeZone.width, height: Self.edgeZone.height)
+    }
+
     public func isFar(_ point: CGPoint) -> Bool {
         !drawn.contains(point, margin: Self.farAway) && !layout.contour.contains(point, margin: Self.farAway)
     }

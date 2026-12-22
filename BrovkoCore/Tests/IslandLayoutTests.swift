@@ -48,6 +48,16 @@ struct IslandLayoutTests {
         }
     }
 
+    @Test func contentStaysInPlaceUnderThePointerAndClearOfTheCamera() {
+        for events in [[.activityStarted(.nowPlaying)], [Self.volume]] as [[IslandEvent]] {
+            #expect(Self.layout(events).contentFrame == Self.layout(events + [.pointerEntered]).contentFrame)
+        }
+        let card = Self.layout([.clicked])
+        #expect(card.contentFrame.minY == 32)
+        #expect(card.contentFrame.maxY == card.contour.bottom)
+        #expect(Self.layout([.clicked], on: Self.capsule).contentFrame.minY == Self.capsule.gap)
+    }
+
     @Test(arguments: [IslandEvent.paused(true), .concealed(true)])
     func nothingIsLeftWhenTheIslandIsAway(event: IslandEvent) {
         let forced = NotchGeometry(screen: NotchGeometryTests.external, forceDrawnNotch: true)

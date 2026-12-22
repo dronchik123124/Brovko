@@ -13,6 +13,10 @@ public struct IslandLayout: Equatable, Sendable {
     public var content: Content
     /// From 0, flat on the glass, to 1, floating above the desktop.
     public var lift: CGFloat
+    /// Where the content lies. It ignores the hover bump, so nothing inside shifts when the pointer comes.
+    public var contentFrame: CGRect
+    /// The part of a closed island that has to stay empty, because the camera is there.
+    public var camera: CGSize
 
     static let hudWing: CGFloat = 78
     static let peekHeight: CGFloat = 28
@@ -66,6 +70,10 @@ public struct IslandLayout: Equatable, Sendable {
             content = .card
             lift = 1
         }
+
+        camera = CGSize(width: middle, height: rest.height)
+        let cameraHeight = content == .card && !isCapsule ? rest.height : 0
+        contentFrame = CGRect(x: -width / 2, y: geometry.gap + cameraHeight, width: width, height: height - cameraHeight)
 
         if state.isRaised {
             width += Motion.hoverGrowth.width
