@@ -31,7 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #if DEBUG
         let debugPanel = DebugPanel(center: center)
         self.debugPanel = debugPanel
-        debugRemote = DebugRemote(center: center)
+        debugRemote = DebugRemote(center: center, settingsWindow: settingsWindow)
         menu.extras = [AppMenu.Extra(title: "Debug") { debugPanel.show() }]
         if UserDefaults.standard.bool(forKey: "showDebug") { debugPanel.show() }
         #endif

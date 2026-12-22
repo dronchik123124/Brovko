@@ -6,6 +6,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private let settings: AppSettings
     private let demo: NotchDemo
     private let keys: MediaKeys
+    private let route = SettingsRoute()
     private var window: NSWindow?
     private var titleUpdate: ObservedUpdate<String>?
     private var otherApp: NSRunningApplication?
@@ -25,12 +26,25 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         }
     }
 
-    func show() {
-        let window = window ?? makeWindow()
-        self.window = window
+    /// - Parameter page: the page to open. Without it the window comes back as it was left.
+    func show(_ page: SettingsPage? = nil) {
+        let window = open(page)
         // A background app stays behind the others unless it asks to come forward
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+    }
+
+    #if DEBUG
+    /// The same without taking the keyboard away from anyone, so that a script can photograph a page.
+    func reveal(_ page: SettingsPage?) { open(page).orderFrontRegardless() }
+    func close() { window?.close() }
+    #endif
+
+    private func open(_ page: SettingsPage?) -> NSWindow {
+        if let page { route.page = page }
+        let window = window ?? makeWindow()
+        self.window = window
+        return window
     }
 
     // A background app stays active after its last window goes away, and then the keyboard belongs to nobody
@@ -66,7 +80,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         window.isMovableByWindowBackground = true
         window.backgroundColor = .clear
         let content = NSHostingView(
-            rootView: SettingsView()
+            rootView: SettingsView(route: route)
                 .environment(settings)
                 .environment(demo)
                 .environment(keys)

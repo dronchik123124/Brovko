@@ -1,7 +1,14 @@
 import SwiftUI
 
+/// Which page is open. Lives outside of the window, so that a page can be chosen before it appears.
+@MainActor
+@Observable
+final class SettingsRoute {
+    var page = SettingsPage.general
+}
+
 struct SettingsView: View {
-    @State private var page = SettingsPage.general
+    let route: SettingsRoute
 
     static let size = CGSize(width: 620, height: 690)
     static let minimumHeight: CGFloat = 400
@@ -21,6 +28,8 @@ struct SettingsView: View {
         .ignoresSafeArea()
     }
 
+    private var page: SettingsPage { route.page }
+
     private var sidebar: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 2) {
@@ -35,7 +44,7 @@ struct SettingsView: View {
                             .accessibilityAddTraits(.isHeader)
                     }
                     ForEach(section.pages) { item in
-                        SidebarItem(page: item, isChosen: page == item) { page = item }
+                        SidebarItem(page: item, isChosen: page == item) { route.page = item }
                     }
                 }
             }

@@ -7,10 +7,12 @@ import Foundation
 @MainActor
 final class DebugRemote {
     private let center: IslandCenter
+    private let settingsWindow: SettingsWindow
     private var observer: NSObjectProtocol?
 
-    init(center: IslandCenter) {
+    init(center: IslandCenter, settingsWindow: SettingsWindow) {
         self.center = center
+        self.settingsWindow = settingsWindow
         observer = DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name("Brovko.debug"), object: nil, queue: .main
         ) { [weak self] note in
@@ -31,6 +33,7 @@ final class DebugRemote {
                 limit: words.contains("upper") ? .upper : words.contains("lower") ? .lower : nil
             )
             center.send(.overlay(.hud(hud), seconds: 1.5))
+        case "settings": word == "close" ? settingsWindow.close() : settingsWindow.reveal(SettingsPage(rawValue: word))
         case "slowdown": IslandClock.shared.slowdown = number ?? 1
         case "start": ActivityKind(rawValue: word).map { center.send(.activityStarted($0)) }
         case "end": ActivityKind(rawValue: word).map { center.send(.activityEnded($0)) }
