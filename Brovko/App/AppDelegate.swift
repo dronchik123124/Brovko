@@ -7,6 +7,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var menu: AppMenu?
     private var statusItem: StatusItem?
     private var center: IslandCenter?
+    private var indicators: IndicatorCenter?
     #if DEBUG
     private var debugPanel: DebugPanel?
     private var debugRemote: DebugRemote?
@@ -29,6 +30,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if UserDefaults.standard.bool(forKey: "showDebug") { debugPanel.show() }
         #endif
         center.start()
+        let indicators = IndicatorCenter(settings: settings, keys: MediaKeys()) { hud, seconds in
+            center.send(.overlay(.hud(hud), seconds: seconds))
+        }
+        self.indicators = indicators
+        indicators.start()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
