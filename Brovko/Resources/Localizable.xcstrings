@@ -1,6 +1,36 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Appears next to the one from macOS. Stays away while macOS adjusts the keyboard light by itself, because then it would come up all day long." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З'являється поруч із системним. Не показується, поки macOS сама підлаштовує підсвітку клавіатури, бо інакше вискакував би цілий день."
+          }
+        }
+      }
+    },
+    "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS."
+          }
+        }
+      }
+    },
+    "When there is nowhere left to go, another press stretches the island a little. The same happens with brightness." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли далі вже нікуди, ще одне натискання трохи розтягує острівець. З яскравістю так само."
+          }
+        }
+      }
+    },
     "%.1f s" : {
       "localizations" : {
         "uk" : {
@@ -80,16 +110,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Усі екрани"
-          }
-        }
-      }
-    },
-    "Appears next to the one from macOS. Stays away while macOS adjusts the keyboard light by itself, because then it would come up all day long." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "З'являється поруч із системним. Не показується, поки macOS сама підлаштовує підсвітку клавіатури, бо інакше вискакував би цілий день."
           }
         }
       }
@@ -177,12 +197,42 @@
         }
       }
     },
-    "Brovko may control other apps, but not take the keys. In System Settings choose Override System Protections for it." : {
+    "Brovko may control other apps, but not take the keys. In System Settings choose Bypass System Protections for it, Choose Apps is not enough." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brovko може керувати програмами, але не може забирати клавіші. У Системних параметрах виберіть для нього обхід захисту системи."
+            "value" : "Brovko може керувати програмами, але не може забирати клавіші. У Системних параметрах вибери для нього «Обійти засоби безпеки системи», вибору окремих програм замало."
+          }
+        }
+      }
+    },
+    "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Bypass System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Brovko потрібен твій дозвіл, а доти з'являються обидва індикатори. У Системних параметрах додай його до списку «Дозвіл на обхід захисту системи та програм» і вибери «Обійти засоби безпеки системи», вибору окремих програм замало. Після цього macOS показує в смузі меню свою позначку."
+          }
+        }
+      }
+    },
+    "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Accessibility." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Brovko потрібен твій дозвіл, а доти з'являються обидва індикатори. Увімкни його в Системних параметрах: Приватність і безпека, Доступність."
+          }
+        }
+      }
+    },
+    "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Device Control and Data Access." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Brovko потрібен твій дозвіл, а доти з'являються обидва індикатори. Увімкни його в Системних параметрах: Приватність і безпека, Керування пристроями й доступ до даних."
           }
         }
       }
@@ -203,16 +253,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brovko забирає клавіші яскравості, сам змінює яскравість і показує лише свій індикатор. Без цього з'являються обидва. Працює для вбудованого екрана, решта лишаються за macOS."
-          }
-        }
-      }
-    },
-    "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Brovko забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS."
           }
         }
       }
@@ -590,12 +630,12 @@
         }
       }
     },
-    "macOS did not let Brovko take the keys, so they work as usual. Turn this off and on to try again." : {
+    "macOS did not let Brovko take the keys, so they work as usual and both indicators appear." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS не дала Brovko забирати клавіші, тож вони працюють як звичайно. Вимкніть і ввімкніть це, щоб спробувати ще раз."
+            "value" : "macOS не дала Brovko забирати клавіші, тож вони працюють як звичайно і з'являються обидва індикатори."
           }
         }
       }
@@ -646,36 +686,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Природний напрямок"
-          }
-        }
-      }
-    },
-    "Needs your permission. In System Settings add Brovko to System & App Protection Override and choose Override System Protections." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Потрібен ваш дозвіл. У Системних параметрах додайте Brovko до списку «Дозвіл на обхід захисту системи та програм» і виберіть обхід захисту системи."
-          }
-        }
-      }
-    },
-    "Needs your permission. In System Settings turn on Brovko under Privacy & Security, Accessibility." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Потрібен ваш дозвіл. У Системних параметрах увімкніть Brovko: Приватність і безпека, Доступність."
-          }
-        }
-      }
-    },
-    "Needs your permission. In System Settings turn on Brovko under Privacy & Security, Device Control and Data Access." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Потрібен ваш дозвіл. У Системних параметрах увімкніть Brovko: Приватність і безпека, Керування пристроями й доступ до даних."
           }
         }
       }
@@ -980,6 +990,16 @@
         }
       }
     },
+    "Try again" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спробувати ще раз"
+          }
+        }
+      }
+    },
     "Tuning" : {
       "localizations" : {
         "uk" : {
@@ -1026,16 +1046,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коли картка відкрита й активностей кілька, свайп вниз показує наступну."
-          }
-        }
-      }
-    },
-    "When there is nowhere left to go, another press stretches the island a little. The same happens with brightness." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Коли далі вже нікуди, ще одне натискання трохи розтягує острівець. З яскравістю так само."
           }
         }
       }

@@ -72,6 +72,8 @@ private struct KeyAccessRow: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if keys.access != .granted {
                     Button(action: keys.grant) { LText("Grant") }
+                } else if keys.isFailed {
+                    Button(action: keys.retry) { LText("Try again") }
                 }
             }
             .padding(12)
@@ -83,18 +85,18 @@ private struct KeyAccessRow: View {
     private var text: LocalizedStringResource? {
         switch keys.access {
         case .granted where keys.isFailed:
-            "macOS did not let Brovko take the keys, so they work as usual. Turn this off and on to try again."
+            "macOS did not let Brovko take the keys, so they work as usual and both indicators appear."
         case .granted:
             if #available(macOS 27.3, *) { "While Brovko takes the keys, macOS shows its own mark in the menu bar." } else { nil }
         case .partial:
-            "Brovko may control other apps, but not take the keys. In System Settings choose Override System Protections for it."
+            "Brovko may control other apps, but not take the keys. In System Settings choose Bypass System Protections for it, Choose Apps is not enough."
         case .missing:
             if #available(macOS 27.3, *) {
-                "Needs your permission. In System Settings add Brovko to System & App Protection Override and choose Override System Protections."
+                "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Bypass System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar."
             } else if #available(macOS 27, *) {
-                "Needs your permission. In System Settings turn on Brovko under Privacy & Security, Device Control and Data Access."
+                "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Device Control and Data Access."
             } else {
-                "Needs your permission. In System Settings turn on Brovko under Privacy & Security, Accessibility."
+                "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Accessibility."
             }
         }
     }

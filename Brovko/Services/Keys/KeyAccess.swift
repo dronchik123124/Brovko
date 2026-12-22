@@ -16,16 +16,24 @@ enum KeyAccess: Sendable {
 
     static var current: KeyAccess {
         if isGranted { return .granted }
+        // Older versions have no such half, there this answer is only late
+        guard #available(macOS 27.3, *) else { return .missing }
         return AXIsProcessTrusted() ? .partial : .missing
     }
 
     /// Opens the right list on every version of macOS, although the list has three different names.
     static let settings = URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility")!
 
-    /// The question of macOS also puts the app into the list, so nobody has to look for it on the disk.
-    @MainActor static func ask() {
+    /// Asking also puts the app into the list, so nobody has to look for it on the disk.
+    /// - Returns: false when macOS shows no question of its own, and the settings have to be opened.
+    @MainActor static func ask() -> Bool {
+        if #available(macOS 27.3, *) {
+            CGRequestPostEventAccess()
+            return false
+        }
         // The name of kAXTrustedCheckOptionPrompt, which Swift 6 does not let through
         AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+        return true
     }
 }
 
@@ -35,13 +43,13 @@ final class KeyAccessWatcher: @unchecked Sendable {
     private static let pause = 1.5
 
     private let queue = DispatchQueue(label: "Brovko.keyAccess", qos: .userInitiated)
-    private let changed: @Sendable (Bool) -> Void
+    private let changed: @Sendable (KeyAccess) -> Void
     private var token = NOTIFY_TOKEN_INVALID
     private var timer: (any DispatchSourceTimer)?
-    private var last: Bool?
+    private var last: KeyAccess?
 
     /// - Parameter changed: called on the queue of the watcher, the first time right after the start.
-    init(changed: @escaping @Sendable (Bool) -> Void) { self.changed = changed }
+    init(changed: @escaping @Sendable (KeyAccess) -> Void) { self.changed = changed }
 
     func start() {
         queue.async { [self] in
@@ -67,9 +75,9 @@ final class KeyAccessWatcher: @unchecked Sendable {
     }
 
     private func check() {
-        let isGranted = KeyAccess.isGranted
-        guard isGranted != last else { return }
-        last = isGranted
-        changed(isGranted)
+        let access = KeyAccess.current
+        guard access != last else { return }
+        last = access
+        changed(access)
     }
 }

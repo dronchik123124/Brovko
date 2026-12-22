@@ -29,9 +29,9 @@ final class MediaKeys {
         if isReplacing, watcher == nil {
             isFailed = false
             sight = SightWatcher { [weak self] _ in self?.update() }
-            let watcher = KeyAccessWatcher { [weak self, tap] isGranted in
-                if !isGranted { tap.withLock(\.self)?.stop(.accessLost) }
-                DispatchQueue.main.async { self?.accessChanged() }
+            let watcher = KeyAccessWatcher { [weak self, tap] access in
+                if access != .granted { tap.withLock(\.self)?.stop(.accessLost) }
+                DispatchQueue.main.async { self?.accessChanged(to: access) }
             }
             watcher.start()
             self.watcher = watcher
@@ -45,18 +45,21 @@ final class MediaKeys {
 
     /// The question of macOS comes only once. After that the way leads straight to its settings.
     func grant() {
-        if hasAsked || access == .partial {
-            NSWorkspace.shared.open(KeyAccess.settings)
-        } else {
-            hasAsked = true
-            KeyAccess.ask()
-        }
+        let isAnswerable = !hasAsked && KeyAccess.ask()
+        hasAsked = true
+        if !isAnswerable { NSWorkspace.shared.open(KeyAccess.settings) }
     }
 
-    private func accessChanged() {
-        access = KeyAccess.current
+    /// Once more after macOS refused.
+    func retry() {
         isFailed = false
-        Log.app.notice("Access to the keys: \(String(describing: self.access), privacy: .public)")
+        update()
+    }
+
+    private func accessChanged(to access: KeyAccess) {
+        self.access = access
+        isFailed = false
+        Log.app.notice("Access to the keys: \(String(describing: access), privacy: .public)")
         update()
     }
 
