@@ -91,7 +91,7 @@ final class SystemSound: SoundControl {
             recorders.stop()
             restart = listen(.system, [AudioObject.Property(kAudioHardwarePropertyServiceRestarted)]) { $0.build() }
             system = listen(.system, [OutputDevice.defaultDevice]) { $0.follow() }
-            processes = listen(.system, [Recorders.source]) { $0.followRecorders() }
+            processes = listen(.system, Recorders.sources) { $0.followRecorders() }
             followRecorders()
             follow()
         }
