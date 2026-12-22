@@ -40,24 +40,18 @@ final class SystemSound: SoundControl {
         private var report: (@MainActor (SoundState?) -> Void)?
         private var device: OutputDevice?
         private var output = SoundOutput.speaker
-        private var microphone: AudioObject?
+        private var recorders = Recorders()
         private var system: AudioObjectListener?
         private var listener: AudioObjectListener?
-        private var microphoneListener: AudioObjectListener?
-
-        private static let defaultMicrophone = AudioObject.Property(kAudioHardwarePropertyDefaultInputDevice)
-        private static let isRunning = AudioObject.Property(kAudioDevicePropertyDeviceIsRunningSomewhere)
+        private var processes: AudioObjectListener?
 
         func start(report: @escaping @MainActor (SoundState?) -> Void) {
             queue.async { [self] in
                 self.report = report
-                let properties = [
-                    OutputDevice.defaultDevice, Self.defaultMicrophone, AudioObject.Property(kAudioHardwarePropertyServiceRestarted),
-                ]
-                system = AudioObjectListener(.system, properties) { [weak self] in
-                    guard let self else { return }
-                    queue.async { self.follow() }
-                }
+                let properties = [OutputDevice.defaultDevice, AudioObject.Property(kAudioHardwarePropertyServiceRestarted)]
+                system = listen(.system, properties) { $0.follow() }
+                processes = listen(.system, [Recorders.processes]) { $0.followRecorders() }
+                followRecorders()
                 follow()
             }
         }
@@ -75,24 +69,25 @@ final class SystemSound: SoundControl {
             }
         }
 
+        private func listen(
+            _ object: AudioObject, _ properties: [AudioObject.Property], then act: @escaping @Sendable (Hardware) -> Void
+        ) -> AudioObjectListener {
+            AudioObjectListener(object, properties) { [weak self] in
+                guard let self else { return }
+                queue.async { act(self) }
+            }
+        }
+
         /// Also runs after the audio service was restarted, when every old listener is gone.
         private func follow() {
             listener?.stop()
             device = OutputDevice()
-            listener = device.map { device in
-                AudioObjectListener(device.object, device.properties) { [weak self] in
-                    guard let self else { return }
-                    queue.async { self.notice() }
-                }
-            }
-            microphoneListener?.stop()
-            microphone = AudioObject.system.value(Self.defaultMicrophone, like: AudioObjectID(0)).map(AudioObject.init)
-            microphoneListener = microphone.map { microphone in
-                AudioObjectListener(microphone, [Self.isRunning]) { [weak self] in
-                    guard let self else { return }
-                    queue.async { self.notice() }
-                }
-            }
+            listener = device.map { listen($0.object, $0.properties) { $0.notice() } }
+            notice()
+        }
+
+        private func followRecorders() {
+            recorders.update { process in listen(process, [Recorders.isRecording]) { $0.followRecorders() } }
             notice()
         }
 
@@ -106,7 +101,7 @@ final class SystemSound: SoundControl {
             guard let device, let level = device.volume else { return nil }
             return SoundState(
                 device: device.object.id, output: output, level: level, isMuted: device.isMuted, canMute: device.canMute,
-                isMicrophoneOn: microphone?.value(Self.isRunning, like: UInt32(0)) == 1
+                isMicrophoneOn: recorders.isAnyoneRecording
             )
         }
     }

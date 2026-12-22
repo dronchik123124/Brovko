@@ -237,12 +237,12 @@
         }
       }
     },
-    "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS." : {
+    "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS. So does the mute key while an app uses the microphone, because it may mute the microphone." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brovko забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS."
+            "value" : "Brovko забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS. Клавіша вимкнення звуку теж, поки якась програма користується мікрофоном, бо вона може вимикати мікрофон."
           }
         }
       }

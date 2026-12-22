@@ -2,7 +2,7 @@ import CoreAudio
 import Foundation
 
 /// One object of CoreAudio, for example a device, with its properties.
-struct AudioObject: Equatable {
+struct AudioObject: Hashable {
     static let system = AudioObject(id: AudioObjectID(kAudioObjectSystemObject))
 
     let id: AudioObjectID
@@ -22,6 +22,15 @@ struct AudioObject: Equatable {
     func value<Value: BitwiseCopyable>(_ property: Property, like initial: Value) -> Value? {
         var address = property.address, value = initial, size = UInt32(MemoryLayout<Value>.size)
         return AudioObjectGetPropertyData(id, &address, 0, nil, &size, &value) == noErr ? value : nil
+    }
+
+    func objects(_ property: Property) -> [AudioObject] {
+        var address = property.address, size: UInt32 = 0
+        guard AudioObjectGetPropertyDataSize(id, &address, 0, nil, &size) == noErr, size > 0 else { return [] }
+        var list = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.stride)
+        guard AudioObjectGetPropertyData(id, &address, 0, nil, &size, &list) == noErr else { return [] }
+        // The list may have become shorter between the two calls
+        return list.prefix(Int(size) / MemoryLayout<AudioObjectID>.stride).map(AudioObject.init)
     }
 
     func string(_ property: Property) -> String? {

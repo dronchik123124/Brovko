@@ -9,7 +9,7 @@ struct SoundPage: View {
 
         IndicatorCards(
             "Volume indicator",
-            replacing: "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS.",
+            replacing: "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS. So does the mute key while an app uses the microphone, because it may mute the microphone.",
             kind: .volume, settings: $settings.preferences.volume
         )
     }
