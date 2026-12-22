@@ -1,0 +1,174 @@
+import Testing
+@testable import BrovkoCore
+
+struct SoundIndicatorTests {
+    var indicator = SoundIndicator()
+    var sound = SoundState(device: 1, level: 0.5)
+
+    /// Presses a key and lets the device do exactly what it was told.
+    @discardableResult
+    private mutating func press(_ key: MediaKey, isRepeat: Bool = false, _ modifiers: MediaKeyPress.Modifiers = []) -> SoundIndicator.Order? {
+        let order = indicator.press(MediaKeyPress(key: key, isRepeat: isRepeat, modifiers: modifiers), sound: sound)
+        if let level = order?.level {
+            sound.level = level
+            indicator.answered(level)
+        }
+        if let isMuted = order?.isMuted { sound.isMuted = isMuted }
+        return order
+    }
+
+    private mutating func change(level: Double, isMuted: Bool = false, at time: Double) -> HUD? {
+        sound.level = level
+        sound.isMuted = isMuted
+        return indicator.changed(to: sound, at: time)
+    }
+
+    @Test mutating func aStepMovesTheLevelAndShowsIt() {
+        #expect(press(.volumeUp) == SoundIndicator.Order(level: 0.5625, hud: HUD(kind: .volume, level: 0.5625)))
+        #expect(press(.volumeDown, [.option, .shift])?.level == 0.546875)
+    }
+
+    @Test mutating func theMuteKeyKeepsTheLevel() {
+        #expect(press(.mute) == SoundIndicator.Order(isMuted: true, hud: HUD(kind: .volume, level: 0.5, isMuted: true)))
+        #expect(press(.mute) == SoundIndicator.Order(isMuted: false, hud: HUD(kind: .volume, level: 0.5)))
+    }
+
+    @Test mutating func holdingTheMuteKeyDoesNotFlicker() {
+        press(.mute)
+        #expect(press(.mute, isRepeat: true) == nil)
+        #expect(sound.isMuted)
+    }
+
+    @Test(arguments: [MediaKey.volumeUp, .volumeDown])
+    mutating func anyStepBringsTheSoundBack(key: MediaKey) {
+        press(.mute)
+        #expect(press(key)?.isMuted == false)
+    }
+
+    @Test mutating func theLastStepDownMutes() {
+        sound.level = 0.0625
+        #expect(press(.volumeDown) == SoundIndicator.Order(level: 0, isMuted: true, hud: HUD(kind: .volume, level: 0, isMuted: true)))
+        #expect(press(.volumeDown) == SoundIndicator.Order(hud: HUD(kind: .volume, level: 0, isMuted: true, limit: .lower)))
+        #expect(press(.volumeUp) == SoundIndicator.Order(level: 0.0625, isMuted: false, hud: HUD(kind: .volume, level: 0.0625)))
+    }
+
+    @Test mutating func bringingTheSoundBackAtTheTopIsNotAPush() {
+        sound.level = 1
+        press(.mute)
+        #expect(press(.volumeUp) == SoundIndicator.Order(isMuted: false, hud: HUD(kind: .volume, level: 1)))
+        #expect(press(.volumeUp)?.hud.limit == .upper)
+    }
+
+    @Test mutating func releasesAndOtherKeysDoNothing() {
+        #expect(indicator.press(MediaKeyPress(key: .volumeUp, isDown: false), sound: sound) == nil)
+        #expect(press(.brightnessUp) == nil)
+    }
+
+    @Test mutating func aDeviceWithoutMuteKeepsItsMuteKeyWithTheSystem() {
+        sound.canMute = false
+        #expect(indicator.claims(sound) == [.volumeUp, .volumeDown])
+        #expect(press(.mute) == nil)
+        sound.level = 0.0625
+        #expect(press(.volumeDown)?.isMuted == nil)
+    }
+
+    @Test mutating func aDeviceThatCannotBeChangedKeepsAllKeysWithTheSystem() {
+        #expect(indicator.claims(nil).isEmpty)
+        #expect(indicator.claims(sound) == [.volumeUp, .volumeDown, .mute])
+    }
+
+    @Test mutating func aStubbornDeviceGetsItsKeysBackUntilAnotherOneComes() {
+        press(.volumeUp)
+        indicator.answered(nil)
+        #expect(indicator.claims(sound).isEmpty)
+        sound.device = 2
+        _ = indicator.changed(to: sound, at: 0)
+        #expect(!indicator.claims(sound).isEmpty)
+    }
+
+    @Test mutating func theSameDeviceComingBackGetsAnotherChance() {
+        press(.volumeUp)
+        indicator.answered(nil)
+        _ = indicator.changed(to: nil, at: 0)
+        _ = indicator.changed(to: sound, at: 5)
+        #expect(!indicator.claims(sound).isEmpty)
+    }
+
+    @Test mutating func changesMadeByOthersAreShown() {
+        #expect(change(level: 0.5, at: 0) == nil)
+        #expect(change(level: 0.7, at: 5) == HUD(kind: .volume, level: 0.7))
+        #expect(change(level: 0.7, isMuted: true, at: 6) == HUD(kind: .volume, level: 0.7, isMuted: true))
+        #expect(change(level: 0.7, isMuted: true, at: 7) == nil)
+    }
+
+    @Test mutating func theDeviceRepeatingOurOwnChangeIsNotNews() {
+        _ = change(level: 0.5, at: 0)
+        press(.volumeUp)
+        #expect(indicator.changed(to: sound, at: 5) == nil)
+        press(.mute)
+        #expect(indicator.changed(to: sound, at: 6) == nil)
+    }
+
+    @Test mutating func tinyChangesAddUp() {
+        _ = change(level: 0.5, at: 0)
+        #expect(change(level: 0.501, at: 5) == nil)
+        #expect(change(level: 0.502, at: 5.1) != nil)
+    }
+
+    @Test mutating func anotherDeviceBringsItsOwnLevelQuietly() {
+        _ = change(level: 0.5, at: 0)
+        sound.device = 2
+        sound.output = .airPods
+        #expect(change(level: 0.2, at: 5) == nil)
+        #expect(change(level: 0.3, at: 5.5) == nil)
+        #expect(change(level: 0.4, at: 6.1) == HUD(kind: .volume, level: 0.4, output: .airPods))
+    }
+
+    @Test mutating func headphonesOnTheSameDeviceAreAnotherPlaceToo() {
+        _ = change(level: 0.5, at: 0)
+        sound.output = .headphones
+        #expect(change(level: 0.2, at: 5) == nil)
+    }
+
+    @Test mutating func theFirstSecondsAreQuietButAKeyIsAlwaysAnswered() {
+        indicator.hush(from: 0)
+        _ = change(level: 0.5, at: 0)
+        #expect(change(level: 0.7, at: 2.9) == nil)
+        #expect(press(.volumeUp)?.hud.level == 0.75)
+        #expect(change(level: 0.3, at: 3.1) != nil)
+    }
+}
+
+struct LightIndicatorTests {
+    var indicator = LightIndicator()
+
+    @Test mutating func aStepMovesTheLevelAndShowsIt() {
+        let press = MediaKeyPress(key: .brightnessUp)
+        #expect(indicator.press(press, level: 0.5) == LightIndicator.Order(level: 0.5625, hud: HUD(kind: .brightness, level: 0.5625)))
+        #expect(indicator.press(press, level: 1) == LightIndicator.Order(hud: HUD(kind: .brightness, level: 1, limit: .upper)))
+        #expect(indicator.press(MediaKeyPress(key: .volumeUp), level: 0.5) == nil)
+        #expect(indicator.press(MediaKeyPress(key: .brightnessUp, isDown: false), level: 0.5) == nil)
+    }
+
+    @Test mutating func withoutADisplayTheKeysBelongToTheSystem() {
+        #expect(indicator.claims(nil).isEmpty)
+        #expect(indicator.claims(0.5) == [.brightnessUp, .brightnessDown])
+        indicator.answered(nil)
+        #expect(indicator.claims(0.5).isEmpty)
+        indicator.forget()
+        #expect(!indicator.claims(0.5).isEmpty)
+    }
+
+    @Test mutating func aChangeMadeByAPersonIsShownOnce() {
+        #expect(indicator.changedByPerson(to: 0.4, at: 0) == HUD(kind: .brightness, level: 0.4))
+        #expect(indicator.changedByPerson(to: 0.4, at: 0.1) == nil)
+        _ = indicator.press(MediaKeyPress(key: .brightnessUp), level: 0.4)
+        #expect(indicator.changedByPerson(to: 0.4375, at: 0.2) == nil)
+    }
+
+    @Test mutating func itIsQuietRightAfterTheLaunch() {
+        indicator.hush(from: 0)
+        #expect(indicator.changedByPerson(to: 0.4, at: 1) == nil)
+        #expect(indicator.changedByPerson(to: 0.5, at: 3) != nil)
+    }
+}
