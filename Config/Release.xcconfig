@@ -5,3 +5,7 @@ DEBUG_INFORMATION_FORMAT = dwarf-with-dsym
 SWIFT_OPTIMIZATION_LEVEL = -O
 SWIFT_COMPILATION_MODE = wholemodule
 GCC_OPTIMIZATION_LEVEL = s
+
+// Without this Xcode lets a debugger attach to the app, and through it to its permissions.
+// Instruments need it too, so pass YES on the command line to profile a Release build.
+CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO
