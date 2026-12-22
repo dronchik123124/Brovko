@@ -25,8 +25,9 @@ final class EventMonitor {
         let others = NSEvent.addGlobalMonitorForEvents(matching: mask) { event in
             MainActor.assumeIsolated { handle(event) }
         }
-        let own = NSEvent.addLocalMonitorForEvents(matching: mask) { event in
-            MainActor.assumeIsolated { handle(event) }
+        let own = NSEvent.addLocalMonitorForEvents(matching: mask) { [weak self] event in
+            // One monitor may remove another while both wait for the same event, and AppKit calls the removed one anyway
+            MainActor.assumeIsolated { if self?.isRunning == true { handle(event) } }
             return event
         }
         monitors = [others, own].compactMap(\.self)
