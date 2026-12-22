@@ -60,17 +60,31 @@ struct IslandPresentationTests {
 
     @Test func barStartsFromTheFirstValueAndThenSlides() {
         var island = IslandPresentation(layout: Self.closed)
-        island.setLevel(0.6)
+        island.setLevel(of: Self.bar(.volume, 0.6))
         island.move(to: Self.volume, as: .hudIn, motion: Motion())
         #expect(island.frame.level == 0.6)
         run(&island, seconds: 0.4)
-        island.setLevel(0.7)
+        island.setLevel(of: Self.bar(.volume, 0.7))
         #expect(island.frame.level == 0.6)
         run(&island, seconds: 0.05)
         #expect(island.frame.level > 0.6 && island.frame.level < 0.7)
         run(&island, seconds: 1)
         #expect(island.frame.level == 0.7)
+        island.setLevel(of: Self.bar(.brightness, 0.2))
+        #expect(island.frame.level == 0.2)
     }
+
+    @Test func barDoesNotGrowOutOfANotice() {
+        var island = IslandPresentation(layout: Self.closed)
+        island.setLevel(of: Self.bar(.volume, 0.3))
+        island.setLevel(of: .alert(.battery))
+        island.move(to: Self.volume, as: .hudIn, motion: Motion())
+        run(&island, seconds: 0.5)
+        island.setLevel(of: Self.bar(.volume, 0.8))
+        #expect(island.frame.level == 0.8)
+    }
+
+    private static func bar(_ kind: HUD.Kind, _ level: Double) -> Overlay { .hud(HUD(kind: kind, level: level)) }
 
     @Test(arguments: MotionPreset.allCases)
     func aHundredInterruptionsNeverJump(preset: MotionPreset) {

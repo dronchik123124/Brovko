@@ -52,6 +52,7 @@ public struct IslandPresentation: Equatable, Sendable {
     private var pushLeft = SpringValue(0)
     private var pushRight = SpringValue(0)
     private var isPulled = false
+    private var shownIndicator: HUD.Kind?
 
     private static let shape: [WritableKeyPath<IslandPresentation, SpringValue> & Sendable] = [
         \.left, \.right, \.top, \.bottom, \.topRadius, \.bottomRadius, \.lift,
@@ -123,12 +124,21 @@ public struct IslandPresentation: Equatable, Sendable {
         aim(at: layout, with: motion.spring(for: .hoverIn))
     }
 
-    /// The bar of an indicator that is already on screen moves to the new value. A new one starts from it.
-    public mutating func setLevel(_ value: Double) {
-        if overlay.value < 0.05 {
-            level = SpringValue(value)
-        } else {
-            level.animate(to: value, with: motion.spring(for: .bar))
+    /// The bar of an indicator that is still on screen moves to the new value. A new one starts from it.
+    public mutating func setLevel(of overlay: Overlay?) {
+        switch overlay {
+        case .hud(let hud):
+            let value = hud.isMuted ? 0 : hud.level
+            if shownIndicator == hud.kind, self.overlay.value >= 0.05 {
+                level.animate(to: value, with: motion.spring(for: .bar))
+            } else {
+                level = SpringValue(value)
+            }
+            shownIndicator = hud.kind
+        case .alert, .peek:
+            shownIndicator = nil
+        case nil:
+            break
         }
     }
 
