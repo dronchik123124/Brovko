@@ -21,6 +21,7 @@ final class MediaKeys {
     @ObservationIgnored private var watcher: KeyAccessWatcher?
     @ObservationIgnored private var sight: SightWatcher?
     @ObservationIgnored private var hasAsked = false
+    @ObservationIgnored private var lastRun = 0
     @ObservationIgnored private var returning: NSObjectProtocol?
 
     init() {
@@ -52,6 +53,7 @@ final class MediaKeys {
         } else if !isReplacing, let watcher {
             watcher.stop()
             self.watcher = nil
+            sight?.stop()
             sight = nil
         }
         update()
@@ -91,12 +93,13 @@ final class MediaKeys {
     }
 
     private func start() {
+        lastRun += 1
         let run = MediaKeyTap { [weak self] press in
             DispatchQueue.main.async { self?.pressed?(press) }
         } seen: { [seen] sighting in
             seen?(sighting)
-        } ended: { [weak self] ending in
-            DispatchQueue.main.async { self?.ended(ending) }
+        } ended: { [weak self, lastRun] ending in
+            DispatchQueue.main.async { self?.ended(ending, run: lastRun) }
         }
         run.claimed = wanted
         tap.withLock { $0 = run }
@@ -104,9 +107,10 @@ final class MediaKeys {
         Log.app.notice("Started to take media keys")
     }
 
-    private func ended(_ ending: MediaKeyTap.Ending) {
+    private func ended(_ ending: MediaKeyTap.Ending, run: Int) {
         Log.app.notice("Stopped to take media keys: \(String(describing: ending), privacy: .public)")
-        guard ending != .stopped else { return }
+        // A late word from an old tap says nothing about the one that works now
+        guard ending != .stopped, run == lastRun else { return }
         tap.withLock { $0 = nil }
         access = KeyAccess.current
         isFailed = access == .granted

@@ -14,7 +14,7 @@ final class SightWatcher {
     private(set) var isClear = true
     private let changed: @MainActor (Bool) -> Void
     private var obstacles: Set<Obstacle> = []
-    private var observers: [NSObjectProtocol] = []
+    private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
 
     init(changed: @escaping @MainActor (Bool) -> Void) {
         self.changed = changed
@@ -42,9 +42,14 @@ final class SightWatcher {
     }
 
     private func listen(_ center: NotificationCenter, _ name: Notification.Name, _ handle: @escaping @MainActor (SightWatcher) -> Void) {
-        observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+        observers.append((center, center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { if let self { handle(self) } }
-        })
+        }))
+    }
+
+    func stop() {
+        for (center, token) in observers { center.removeObserver(token) }
+        observers = []
     }
 
     /// The session knows better than a chain of notifications, one of which can get lost.

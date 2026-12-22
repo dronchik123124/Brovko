@@ -83,7 +83,7 @@ final class MediaKeyTap: Sendable {
             }
             return (state.port, state.loop)
         }
-        if let port { CFMachPortInvalidate(port) }
+        if let port { Self.close(port) }
         if let loop { CFRunLoopStop(loop) }
     }
 
@@ -104,8 +104,14 @@ final class MediaKeyTap: Sendable {
         }
         // If `stop` comes right here, the port is already invalid and the empty loop returns at once
         if isWanted { CFRunLoopRun() }
-        CFMachPortInvalidate(port)
+        Self.close(port)
         ended(state.withLock { $0.ending } ?? .stopped)
+    }
+
+    /// An invalid port alone is not enough: macOS goes on waiting for a callback that is stuck.
+    private static func close(_ port: CFMachPort) {
+        CGEvent.tapEnable(tap: port, enable: false)
+        CFMachPortInvalidate(port)
     }
 
     private static let callback: CGEventTapCallBack = { _, type, event, context in
@@ -131,10 +137,15 @@ final class MediaKeyTap: Sendable {
     }
 
     private func revive() {
+        // Closing the tap brings us here too
+        guard state.withLock({ $0.ending == nil }) else { return }
         guard KeyAccess.isGranted else { return stop(.accessLost) }
         let now = ContinuousClock.now
         stalls = stalls.filter { now - $0 < Self.stallMemory } + [now]
         guard stalls.count <= Self.maximumStalls else { return stop(.tooSlow) }
-        if let port = state.withLockUnchecked(\.port) { CGEvent.tapEnable(tap: port, enable: true) }
+        // Under the lock, or a `stop` in between would be undone
+        state.withLockUnchecked { state in
+            if let port = state.port { CGEvent.tapEnable(tap: port, enable: true) }
+        }
     }
 }
