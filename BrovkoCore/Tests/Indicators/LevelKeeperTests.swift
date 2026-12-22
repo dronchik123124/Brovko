@@ -11,8 +11,8 @@ struct LevelKeeperTests {
 
     @Test(arguments: [
         (0.5, true, 0.5625), (0.5, false, 0.4375),
-        // Automatic brightness leaves odd numbers behind. A grid point that is almost here is skipped.
-        (0.5587, true, 0.625), (0.3462, true, 0.375), (0.5662, false, 0.5),
+        // Automatic brightness leaves odd numbers behind. These pairs come from macOS itself.
+        (0.5587, true, 0.625), (0.3462, true, 0.375), (0.3462, false, 0.25), (0.5587, false, 0.5), (0.52, false, 0.4375),
         (0.97, true, 1), (0.02, false, 0),
     ])
     mutating func movesAlongTheGrid(from: Double, up: Bool, to: Double) {
@@ -36,7 +36,7 @@ struct LevelKeeperTests {
 
     @Test mutating func theWayToTheEndIsNotAPushYet() {
         #expect(press(up: true, reading: 0.9375).limit == nil)
-        #expect(press(up: true, reading: 0.99).limit == nil)
+        #expect(press(up: true, reading: 0.99) == LevelKeeper.Step(level: 1))
     }
 
     /// The device rounds to its own steps, so the answer is never exactly what was asked.
@@ -108,7 +108,7 @@ struct LevelKeeperTests {
     @Test mutating func aChangeFromOutsideIsTheNewStart() {
         press(up: true, reading: 0.5)
         #expect(press(up: true, reading: 0.2).level == 0.25)
-        #expect(press(up: false, reading: 0.8).level == 0.75)
+        #expect(press(up: false, reading: 0.8).level == 0.6875)
     }
 
     @Test mutating func brokenReadingDoesNotLeaveTheRange() {

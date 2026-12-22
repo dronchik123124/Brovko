@@ -36,15 +36,13 @@ public struct LevelKeeper: Equatable, Sendable {
     public mutating func press(up isUp: Bool, isFine: Bool, reading: Double) -> Step {
         let reading = Self.clean(reading)
         countMisses(isUp: isUp, reading: reading)
-        let start = level(for: reading)
-        if start >= 1 - 1e-6, isUp { return Step(level: 1, limit: .upper) }
-        if start <= 1e-6, !isUp { return Step(level: 0, limit: .lower) }
+        // The same rule as in macOS: first to the nearest fine step, then a whole step from there
+        let start = (level(for: reading) * Self.fineSteps).rounded() / Self.fineSteps
+        if start == 1, isUp { return Step(level: 1, limit: .upper) }
+        if start == 0, !isUp { return Step(level: 0, limit: .lower) }
 
         let steps = isFine ? Self.fineSteps : Self.steps
-        let position = start * steps
-        // A point that is almost here would feel like a press that did nothing
-        let next = isUp ? (position + 0.25).rounded(.down) + 1 : (position - 0.25).rounded(.up) - 1
-        let level = (next / steps).clamped(to: 0...1)
+        let level = (((start * steps) + (isUp ? 1 : -1)).rounded(.down) / steps).clamped(to: 0...1)
         last = Request(level: level, isUp: isUp, before: reading)
         return Step(level: level)
     }
