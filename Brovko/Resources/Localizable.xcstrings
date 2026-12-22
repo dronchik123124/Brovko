@@ -1,0 +1,798 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%.2fx" : {
+      "shouldTranslate" : false
+    },
+    "%lld pt" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pt"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
+    },
+    "A thin light line around the open card, so it stands out on a dark desktop." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тонка світла лінія навколо відкритої картки, щоб її було видно на темному тлі."
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про Brovko"
+          }
+        }
+      }
+    },
+    "Activity width on each side" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ширина активності з кожного боку"
+          }
+        }
+      }
+    },
+    "Agent Sessions" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent Sessions"
+          }
+        }
+      }
+    },
+    "All displays" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі екрани"
+          }
+        }
+      }
+    },
+    "Battery" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Батарея"
+          }
+        }
+      }
+    },
+    "Behaviour" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поведінка"
+          }
+        }
+      }
+    },
+    "Bounce" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пружність"
+          }
+        }
+      }
+    },
+    "Bouncy" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пружний"
+          }
+        }
+      }
+    },
+    "Brightness" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Яскравість"
+          }
+        }
+      }
+    },
+    "Brovko" : {
+      "shouldTranslate" : false
+    },
+    "Brovko is an independent project, not affiliated with or endorsed by Anthropic or Apple." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko - незалежний проєкт, не пов'язаний з Anthropic чи Apple і не схвалений ними."
+          }
+        }
+      }
+    },
+    "Brovko Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування Brovko"
+          }
+        }
+      }
+    },
+    "Built-in display" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вбудований екран"
+          }
+        }
+      }
+    },
+    "Calendar" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календар"
+          }
+        }
+      }
+    },
+    "Calm" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спокійний"
+          }
+        }
+      }
+    },
+    "Connectivity" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пристрої"
+          }
+        }
+      }
+    },
+    "Contrast outline" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контрастний контур"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свій"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звичайний"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран"
+          }
+        }
+      }
+    },
+    "Display on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Де показувати"
+          }
+        }
+      }
+    },
+    "Display with the pointer" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран з курсором"
+          }
+        }
+      }
+    },
+    "Draws a notch on displays that do not have one. Without it, those displays get a floating capsule that comes out when you touch the middle of the top edge." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Малює чолку на екранах, де її немає. Без цього там з'являється капсула, якщо торкнутися курсором середини верхнього краю."
+          }
+        }
+      }
+    },
+    "English" : {
+      "shouldTranslate" : false
+    },
+    "Expand on hover" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розкривати при наведенні"
+          }
+        }
+      }
+    },
+    "Focus" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зосередження"
+          }
+        }
+      }
+    },
+    "Force simulated notch" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Малювати чолку"
+          }
+        }
+      }
+    },
+    "Free and open source, under the MIT license." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовний, з відкритим кодом, ліцензія MIT."
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загальні"
+          }
+        }
+      }
+    },
+    "Gestures" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жести"
+          }
+        }
+      }
+    },
+    "Haptic feedback" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тактильний відгук"
+          }
+        }
+      }
+    },
+    "Hide from screen capture" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати із записів екрана"
+          }
+        }
+      }
+    },
+    "Hide in fullscreen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати на повному екрані"
+          }
+        }
+      }
+    },
+    "Hide in Mission Control" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати в Mission Control"
+          }
+        }
+      }
+    },
+    "Hitting the limit" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удар об край"
+          }
+        }
+      }
+    },
+    "Hover" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наведення"
+          }
+        }
+      }
+    },
+    "Indicators" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Індикатори"
+          }
+        }
+      }
+    },
+    "Keeps the island out of screenshots and recordings. Some apps and macOS versions may ignore this, so do not rely on it to hide private things." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець не потрапляє на знімки та записи екрана. Деякі додатки й версії macOS можуть це ігнорувати, тому не покладайся на цей перемикач, якщо треба сховати щось особисте."
+          }
+        }
+      }
+    },
+    "Keyboard brightness" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підсвітка клавіатури"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мова"
+          }
+        }
+      }
+    },
+    "Launch at login" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускати під час входу в систему"
+          }
+        }
+      }
+    },
+    "Live Activities" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Живі активності"
+          }
+        }
+      }
+    },
+    "Lock Screen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран блокування"
+          }
+        }
+      }
+    },
+    "macOS is waiting for your approval" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS чекає на твій дозвіл"
+          }
+        }
+      }
+    },
+    "Main display" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Головний екран"
+          }
+        }
+      }
+    },
+    "Motion" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рух"
+          }
+        }
+      }
+    },
+    "Natural movement" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Природний напрямок"
+          }
+        }
+      }
+    },
+    "No accounts, no analytics, no telemetry." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без реєстрації, аналітики й телеметрії."
+          }
+        }
+      }
+    },
+    "Notch height" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Висота чолки"
+          }
+        }
+      }
+    },
+    "Notch width" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ширина чолки"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення"
+          }
+        }
+      }
+    },
+    "Now Playing" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зараз грає"
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити"
+          }
+        }
+      }
+    },
+    "Opening" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розкриття"
+          }
+        }
+      }
+    },
+    "Opens the card when the pointer rests on the notch, without a click." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Картка відкривається без кліку, коли курсор затримується на чолці."
+          }
+        }
+      }
+    },
+    "Pause Brovko" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Призупинити Brovko"
+          }
+        }
+      }
+    },
+    "Play on the notch" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати на чолці"
+          }
+        }
+      }
+    },
+    "Preset" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Характер"
+          }
+        }
+      }
+    },
+    "Quit Brovko" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершити Brovko"
+          }
+        }
+      }
+    },
+    "Reduce Motion is on in System Settings, so the island uses short fades and no bounce." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У системних налаштуваннях увімкнено зменшення руху, тому острівець змінюється швидко й плавно, без пружних рухів."
+          }
+        }
+      }
+    },
+    "Restore defaults" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повернути стандартні"
+          }
+        }
+      }
+    },
+    "Resume Brovko" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновити Brovko"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування"
+          }
+        }
+      }
+    },
+    "Settings..." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування..."
+          }
+        }
+      }
+    },
+    "Soon" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скоро"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук"
+          }
+        }
+      }
+    },
+    "Speed" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Швидкість"
+          }
+        }
+      }
+    },
+    "Swipe to cycle activity" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп перемикає активності"
+          }
+        }
+      }
+    },
+    "Swipe to dismiss activity" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп ховає активність"
+          }
+        }
+      }
+    },
+    "Swipe to toggle open" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп відкриває і закриває"
+          }
+        }
+      }
+    },
+    "Swipe up on the closed island to tuck an activity away until something new happens in it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп вгору по закритому острівцю ховає активність, доки в ній не станеться щось нове."
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як у системі"
+          }
+        }
+      }
+    },
+    "The island follows your fingers: swipe down to open. Turn it off to reverse the direction." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець рухається за пальцями: свайп вниз відкриває. Вимкни, щоб змінити напрямок."
+          }
+        }
+      }
+    },
+    "Tuning" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підгонка"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версія %@"
+          }
+        }
+      }
+    },
+    "Volume" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гучність"
+          }
+        }
+      }
+    },
+    "When the card is open and there is more than one activity, swipe down for the next one." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли картка відкрита й активностей кілька, свайп вниз показує наступну."
+          }
+        }
+      }
+    },
+    "Українська" : {
+      "shouldTranslate" : false
+    }
+  },
+  "version" : "1.0"
+}
