@@ -92,4 +92,15 @@ struct NotchGeometryTests {
         #expect(NotchGeometry(screen: screen).windowFrame(canvas: IslandLayout.canvas).maxY == 982)
         #expect(NotchGeometry(screen: Self.external).windowFrame(canvas: IslandLayout.canvas).maxY == Self.external.frame.maxY)
     }
+
+    @Test(arguments: [0.0, 1, 3], [CGFloat(1), 2])
+    func sidesOfADrawnShapeFallOnWholePixels(correction: Double, scale: CGFloat) {
+        var screen = Self.external
+        screen.scale = scale
+        for isForced in [true, false] {
+            let geometry = NotchGeometry(screen: screen, tuning: NotchTuning(width: correction), forceDrawnNotch: isForced)
+            let side = geometry.restSize.width / 2 * scale
+            #expect(side == side.rounded())
+        }
+    }
 }

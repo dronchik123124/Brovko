@@ -109,6 +109,10 @@ public struct NotchGeometry: Equatable, Sendable {
         restSize = size
         // The camera is always in the middle. Some macOS versions report the areas beside it a little off.
         anchor = CGPoint(x: screen.frame.midX, y: screen.frame.maxY)
+        if style != .notch {
+            // With an odd number of pixels both sides would fall between two of them and look soft
+            size.width = (size.width * scale / 2).rounded() * 2 / scale
+        }
     }
 
     /// A window of a constant size around the island, aligned to whole pixels so the shape stays sharp.
