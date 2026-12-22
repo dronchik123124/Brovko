@@ -7,7 +7,7 @@ import os
 @MainActor
 @Observable
 final class MediaKeys {
-    private(set) var access = KeyAccess.current
+    private(set) var access = KeyAccess.remembered
     /// macOS did not let the tap work although the permission is there.
     private(set) var isFailed = false
 
@@ -21,6 +21,8 @@ final class MediaKeys {
     @ObservationIgnored private var watcher: KeyAccessWatcher?
     @ObservationIgnored private var sight: SightWatcher?
     @ObservationIgnored private var hasAsked = false
+    /// False while `access` may be out of date. Without permission even an attempt makes macOS ask its question.
+    @ObservationIgnored private var isAccessFresh = false
     @ObservationIgnored private var lastRun = 0
     @ObservationIgnored private var returning: NSObjectProtocol?
 
@@ -34,7 +36,11 @@ final class MediaKeys {
     }
 
     private func lookAgain() {
-        if watcher == nil { access = KeyAccess.current }
+        if let watcher { return watcher.look() }
+        Task {
+            let access = await Task.detached { KeyAccess.ask() }.value
+            if watcher == nil { self.access = access }
+        }
     }
 
     /// - Parameter isReplacing: the person wants our indicators instead of the ones from macOS.
@@ -43,10 +49,12 @@ final class MediaKeys {
         wanted = keys
         if isReplacing, watcher == nil {
             isFailed = false
+            isAccessFresh = false
             sight = SightWatcher { [weak self] _ in self?.update() }
-            let watcher = KeyAccessWatcher { [weak self, tap] access in
-                if access != .granted { tap.withLock(\.self)?.stop(.accessLost) }
-                DispatchQueue.main.async { self?.accessChanged(to: access) }
+            let watcher = KeyAccessWatcher { [tap] in
+                tap.withLock(\.self)?.stop(.accessLost)
+            } answered: { [weak self] access in
+                DispatchQueue.main.async { self?.accessAnswered(access) }
             }
             watcher.start()
             self.watcher = watcher
@@ -61,9 +69,10 @@ final class MediaKeys {
 
     /// The question of macOS comes only once. After that the way leads straight to its settings.
     func grant() {
-        let isAnswerable = !hasAsked && KeyAccess.ask()
+        let isAnswerable = !hasAsked && KeyAccess.request()
         hasAsked = true
         if !isAnswerable { NSWorkspace.shared.open(KeyAccess.settings) }
+        watcher?.expectAChange()
     }
 
     /// Once more after macOS refused.
@@ -72,15 +81,18 @@ final class MediaKeys {
         update()
     }
 
-    private func accessChanged(to access: KeyAccess) {
-        self.access = access
-        isFailed = false
-        Log.app.notice("Access to the keys: \(String(describing: access), privacy: .public)")
+    private func accessAnswered(_ access: KeyAccess) {
+        isAccessFresh = true
+        if access != self.access {
+            self.access = access
+            isFailed = false
+            Log.app.notice("Access to the keys: \(String(describing: access), privacy: .public)")
+        }
         update()
     }
 
     private func update() {
-        let shouldRun = !wanted.isEmpty && watcher != nil && access == .granted && !isFailed && sight?.isClear == true
+        let shouldRun = !wanted.isEmpty && watcher != nil && isAccessFresh && access == .granted && !isFailed && sight?.isClear == true
         if let running = tap.withLock(\.self) {
             running.claimed = shouldRun ? wanted : []
             if !shouldRun {
@@ -112,7 +124,9 @@ final class MediaKeys {
         // A late word from an old tap says nothing about the one that works now
         guard ending != .stopped, run == lastRun else { return }
         tap.withLock { $0 = nil }
-        access = KeyAccess.current
-        isFailed = access == .granted
+        // The next answer of the watcher decides whether to start again
+        isAccessFresh = false
+        isFailed = ending != .accessLost
+        watcher?.look()
     }
 }

@@ -88,12 +88,13 @@ final class MediaKeyTap: Sendable {
     }
 
     private func run() {
+        if let ending = state.withLock(\.ending) { return ended(ending) }
         // The thread keeps self alive until the end of this function, so the callback may borrow it
         guard let port = CGEvent.tapCreate(
             tap: .cghidEventTap, place: .headInsertEventTap, options: .defaultTap,
             eventsOfInterest: 1 << Self.systemDefined, callback: Self.callback,
             userInfo: Unmanaged.passUnretained(self).toOpaque()
-        ), let source = CFMachPortCreateRunLoopSource(nil, port, 0) else { return ended(.refused) }
+        ), let source = CFMachPortCreateRunLoopSource(nil, port, 0) else { return ended(state.withLock(\.ending) ?? .refused) }
         let loop = CFRunLoopGetCurrent()
         CFRunLoopAddSource(loop, source, .commonModes)
         let isWanted = state.withLockUnchecked { state in
@@ -105,7 +106,7 @@ final class MediaKeyTap: Sendable {
         // If `stop` comes right here, the port is already invalid and the empty loop returns at once
         if isWanted { CFRunLoopRun() }
         Self.close(port)
-        ended(state.withLock { $0.ending } ?? .stopped)
+        ended(state.withLock(\.ending) ?? .refused)
     }
 
     /// An invalid port alone is not enough: macOS goes on waiting for a callback that is stuck.
@@ -139,7 +140,8 @@ final class MediaKeyTap: Sendable {
     private func revive() {
         // Closing the tap brings us here too
         guard state.withLock({ $0.ending == nil }) else { return }
-        guard KeyAccess.isGranted else { return stop(.accessLost) }
+        // There is time to ask properly: until the tap works again, macOS does not wait for us
+        guard KeyAccess.ask() == .granted else { return stop(.accessLost) }
         let now = ContinuousClock.now
         stalls = stalls.filter { now - $0 < Self.stallMemory } + [now]
         guard stalls.count <= Self.maximumStalls else { return stop(.tooSlow) }
