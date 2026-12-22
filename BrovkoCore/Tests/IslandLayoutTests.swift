@@ -1,0 +1,78 @@
+import CoreGraphics
+import Testing
+@testable import BrovkoCore
+
+struct IslandLayoutTests {
+    static let notch = NotchGeometry(screen: NotchGeometryTests.builtIn)
+    static let capsule = NotchGeometry(screen: NotchGeometryTests.external)
+    static let volume = IslandEvent.overlay(.hud(HUD(kind: .volume, level: 0.4)), seconds: 1)
+
+    static let situations: [[IslandEvent]] = [
+        [], [.pointerEntered], [.activityStarted(.nowPlaying)], [.activityStarted(.nowPlaying), .pointerEntered],
+        [volume], [.overlay(.peek, seconds: 1)], [.clicked], [.activityStarted(.agentSessions), .clicked],
+    ]
+
+    static func state(_ events: [IslandEvent]) -> IslandState {
+        var state = IslandState()
+        for event in events { _ = state.handle(event, rules: IslandRules()) }
+        return state
+    }
+
+    static func layout(_ events: [IslandEvent], on geometry: NotchGeometry = notch) -> IslandLayout {
+        IslandLayout(state: state(events), geometry: geometry)
+    }
+
+    @Test func restingIslandIsExactlyTheNotch() {
+        let layout = Self.layout([])
+        #expect(layout.contour.body == CGRect(x: -92.5, y: 0, width: 185, height: 32))
+        #expect(layout.contour.topRadius == 0)
+        #expect(layout.lift == 0)
+        #expect(layout.content == .none)
+    }
+
+    @Test(arguments: situations)
+    func islandGrowsEquallyToBothSidesAndCoversTheNotch(events: [IslandEvent]) {
+        let layout = Self.layout(events)
+        #expect(layout.contour.left == -layout.contour.right)
+        #expect(layout.contour.right >= 92.5)
+        #expect(layout.contour.bottom >= 32)
+    }
+
+    @Test(arguments: situations)
+    func everythingFitsTheWindow(events: [IslandEvent]) {
+        for geometry in [Self.notch, Self.capsule] {
+            let box = Self.layout(events, on: geometry).contour.path().boundingBoxOfPath
+            #expect(box.width < IslandLayout.canvas.width - 80)
+            #expect(box.maxY < IslandLayout.canvas.height - 50)
+        }
+    }
+
+    @Test func hoverAddsTheSameAmountToAnyClosedShape() {
+        for events in [[], [.activityStarted(.nowPlaying)], [Self.volume]] as [[IslandEvent]] {
+            let calm = Self.layout(events).contour
+            let raised = Self.layout(events + [.pointerEntered]).contour
+            #expect(raised.width - calm.width == 12)
+            #expect(raised.height - calm.height == 4)
+        }
+    }
+
+    @Test func compactWidthHonoursTheLimit() {
+        let state = Self.state([.activityStarted(.nowPlaying)])
+        #expect(IslandLayout(state: state, geometry: Self.notch).contour.width == 265)
+        #expect(IslandLayout(state: state, geometry: Self.notch, maximumWing: 30).contour.width == 245)
+    }
+
+    @Test func restingCapsuleIsAboveTheScreen() {
+        #expect(Self.layout([], on: Self.capsule).contour.bottom < 0)
+        #expect(Self.layout([.pointerEntered], on: Self.capsule).contour.top == 6)
+    }
+
+    @Test func pullingDownStretchesAndPullingUpShrinks() {
+        let calm = Self.layout([])
+        #expect(calm.pulled(.down, by: 30).contour.height > calm.contour.height + 10)
+        let card = Self.layout([.clicked])
+        #expect(card.pulled(.up, by: 30).contour.height < card.contour.height - 10)
+        #expect(card.pulled(.up, by: 100_000).contour.height > 0)
+        #expect(calm.pulled(.right, by: 30).contour.left == calm.contour.left)
+    }
+}
