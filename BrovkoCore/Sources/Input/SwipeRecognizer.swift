@@ -41,6 +41,15 @@ public struct SwipeRecognizer: Sendable {
     static let flickDistance = 12.0
     static let flickSpeed = 500.0
     private static let speedWindow = 0.08
+    /// A very short flick can end within one or two events, and dividing by almost nothing would make anything fast.
+    private static let shortestSpan = 1.0 / 60
+
+    private struct Step: Sendable {
+        var start: Double
+        var end: Double
+        var dx: Double
+        var dy: Double
+    }
 
     private enum Axis: Sendable {
         case horizontal
@@ -52,7 +61,7 @@ public struct SwipeRecognizer: Sendable {
     private var y = 0.0
     private var isTracking = false
     private var isDragging = false
-    private var recent: [(time: Double, distance: Double)] = []
+    private var recent: [Step] = []
 
     public init() {}
 
@@ -78,13 +87,14 @@ public struct SwipeRecognizer: Sendable {
     private mutating func move(_ sample: Sample, accepts: (SwipeDirection) -> Bool) -> Output {
         x += sample.dx
         y += sample.dy
+        // Fingers that rested for a while and then moved did not spend that while on the move
+        let start = recent.last.map { max($0.end, sample.time - Self.shortestSpan) } ?? sample.time - Self.shortestSpan / 2
+        recent.append(Step(start: start, end: sample.time, dx: sample.dx, dy: sample.dy))
+        recent.removeAll { sample.time - $0.end > Self.speedWindow }
         if axis == nil, max(abs(x), abs(y)) >= Self.axisLock {
             axis = abs(x) > abs(y) ? .horizontal : .vertical
         }
         guard let axis else { return .ignored }
-
-        recent.append((sample.time, axis == .horizontal ? sample.dx : sample.dy))
-        recent.removeAll { sample.time - $0.time > Self.speedWindow }
 
         let (direction, distance) = travel(along: axis)
         guard accepts(direction) else {
@@ -104,13 +114,19 @@ public struct SwipeRecognizer: Sendable {
         defer { self = SwipeRecognizer() }
         guard let axis, isDragging else { return .ignored }
         let (direction, distance) = travel(along: axis)
-        recent.removeAll { time - $0.time > Self.speedWindow }
         let sign = direction == .down || direction == .right ? 1.0 : -1.0
-        let speed = sign * recent.reduce(0) { $0 + $1.distance } / Self.speedWindow
-        if distance >= Self.flickDistance, speed >= Self.flickSpeed, accepts(direction) {
+        if distance >= Self.flickDistance, sign * speed(along: axis, at: time) >= Self.flickSpeed, accepts(direction) {
             return .swiped(direction)
         }
         return .released
+    }
+
+    private func speed(along axis: Axis, at time: Double) -> Double {
+        // A touch often starts with an empty event, and the wait for the first real one is not a part of the movement
+        let steps = recent.filter { time - $0.end <= Self.speedWindow }.drop { $0.dx == 0 && $0.dy == 0 }
+        guard let first = steps.first else { return 0 }
+        let distance = steps.reduce(0) { $0 + (axis == .horizontal ? $1.dx : $1.dy) }
+        return distance / max(time - first.start, Self.shortestSpan)
     }
 
     private func travel(along axis: Axis) -> (SwipeDirection, Double) {

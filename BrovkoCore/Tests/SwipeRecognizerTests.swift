@@ -45,6 +45,36 @@ struct SwipeRecognizerTests {
         #expect(send(.ended) == .swiped(.up))
     }
 
+    @Test(arguments: [[24], [8, 8, 8], [2, 12, 10], [6, 6, 6, 6, 6, 6]] as [[Double]])
+    mutating func shortFlickIsEnoughWhenItIsFast(steps: [Double]) {
+        _ = send(.began)
+        for step in steps { _ = send(.changed, dy: step) }
+        #expect(send(.ended) == .swiped(.down))
+    }
+
+    /// Times of a real run, where the events came every 10 ms.
+    @Test mutating func waitForTheFirstMovementDoesNotSlowTheFlickDown() {
+        for (step, dy) in [0.0, 7, 7, 7].enumerated() {
+            _ = recognizer.handle(.init(phase: step == 0 ? .began : .changed, dy: dy, time: Double(step) * 0.01)) { _ in true }
+        }
+        #expect(recognizer.handle(.init(phase: .ended, time: 0.04)) { _ in true } == .swiped(.down))
+    }
+
+    @Test mutating func fingersThatStopBeforeLiftingDoNotFlick() {
+        _ = send(.began)
+        for _ in 0..<3 { _ = send(.changed, dy: 10) }
+        time += 0.2
+        #expect(send(.ended) == .released)
+    }
+
+    @Test mutating func flickCountsAfterTheFingersRested() {
+        _ = send(.began)
+        for _ in 0..<4 { _ = send(.changed, dy: 2) }
+        time += 0.3
+        for _ in 0..<2 { _ = send(.changed, dy: 10) }
+        #expect(send(.ended) == .swiped(.down))
+    }
+
     @Test mutating func directionIsLockedToTheFirstAxis() {
         _ = send(.began)
         _ = send(.changed, dx: 2, dy: 8)
