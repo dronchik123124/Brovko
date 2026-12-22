@@ -28,6 +28,14 @@ struct PreferencesTests {
         #expect(preferences.language == .ukrainian)
     }
 
+    @Test func aNewSettingInsideAGroupDoesNotResetTheGroup() {
+        let data = Data(#"{"motion": {"preset": "custom", "custom": {"open": {"speed": 1.5}}}}"#.utf8)
+        var expected = Preferences()
+        expected.motion.preset = .custom
+        expected.motion.custom.open.speed = 1.5
+        #expect(Preferences.decoded(from: data) == expected)
+    }
+
     @Test func numbersOutOfRangeComeBackIntoIt() {
         var broken = Preferences()
         broken.maximumWing = 5000
