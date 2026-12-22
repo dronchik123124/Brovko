@@ -38,6 +38,8 @@ extension IslandState {
         guard isHiding else { return [] }
         var effects = close()
         canReopen = false
+        // Nobody follows the pointer on a hidden island, so it has to enter again afterwards
+        isPointerInside = false
         effects += [.cancelTimer(.close), .cancelTimer(.openOnHover), .cancelTimer(.reopen)]
         waitingOverlay = nil
         if paused || overlay?.isHUD != true {

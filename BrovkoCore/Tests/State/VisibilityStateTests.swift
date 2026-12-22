@@ -49,4 +49,12 @@ struct VisibilityStateTests: IslandStateSuite {
         send(.timerFired(.endPreview))
         #expect(state.phase == .hidden)
     }
+
+    @Test(arguments: [IslandEvent.concealed, IslandEvent.paused])
+    mutating func pointerThatStayedOnTheNotchIsNoticedAgainAfterwards(hide: @Sendable (Bool) -> IslandEvent) {
+        send(.pointerEntered, hide(true))
+        #expect(!state.isPointerInside)
+        send(hide(false), .pointerEntered)
+        #expect(state.phase == .hover)
+    }
 }
