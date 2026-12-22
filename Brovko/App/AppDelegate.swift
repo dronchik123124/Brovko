@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var center: IslandCenter?
     #if DEBUG
     private var debugPanel: DebugPanel?
+    private var debugRemote: DebugRemote?
     #endif
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -23,6 +24,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #if DEBUG
         let debugPanel = DebugPanel(center: center)
         self.debugPanel = debugPanel
+        debugRemote = DebugRemote(center: center)
         menu.extras = [AppMenu.Extra(title: "Debug") { debugPanel.show() }]
         if UserDefaults.standard.bool(forKey: "showDebug") { debugPanel.show() }
         #endif
