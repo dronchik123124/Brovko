@@ -6,6 +6,9 @@ struct IndicatorWings: View {
     let hud: HUD
     @Environment(IslandContent.self) private var content
 
+    /// Half of the stretch, so the content stays in the middle of its side.
+    private static let share = 0.5
+
     var body: some View {
         HStack(spacing: 0) {
             HStack(spacing: 3) {
@@ -13,10 +16,12 @@ struct IndicatorWings: View {
                 if content.look(of: hud).showsPercent { IndicatorPercent(hud: hud) }
             }
             .frame(maxWidth: .infinity)
+            .offset(x: min(content.stretch, 0) * Self.share)
             Color.clear.frame(width: content.camera.width)
             IndicatorBar(level: content.level, look: content.look(of: hud))
                 .frame(width: 50, height: 6)
                 .frame(maxWidth: .infinity)
+                .offset(x: max(content.stretch, 0) * Self.share)
         }
         .frame(height: content.camera.height)
         .indicatorAccessibility(hud)

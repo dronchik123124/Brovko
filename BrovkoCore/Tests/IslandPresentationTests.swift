@@ -155,6 +155,7 @@ struct IslandPresentationTests {
         run(&island, seconds: 0.05)
         #expect(island.frame.contour.left < Self.volume.contour.left - 5)
         #expect(island.frame.contour.right == Self.volume.contour.right)
+        #expect(abs(island.frame.stretch - (island.frame.contour.left - Self.volume.contour.left)) < 1e-9)
     }
 
     @Test func releasedShapeReturns() {

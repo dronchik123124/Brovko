@@ -33,6 +33,8 @@ public struct IslandFrame: Equatable, Sendable {
     public var row: ContentLook
     /// Filled part of the indicator bar, from 0 to 1. A bouncy spring may go a little past the ends.
     public var level: Double
+    /// How far the last press at a limit has stretched the island: below zero to the left, above to the right.
+    public var stretch: Double
 }
 
 /// The moving island. It owns one spring per number, so any new move starts from what is on screen.
@@ -98,7 +100,8 @@ public struct IslandPresentation: Equatable, Sendable {
             overlay: ContentLook(visibility: overlay.value, motion: motion),
             card: ContentLook(visibility: card.value, motion: motion),
             row: ContentLook(visibility: row.value, motion: motion),
-            level: level.value
+            level: level.value,
+            stretch: pushRight.value - pushLeft.value
         )
     }
 

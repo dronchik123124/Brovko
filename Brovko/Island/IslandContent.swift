@@ -15,6 +15,7 @@ final class IslandContent {
     private(set) var cardActivity: ActivityKind?
     private(set) var camera = CGSize.zero
     private(set) var level = 0.0
+    private(set) var stretch = 0.0
     var looks: [HUD.Kind: IndicatorLook] = [:]
 
     @ObservationIgnored var clicked: () -> Void = {}
@@ -39,6 +40,7 @@ final class IslandContent {
 
     func follow(_ frame: IslandFrame) {
         if level != frame.level { level = frame.level }
+        if stretch != frame.stretch { stretch = frame.stretch }
     }
 
     /// Drops everything nobody can see, so that a clock or a wave does not run behind a closed island.
