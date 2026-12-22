@@ -99,10 +99,10 @@ private struct KeyAccessRow: View {
         case .granted:
             if #available(macOS 27.3, *) { "While Brovko takes the keys, macOS shows its own mark in the menu bar." } else { nil }
         case .partial:
-            "Brovko may control other apps, but not take the keys. In System Settings choose Bypass System Protections for it, Choose Apps is not enough."
+            "Brovko may control other apps, but not take the keys. In System Settings choose Override System Protections for it, Choose Apps is not enough."
         case .missing:
             if #available(macOS 27.3, *) {
-                "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Bypass System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar."
+                "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Override System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar."
             } else if #available(macOS 27, *) {
                 "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Device Control and Data Access."
             } else {

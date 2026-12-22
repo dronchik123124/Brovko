@@ -177,22 +177,22 @@
         }
       }
     },
-    "Brovko may control other apps, but not take the keys. In System Settings choose Bypass System Protections for it, Choose Apps is not enough." : {
+    "Brovko may control other apps, but not take the keys. In System Settings choose Override System Protections for it, Choose Apps is not enough." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brovko може керувати програмами, але не може забирати клавіші. У Системних параметрах вибери для нього «Обійти засоби безпеки системи», вибору окремих програм замало."
+            "value" : "Brovko може керувати програмами, але не може забирати клавіші. У Системних параметрах вибери для нього повний обхід засобів безпеки системи, а не «Вибрати програми»."
           }
         }
       }
     },
-    "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Bypass System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar." : {
+    "Brovko needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Override System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Щоб забирати клавіші, Brovko потрібен твій дозвіл, а доти з'являються обидва індикатори. У Системних параметрах додай його до списку «Дозвіл на обхід захисту системи та програм» і вибери «Обійти засоби безпеки системи», вибору окремих програм замало. Після цього macOS показує в смузі меню свою позначку."
+            "value" : "Щоб забирати клавіші, Brovko потрібен твій дозвіл, а доти з'являються обидва індикатори. У Системних параметрах додай його до списку «Дозвіл на обхід захисту системи та програм» і вибери повний обхід засобів безпеки системи, а не «Вибрати програми». Після цього macOS показує в рядку меню свою позначку."
           }
         }
       }
