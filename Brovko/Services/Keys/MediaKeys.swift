@@ -21,6 +21,20 @@ final class MediaKeys {
     @ObservationIgnored private var watcher: KeyAccessWatcher?
     @ObservationIgnored private var sight: SightWatcher?
     @ObservationIgnored private var hasAsked = false
+    @ObservationIgnored private var returning: NSObjectProtocol?
+
+    init() {
+        // Nobody watches the permission while Brovko is paused, but it can be given all the same
+        returning = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.lookAgain() }
+        }
+    }
+
+    private func lookAgain() {
+        if watcher == nil { access = KeyAccess.current }
+    }
 
     /// - Parameter isReplacing: the person wants our indicators instead of the ones from macOS.
     /// - Parameter keys: what can be taken right now. Empty when the devices have nothing to change.
