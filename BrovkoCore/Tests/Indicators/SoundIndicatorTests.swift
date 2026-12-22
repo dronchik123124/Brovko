@@ -77,6 +77,16 @@ struct SoundIndicatorTests {
         #expect(press(.volumeDown)?.isMuted == nil)
     }
 
+    @Test mutating func whileSomebodyTalksTheMuteKeyStaysWithTheSystem() {
+        #expect(change(level: 0.5, at: 100) == nil)
+        sound.isMicrophoneOn = true
+        #expect(indicator.changed(to: sound, at: 200) == nil)
+        #expect(indicator.claims(sound) == [.volumeUp, .volumeDown])
+        sound.isMicrophoneOn = false
+        #expect(indicator.changed(to: sound, at: 300) == nil)
+        #expect(indicator.claims(sound).contains(.mute))
+    }
+
     @Test mutating func aDeviceThatCannotBeChangedKeepsAllKeysWithTheSystem() {
         #expect(indicator.claims(nil).isEmpty)
         #expect(indicator.claims(sound) == [.volumeUp, .volumeDown, .mute])

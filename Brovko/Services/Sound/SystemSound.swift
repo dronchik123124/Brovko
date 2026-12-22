@@ -40,13 +40,20 @@ final class SystemSound: SoundControl {
         private var report: (@MainActor (SoundState?) -> Void)?
         private var device: OutputDevice?
         private var output = SoundOutput.speaker
+        private var microphone: AudioObject?
         private var system: AudioObjectListener?
         private var listener: AudioObjectListener?
+        private var microphoneListener: AudioObjectListener?
+
+        private static let defaultMicrophone = AudioObject.Property(kAudioHardwarePropertyDefaultInputDevice)
+        private static let isRunning = AudioObject.Property(kAudioDevicePropertyDeviceIsRunningSomewhere)
 
         func start(report: @escaping @MainActor (SoundState?) -> Void) {
             queue.async { [self] in
                 self.report = report
-                let properties = [OutputDevice.defaultDevice, AudioObject.Property(kAudioHardwarePropertyServiceRestarted)]
+                let properties = [
+                    OutputDevice.defaultDevice, Self.defaultMicrophone, AudioObject.Property(kAudioHardwarePropertyServiceRestarted),
+                ]
                 system = AudioObjectListener(.system, properties) { [weak self] in
                     guard let self else { return }
                     queue.async { self.follow() }
@@ -78,6 +85,14 @@ final class SystemSound: SoundControl {
                     queue.async { self.notice() }
                 }
             }
+            microphoneListener?.stop()
+            microphone = AudioObject.system.value(Self.defaultMicrophone, like: AudioObjectID(0)).map(AudioObject.init)
+            microphoneListener = microphone.map { microphone in
+                AudioObjectListener(microphone, [Self.isRunning]) { [weak self] in
+                    guard let self else { return }
+                    queue.async { self.notice() }
+                }
+            }
             notice()
         }
 
@@ -90,7 +105,8 @@ final class SystemSound: SoundControl {
         private var state: SoundState? {
             guard let device, let level = device.volume else { return nil }
             return SoundState(
-                device: device.object.id, output: output, level: level, isMuted: device.isMuted, canMute: device.canMute
+                device: device.object.id, output: output, level: level, isMuted: device.isMuted, canMute: device.canMute,
+                isMicrophoneOn: microphone?.value(Self.isRunning, like: UInt32(0)) == 1
             )
         }
     }

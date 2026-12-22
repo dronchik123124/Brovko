@@ -6,13 +6,19 @@ public struct SoundState: Equatable, Sendable {
     public var level: Double
     public var isMuted: Bool
     public var canMute: Bool
+    /// Somebody is probably talking right now.
+    public var isMicrophoneOn: Bool
 
-    public init(device: UInt32, output: SoundOutput = .speaker, level: Double, isMuted: Bool = false, canMute: Bool = true) {
+    public init(
+        device: UInt32, output: SoundOutput = .speaker, level: Double, isMuted: Bool = false, canMute: Bool = true,
+        isMicrophoneOn: Bool = false
+    ) {
         self.device = device
         self.output = output
         self.level = level
         self.isMuted = isMuted
         self.canMute = canMute
+        self.isMicrophoneOn = isMicrophoneOn
     }
 }
 
@@ -39,7 +45,9 @@ public struct SoundIndicator: Equatable, Sendable {
     /// The keys that are safe to take from macOS. The others would do nothing in our hands.
     public func claims(_ sound: SoundState?) -> Set<MediaKey> {
         guard let sound, keeper.isObeyed else { return [] }
-        return sound.canMute ? [.volumeUp, .volumeDown, .mute] : [.volumeUp, .volumeDown]
+        // In a call macOS can turn off the microphone with the mute key. We cannot,
+        // and nobody should believe that they are not heard when they are.
+        return sound.canMute && !sound.isMicrophoneOn ? [.volumeUp, .volumeDown, .mute] : [.volumeUp, .volumeDown]
     }
 
     public mutating func press(_ press: MediaKeyPress, sound: SoundState, at time: Double) -> Order? {
@@ -67,9 +75,10 @@ public struct SoundIndicator: Equatable, Sendable {
         case .brightnessUp, .brightnessDown:
             return nil
         }
-        known = SoundState(
-            device: sound.device, output: sound.output, level: order.hud.level, isMuted: order.hud.isMuted, canMute: sound.canMute
-        )
+        var expected = sound
+        expected.level = order.hud.level
+        expected.isMuted = order.hud.isMuted
+        known = expected
         return order
     }
 
