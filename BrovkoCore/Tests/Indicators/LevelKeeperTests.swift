@@ -42,6 +42,11 @@ struct LevelKeeperTests {
         #expect(press(up: true, reading: 0.99) == LevelKeeper.Step(level: 1))
     }
 
+    @Test(arguments: [(0.995, true), (0.005, false)])
+    mutating func almostTheEndIsNotTheEnd(reading: Double, up: Bool) {
+        #expect(press(up: up, reading: reading) == LevelKeeper.Step(level: up ? 1 : 0))
+    }
+
     /// The device rounds to its own steps, so the answer is never exactly what was asked.
     @Test(arguments: [4.0, 5, 7, 10, 23, 100])
     mutating func coarseDeviceNeverGetsStuck(steps: Double) {
