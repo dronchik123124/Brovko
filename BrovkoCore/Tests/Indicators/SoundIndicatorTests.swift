@@ -11,12 +11,15 @@ struct SoundIndicatorTests {
     private mutating func press(_ key: MediaKey, isRepeat: Bool = false, _ modifiers: MediaKeyPress.Modifiers = []) -> SoundIndicator.Order? {
         time += 1
         let order = indicator.press(MediaKeyPress(key: key, isRepeat: isRepeat, modifiers: modifiers), sound: sound, at: time)
-        if let level = order?.level {
-            sound.level = level
-            indicator.answered(level)
-        }
-        if let isMuted = order?.isMuted { sound.isMuted = isMuted }
+        guard let order else { return nil }
+        if let level = order.level { sound.level = level }
+        if let isMuted = order.isMuted { sound.isMuted = isMuted }
+        indicator.answered(sound.level, to: order)
         return order
+    }
+
+    private mutating func refuse(_ key: MediaKey) {
+        if let order = indicator.press(MediaKeyPress(key: key), sound: sound, at: time) { indicator.answered(nil, to: order) }
     }
 
     private mutating func change(level: Double, isMuted: Bool = false, at time: Double) -> HUD? {
@@ -80,8 +83,7 @@ struct SoundIndicatorTests {
     }
 
     @Test mutating func aStubbornDeviceGetsItsKeysBackUntilAnotherOneComes() {
-        press(.volumeUp)
-        indicator.answered(nil)
+        refuse(.volumeUp)
         #expect(indicator.claims(sound).isEmpty)
         sound.device = 2
         _ = indicator.changed(to: sound, at: 0)
@@ -89,8 +91,7 @@ struct SoundIndicatorTests {
     }
 
     @Test mutating func theSameDeviceComingBackGetsAnotherChance() {
-        press(.volumeUp)
-        indicator.answered(nil)
+        refuse(.volumeUp)
         _ = indicator.changed(to: nil, at: 0)
         _ = indicator.changed(to: sound, at: 5)
         #expect(!indicator.claims(sound).isEmpty)
@@ -109,6 +110,13 @@ struct SoundIndicatorTests {
         #expect(indicator.changed(to: sound, at: 5) == nil)
         press(.mute)
         #expect(indicator.changed(to: sound, at: 6) == nil)
+    }
+
+    @Test mutating func theMuteKeyDoesNotBringBackAnOldLevel() {
+        press(.volumeUp)
+        sound.level = 0.3
+        #expect(press(.mute)?.hud.level == 0.3)
+        #expect(press(.volumeUp)?.level == 0.3125)
     }
 
     @Test mutating func tinyChangesAddUp() {

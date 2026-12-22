@@ -73,8 +73,11 @@ public struct SoundIndicator: Equatable, Sendable {
         return order
     }
 
-    /// - Parameter level: what the device says right after an order, or nothing if it reported an error.
-    public mutating func answered(_ level: Double?) { keeper.answered(level) }
+    /// - Parameter level: what the device says right after the order, or nothing if it reported an error.
+    public mutating func answered(_ level: Double?, to order: Order) {
+        // The level after an order that did not touch it says nothing about how the device follows
+        if order.level != nil || level == nil { keeper.answered(level) }
+    }
 
     /// Tells what to show when the device reports a change, whoever made it.
     public mutating func changed(to sound: SoundState?, at time: Double) -> HUD? {
