@@ -59,6 +59,9 @@ final class SystemSound: SoundControl {
             queue.async { [self] in
                 var isObeyed = device != nil
                 if let isMuted, device?.setMuted(isMuted) == false { isObeyed = false }
+                if let isMuted, let alerts = OutputDevice(OutputDevice.alertDevice), alerts.object != device?.object {
+                    _ = alerts.setMuted(isMuted)
+                }
                 if let level, device?.setVolume(level) == false { isObeyed = false }
                 let state = state, result = isObeyed
                 DispatchQueue.main.async { done(state, result) }
