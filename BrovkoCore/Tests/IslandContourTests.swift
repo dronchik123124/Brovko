@@ -11,7 +11,7 @@ struct IslandContourTests {
         #expect(path.contains(CGPoint(x: 211, y: 0.5)))
         #expect(!path.contains(CGPoint(x: -211, y: 14)))
         #expect(path.boundingBoxOfPath.minX < -210)
-        #expect(path.boundingBoxOfPath.minY == 0)
+        #expect(path.boundingBoxOfPath.minY == -IslandContour.overhang)
     }
 
     @Test func bottomCornersAreRounded() {
@@ -88,5 +88,11 @@ struct IslandContourTests {
         #expect(!line.contains(CGPoint(x: 0, y: 0.2)))
         #expect(line.contains(CGPoint(x: 0, y: 60)))
         #expect(attached.path().contains(CGPoint(x: 0, y: 0.2)))
+    }
+
+    @Test func pointerAtTheVeryTopIsInside() {
+        let shape = IslandContour(left: -100, right: 100, bottom: 60, topRadius: 8, bottomRadius: 20)
+        #expect(shape.path().contains(.zero))
+        #expect(shape.contains(.zero))
     }
 }

@@ -22,6 +22,9 @@ public struct IslandContour: Equatable, Sendable {
         self.isFloating = isFloating
     }
 
+    /// An attached shape goes on a little above the screen, where its window may reach too.
+    static let overhang: CGFloat = 2
+
     public var width: CGFloat { right - left }
     public var height: CGFloat { bottom - top }
 
@@ -58,12 +61,19 @@ public struct IslandContour: Equatable, Sendable {
 
         let flare = Corner(radius: topRadius, limit: height * 0.45)
         let corner = Corner(radius: bottomRadius, limit: min(half, height - flare.reach))
-        path.move(to: CGPoint(x: left - flare.reach, y: top))
+        if isOpen {
+            path.move(to: CGPoint(x: left - flare.reach, y: top))
+        } else {
+            path.move(to: CGPoint(x: left - flare.reach, y: top - Self.overhang))
+        }
         flare.add(to: path, at: CGPoint(x: left, y: top), from: CGVector(dx: -1, dy: 0), to: CGVector(dx: 0, dy: 1))
         corner.add(to: path, at: CGPoint(x: left, y: bottom), from: CGVector(dx: 0, dy: -1), to: CGVector(dx: 1, dy: 0))
         corner.add(to: path, at: CGPoint(x: right, y: bottom), from: CGVector(dx: -1, dy: 0), to: CGVector(dx: 0, dy: -1))
         flare.add(to: path, at: CGPoint(x: right, y: top), from: CGVector(dx: 0, dy: 1), to: CGVector(dx: 1, dy: 0))
-        if !isOpen { path.closeSubpath() }
+        if !isOpen {
+            path.addLine(to: CGPoint(x: right + flare.reach, y: top - Self.overhang))
+            path.closeSubpath()
+        }
         return path
     }
 }

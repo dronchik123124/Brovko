@@ -84,4 +84,12 @@ struct NotchGeometryTests {
         #expect(frame.minX == frame.minX.rounded())
         #expect(abs(frame.midX - geometry.anchor.x) <= 0.5)
     }
+
+    @Test func windowReachesOverTheTopEdgeUnlessADisplayIsThere() {
+        var screen = Self.builtIn
+        #expect(NotchGeometry(screen: screen).windowFrame(canvas: IslandLayout.canvas).maxY == 984)
+        screen.hasScreenAbove = true
+        #expect(NotchGeometry(screen: screen).windowFrame(canvas: IslandLayout.canvas).maxY == 982)
+        #expect(NotchGeometry(screen: Self.external).windowFrame(canvas: IslandLayout.canvas).maxY == Self.external.frame.maxY)
+    }
 }

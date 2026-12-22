@@ -9,6 +9,8 @@ public struct ScreenMetrics: Equatable, Sendable {
     public var rightOfNotch: CGRect?
     public var menuBarHeight: CGFloat
     public var scale: CGFloat
+    /// Another display continues above the top edge.
+    public var hasScreenAbove: Bool
 
     public init(
         frame: CGRect,
@@ -16,7 +18,8 @@ public struct ScreenMetrics: Equatable, Sendable {
         leftOfNotch: CGRect? = nil,
         rightOfNotch: CGRect? = nil,
         menuBarHeight: CGFloat = 24,
-        scale: CGFloat = 2
+        scale: CGFloat = 2,
+        hasScreenAbove: Bool = false
     ) {
         self.frame = frame
         self.topInset = topInset
@@ -24,6 +27,7 @@ public struct ScreenMetrics: Equatable, Sendable {
         self.rightOfNotch = rightOfNotch
         self.menuBarHeight = menuBarHeight
         self.scale = scale
+        self.hasScreenAbove = hasScreenAbove
     }
 
     /// The gap in the menu bar that macOS keeps for the camera.
@@ -71,6 +75,10 @@ public struct NotchGeometry: Equatable, Sendable {
     /// How far below the top edge the island hangs.
     public var gap: CGFloat
     public var scale: CGFloat
+    /// How far the window sticks out above the screen. A pointer pushed to the top stops exactly on the edge,
+    /// just outside a window that ends there, and its clicks would go to the menu bar.
+    /// With another display above there is no such stop, and a black strip would show up on it.
+    public var overhang: CGFloat
 
     static let drawnNotchWidth: CGFloat = 185
     static let capsuleWidth: CGFloat = 150
@@ -94,6 +102,8 @@ public struct NotchGeometry: Equatable, Sendable {
             gap = screen.topInset + Self.capsuleGap
         }
 
+        overhang = style == .capsule || screen.hasScreenAbove ? 0 : IslandContour.overhang
+
         size.width = max(size.width + tuning.width, 40)
         size.height = max(size.height + tuning.height, 16)
         restSize = size
@@ -104,6 +114,6 @@ public struct NotchGeometry: Equatable, Sendable {
     /// A window of a constant size around the island, aligned to whole pixels so the shape stays sharp.
     public func windowFrame(canvas: CGSize) -> CGRect {
         let x = ((anchor.x - canvas.width / 2) * scale).rounded() / scale
-        return CGRect(x: x, y: anchor.y - canvas.height, width: canvas.width, height: canvas.height)
+        return CGRect(x: x, y: anchor.y - canvas.height, width: canvas.width, height: canvas.height + overhang)
     }
 }
