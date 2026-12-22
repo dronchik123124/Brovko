@@ -41,20 +41,38 @@ final class ScreenWatcher {
     private let screensVanished: @MainActor () -> Void
     private var pending: Task<Void, Never>?
     private var observers: [NSObjectProtocol] = []
+    private var known = Layout.current
+
+    private struct Layout: Equatable {
+        var displays: [CGDirectDisplayID]
+        var metrics: [ScreenMetrics]
+
+        @MainActor static var current: Layout {
+            Layout(displays: NSScreen.screens.map(\.displayID), metrics: NSScreen.screens.map(\.metrics))
+        }
+    }
 
     init(vanished: @escaping @MainActor () -> Void, changed: @escaping @MainActor () -> Void) {
         screensVanished = vanished
         screensChanged = changed
         let workspace = NSWorkspace.shared.notificationCenter
-        listen(.default, NSApplication.didChangeScreenParametersNotification)
+        listen(.default, NSApplication.didChangeScreenParametersNotification) { watcher in
+            // A display that shows HDR sends this more than a hundred times a second with nothing in it for us
+            let layout = Layout.current
+            guard layout != watcher.known else { return }
+            watcher.known = layout
+            watcher.schedule()
+        }
         listen(workspace, NSWorkspace.screensDidWakeNotification)
         listen(workspace, NSWorkspace.didWakeNotification)
         listen(workspace, NSWorkspace.sessionDidBecomeActiveNotification)
     }
 
-    private func listen(_ center: NotificationCenter, _ name: Notification.Name) {
+    private func listen(
+        _ center: NotificationCenter, _ name: Notification.Name, handle: @escaping @MainActor (ScreenWatcher) -> Void = { $0.schedule() }
+    ) {
         observers.append(center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.schedule() }
+            MainActor.assumeIsolated { if let self { handle(self) } }
         })
     }
 
