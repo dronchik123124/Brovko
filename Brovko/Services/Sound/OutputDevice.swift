@@ -27,8 +27,9 @@ struct OutputDevice {
         mutes = Self.mutes(of: object)
     }
 
-    /// Everything that is worth listening to.
-    var properties: [AudioObject.Property] { [Self.level, Self.source] + mutes }
+    /// After a change of these everything about the device has to be found out again.
+    static let layout = [source, AudioObject.Property(kAudioDevicePropertyDeviceHasChanged)]
+    var values: [AudioObject.Property] { [Self.level] + mutes }
 
     var canMute: Bool { !mutes.isEmpty }
     /// One silent channel is enough, as in macOS.

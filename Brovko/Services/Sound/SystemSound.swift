@@ -42,7 +42,8 @@ final class SystemSound: SoundControl {
         private var output = SoundOutput.speaker
         private var recorders = Recorders()
         private var system: AudioObjectListener?
-        private var listener: AudioObjectListener?
+        private var layout: AudioObjectListener?
+        private var values: AudioObjectListener?
         private var processes: AudioObjectListener?
 
         func start(report: @escaping @MainActor (SoundState?) -> Void) {
@@ -78,11 +79,14 @@ final class SystemSound: SoundControl {
             }
         }
 
-        /// Also runs after the audio service was restarted, when every old listener is gone.
+        /// Also runs after the audio service was restarted, when every old listener is gone,
+        /// and when a device gets other controls than it had, for example a headset at the start of a call.
         private func follow() {
-            listener?.stop()
+            layout?.stop()
+            values?.stop()
             device = OutputDevice()
-            listener = device.map { listen($0.object, $0.properties) { $0.notice() } }
+            layout = device.map { listen($0.object, OutputDevice.layout) { $0.follow() } }
+            values = device.map { listen($0.object, $0.values) { $0.notice() } }
             notice()
         }
 
