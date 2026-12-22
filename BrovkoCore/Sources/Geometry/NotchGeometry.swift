@@ -70,6 +70,8 @@ public struct NotchGeometry: Equatable, Sendable {
 
     public var style: Style
     public var restSize: CGSize
+    /// The camera housing itself, without the corrections from the settings. Only a hardware notch has one.
+    public var housing: CGSize?
     /// The middle of the island on the top edge of the screen, in the global space.
     public var anchor: CGPoint
     /// How far below the top edge the island hangs.
@@ -91,6 +93,7 @@ public struct NotchGeometry: Equatable, Sendable {
         if let notch = screen.cameraHousing, !screen.hasSystemIsland {
             style = .notch
             size = notch.size
+            housing = notch.size
             gap = 0
         } else if forceDrawnNotch, !screen.hasSystemIsland {
             style = .drawnNotch
@@ -106,13 +109,13 @@ public struct NotchGeometry: Equatable, Sendable {
 
         size.width = max(size.width + tuning.width, 40)
         size.height = max(size.height + tuning.height, 16)
-        restSize = size
-        // The camera is always in the middle. Some macOS versions report the areas beside it a little off.
-        anchor = CGPoint(x: screen.frame.midX, y: screen.frame.maxY)
         if style != .notch {
             // With an odd number of pixels both sides would fall between two of them and look soft
             size.width = (size.width * scale / 2).rounded() * 2 / scale
         }
+        restSize = size
+        // The camera is always in the middle. Some macOS versions report the areas beside it a little off.
+        anchor = CGPoint(x: screen.frame.midX, y: screen.frame.maxY)
     }
 
     /// A window of a constant size around the island, aligned to whole pixels so the shape stays sharp.

@@ -91,8 +91,10 @@ public struct IslandLayout: Equatable, Sendable {
             }
         }
         if !isCapsule, state.phase == .hidden, state.isPaused || state.isConcealed {
-            // Nothing should be left on the screen, not even over the camera, where it would catch clicks
-            height = 0
+            // The right click has to work even now, and black over the camera cannot be seen.
+            // Anywhere else nothing may be left on the screen.
+            width = geometry.housing?.width ?? width
+            height = geometry.housing?.height ?? 0
         }
         contour = IslandContour(
             left: -width / 2, right: width / 2, top: top, bottom: top + height,

@@ -61,10 +61,17 @@ struct IslandLayoutTests {
     @Test(arguments: [IslandEvent.paused(true), .concealed(true)])
     func nothingIsLeftWhenTheIslandIsAway(event: IslandEvent) {
         let forced = NotchGeometry(screen: NotchGeometryTests.external, forceDrawnNotch: true)
-        for geometry in [Self.notch, forced] {
-            #expect(Self.layout([event], on: geometry).contour.path().isEmpty)
+        #expect(Self.layout([event], on: forced).contour.path().isEmpty)
+        #expect(Self.layout([event], on: Self.capsule).contour.path().boundingBoxOfPath.maxY < 0)
+        #expect(!Self.layout([.concealed(true), Self.volume], on: forced).contour.path().isEmpty)
+    }
+
+    @Test(arguments: [IslandEvent.paused(true), .concealed(true)])
+    func onlyTheCameraStillTakesTheRightClickWhenTheIslandIsAway(event: IslandEvent) {
+        let tuned = NotchGeometry(screen: NotchGeometryTests.builtIn, tuning: NotchTuning(width: 20, height: 20))
+        for geometry in [Self.notch, tuned] {
+            #expect(Self.layout([event], on: geometry).contour.body == CGRect(x: -92.5, y: 0, width: 185, height: 32))
         }
-        #expect(!Self.layout([.concealed(true), Self.volume]).contour.path().isEmpty)
     }
 
     @Test func hoverAddsTheSameAmountToAnyClosedShape() {
