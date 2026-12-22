@@ -88,6 +88,8 @@ public struct Motion: Equatable, Sendable {
         case push
         /// The shape chases the fingers during a swipe.
         case follow
+        /// A button inside the card goes down and comes back up.
+        case press
         case contentIn
         case contentOut
     }
@@ -107,6 +109,8 @@ public struct Motion: Equatable, Sendable {
     public var closeDelay: Double { reduceMotion ? 0 : 0.04 / tunings.open.speed }
     public var hiddenContentBlur: Double { reduceMotion ? 0 : 8 }
     public var hiddenContentScale: Double { reduceMotion ? 1 : 0.92 }
+    public var pressedScale: Double { reduceMotion ? 1 : 0.88 }
+    public var pressedOpacity: Double { reduceMotion ? 0.6 : 1 }
 
     /// How far a key press at the limit can stretch the island, and how hard one press pushes.
     public static let pushLimit = 16.0
@@ -129,6 +133,7 @@ public struct Motion: Equatable, Sendable {
         case .bar: SpringCurve(duration: 0.30 / tunings.hud.speed, bounce: 0.10)
         case .push: curve(0.40, tunings.edge)
         case .follow: SpringCurve(duration: 0.14, bounce: 0)
+        case .press: SpringCurve(duration: 0.25, bounce: 0.3)
         case .contentIn: SpringCurve(duration: 0.32 / tunings.open.speed, bounce: 0)
         case .contentOut: SpringCurve(duration: 0.17 / tunings.open.speed, bounce: 0)
         }
