@@ -28,6 +28,8 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.Brovko
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       CODE_SIGN_ENTITLEMENTS: Config/Brovko.entitlements
+      # The file holds only the keys Xcode cannot generate, the rest is merged into it
+      INFOPLIST_FILE: Config/Info.plist
       GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_LSUIElement: YES
       INFOPLIST_KEY_CFBundleDisplayName: Brovko

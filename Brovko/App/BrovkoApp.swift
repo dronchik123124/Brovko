@@ -1,10 +1,14 @@
-import SwiftUI
+import AppKit
 
 @main
-struct BrovkoApp: App {
-    var body: some Scene {
-        Settings {
-            EmptyView()
-        }
+@MainActor
+enum BrovkoApp {
+    private static let delegate = AppDelegate()
+
+    static func main() {
+        let app = NSApplication.shared
+        app.delegate = delegate
+        app.setActivationPolicy(.accessory)
+        app.run()
     }
 }

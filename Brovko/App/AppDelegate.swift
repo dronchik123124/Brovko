@@ -1,0 +1,38 @@
+import AppKit
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    private let settings = AppSettings()
+    private var settingsWindow: SettingsWindow?
+    private var menu: AppMenu?
+    private var statusItem: StatusItem?
+    private var center: IslandCenter?
+    #if DEBUG
+    private var debugPanel: DebugPanel?
+    #endif
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let settingsWindow = SettingsWindow(settings: settings, demo: NotchDemo { [weak self] kind in self?.center?.play(kind) })
+        let menu = AppMenu(settings: settings) { settingsWindow.show() }
+        let center = IslandCenter(settings: settings, menu: menu) { settingsWindow.show() }
+        self.settingsWindow = settingsWindow
+        self.menu = menu
+        self.center = center
+        statusItem = StatusItem(menu: menu, settings: settings)
+        NSApp.mainMenu = menu.makeMainMenu()
+        #if DEBUG
+        let debugPanel = DebugPanel(center: center)
+        self.debugPanel = debugPanel
+        menu.extras = [AppMenu.Extra(title: "Debug") { debugPanel.show() }]
+        if UserDefaults.standard.bool(forKey: "showDebug") { debugPanel.show() }
+        #endif
+        center.start()
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        // While paused there is nothing on the notch, and the icon may be hidden behind a crowded menu bar
+        settings.isPaused = false
+        settingsWindow?.show()
+        return false
+    }
+}
