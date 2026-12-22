@@ -48,6 +48,15 @@ struct IslandLayoutTests {
         }
     }
 
+    @Test(arguments: [IslandEvent.paused(true), .concealed(true)])
+    func nothingIsLeftWhenTheIslandIsAway(event: IslandEvent) {
+        let forced = NotchGeometry(screen: NotchGeometryTests.external, forceDrawnNotch: true)
+        for geometry in [Self.notch, forced] {
+            #expect(Self.layout([event], on: geometry).contour.path().isEmpty)
+        }
+        #expect(!Self.layout([.concealed(true), Self.volume]).contour.path().isEmpty)
+    }
+
     @Test func hoverAddsTheSameAmountToAnyClosedShape() {
         for events in [[], [.activityStarted(.nowPlaying)], [Self.volume]] as [[IslandEvent]] {
             let calm = Self.layout(events).contour

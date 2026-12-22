@@ -81,4 +81,12 @@ struct IslandContourTests {
             previous = next
         }
     }
+
+    @Test func edgeHasNoLineAlongTheTopOfTheScreen() {
+        let attached = IslandContour(left: -100, right: 100, bottom: 60, topRadius: 8, bottomRadius: 20)
+        let line = attached.edge().copy(strokingWithWidth: 1, lineCap: .butt, lineJoin: .round, miterLimit: 1)
+        #expect(!line.contains(CGPoint(x: 0, y: 0.2)))
+        #expect(line.contains(CGPoint(x: 0, y: 60)))
+        #expect(attached.path().contains(CGPoint(x: 0, y: 0.2)))
+    }
 }

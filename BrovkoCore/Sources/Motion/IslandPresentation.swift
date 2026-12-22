@@ -29,6 +29,8 @@ public struct IslandFrame: Equatable, Sendable {
     public var compact: ContentLook
     public var overlay: ContentLook
     public var card: ContentLook
+    /// Filled part of the indicator bar, from 0 to 1. A bouncy spring may go a little past the ends.
+    public var level: Double
 }
 
 /// The moving island. It owns one spring per number, so any new move starts from what is on screen.
@@ -46,6 +48,7 @@ public struct IslandPresentation: Equatable, Sendable {
     private var compact: SpringValue
     private var overlay: SpringValue
     private var card: SpringValue
+    private var level = SpringValue(0)
     private var pushLeft = SpringValue(0)
     private var pushRight = SpringValue(0)
     private var isPulled = false
@@ -54,7 +57,7 @@ public struct IslandPresentation: Equatable, Sendable {
         \.left, \.right, \.top, \.bottom, \.topRadius, \.bottomRadius, \.lift,
     ]
     private static let rest: [WritableKeyPath<IslandPresentation, SpringValue> & Sendable] = [
-        \.compact, \.overlay, \.card, \.pushLeft, \.pushRight,
+        \.compact, \.overlay, \.card, \.pushLeft, \.pushRight, \.level,
     ]
 
     public init(layout: IslandLayout, motion: Motion = Motion()) {
@@ -88,12 +91,13 @@ public struct IslandPresentation: Equatable, Sendable {
             lift: min(max(lift.value, 0), 1),
             compact: ContentLook(visibility: compact.value, motion: motion),
             overlay: ContentLook(visibility: overlay.value, motion: motion),
-            card: ContentLook(visibility: card.value, motion: motion)
+            card: ContentLook(visibility: card.value, motion: motion),
+            level: level.value
         )
     }
 
     public var isMoving: Bool {
-        (Self.shape + Self.rest).contains { !self[keyPath: $0].isSettled(within: 0.02) }
+        (Self.shape + Self.rest).contains { !self[keyPath: $0].isSettled(within: $0 == \.level ? 0.001 : 0.02) }
     }
 
     public mutating func move(to next: IslandLayout, as move: Motion.Move, motion: Motion) {
@@ -119,6 +123,15 @@ public struct IslandPresentation: Equatable, Sendable {
         aim(at: layout, with: motion.spring(for: .hoverIn))
     }
 
+    /// The bar of an indicator that is already on screen moves to the new value. A new one starts from it.
+    public mutating func setLevel(_ value: Double) {
+        if overlay.value < 0.05 {
+            level = SpringValue(value)
+        } else {
+            level.animate(to: value, with: motion.spring(for: .bar))
+        }
+    }
+
     /// Each new press adds less, because the island is already stretched.
     public mutating func push(_ limit: HUD.Limit) {
         let side: WritableKeyPath<IslandPresentation, SpringValue> = limit == .upper ? \.pushRight : \.pushLeft
@@ -130,7 +143,12 @@ public struct IslandPresentation: Equatable, Sendable {
     public mutating func advance(by time: Double) {
         for value in Self.shape + Self.rest { self[keyPath: value].advance(by: time) }
         guard !isMoving else { return }
-        for value in Self.shape + Self.rest { self[keyPath: value].snap(to: self[keyPath: value].target) }
+        finish()
+    }
+
+    /// Ends every movement at once. A hidden window gets no frames, so nothing would ever finish by itself.
+    public mutating func finish() {
+        for value in Self.shape + Self.rest { self[keyPath: value].snap(to: self[keyPath: value].destination) }
     }
 
     private mutating func aim(at next: IslandLayout, with spring: SpringCurve, after delay: Double = 0) {

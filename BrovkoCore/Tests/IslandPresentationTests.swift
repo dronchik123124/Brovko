@@ -49,6 +49,29 @@ struct IslandPresentationTests {
         #expect(island.frame.contour.height > before.contour.height)
     }
 
+    @Test func finishingSkipsToTheEndOfADelayedMove() {
+        var island = IslandPresentation(layout: Self.open)
+        island.move(to: Self.closed, as: .close, motion: Motion())
+        island.finish()
+        #expect(!island.isMoving)
+        #expect(island.frame.contour == Self.closed.contour)
+        #expect(island.frame.card.opacity == 0)
+    }
+
+    @Test func barStartsFromTheFirstValueAndThenSlides() {
+        var island = IslandPresentation(layout: Self.closed)
+        island.setLevel(0.6)
+        island.move(to: Self.volume, as: .hudIn, motion: Motion())
+        #expect(island.frame.level == 0.6)
+        run(&island, seconds: 0.4)
+        island.setLevel(0.7)
+        #expect(island.frame.level == 0.6)
+        run(&island, seconds: 0.05)
+        #expect(island.frame.level > 0.6 && island.frame.level < 0.7)
+        run(&island, seconds: 1)
+        #expect(island.frame.level == 0.7)
+    }
+
     @Test(arguments: MotionPreset.allCases)
     func aHundredInterruptionsNeverJump(preset: MotionPreset) {
         var random = SeededRandom(seed: 5)

@@ -32,7 +32,13 @@ public struct IslandContour: Equatable, Sendable {
         body.insetBy(dx: -margin, dy: -margin).contains(point)
     }
 
-    public func path() -> CGPath {
+    public func path() -> CGPath { path(isOpen: false) }
+
+    /// The visible edge, for drawing a thin line along it. A shape attached to the top of the screen
+    /// has no line there, otherwise it would shine right next to the camera.
+    public func edge() -> CGPath { path(isOpen: !isFloating) }
+
+    private func path(isOpen: Bool) -> CGPath {
         let path = CGMutablePath()
         guard width > 0.5, height > 0.5 else { return path }
         let half = width / 2
@@ -57,7 +63,7 @@ public struct IslandContour: Equatable, Sendable {
         corner.add(to: path, at: CGPoint(x: left, y: bottom), from: CGVector(dx: 0, dy: -1), to: CGVector(dx: 1, dy: 0))
         corner.add(to: path, at: CGPoint(x: right, y: bottom), from: CGVector(dx: -1, dy: 0), to: CGVector(dx: 0, dy: -1))
         flare.add(to: path, at: CGPoint(x: right, y: top), from: CGVector(dx: 0, dy: 1), to: CGVector(dx: 1, dy: 0))
-        path.closeSubpath()
+        if !isOpen { path.closeSubpath() }
         return path
     }
 }
