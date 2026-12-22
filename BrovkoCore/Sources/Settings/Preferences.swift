@@ -47,6 +47,12 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var maximumWing = 40.0
     public var motion = MotionSettings()
 
+    public var volume = IndicatorSettings(colors: .volume)
+    public var brightness = IndicatorSettings(colors: .brightness)
+    /// macOS has no way to replace this one, so it only watches.
+    public var keyboardLight = true
+    public var pushesAtTheLimit = true
+
     public static let wingRange: ClosedRange<Double> = 30...60
 
     public init() {}
@@ -115,6 +121,8 @@ public struct Preferences: Codable, Equatable, Sendable {
         tuning.width = tuning.width.clamped(to: NotchTuning.range)
         tuning.height = tuning.height.clamped(to: NotchTuning.range)
         maximumWing = maximumWing.clamped(to: Self.wingRange)
+        volume.clamp()
+        brightness.clamp()
         for tuning in [\MotionTunings.hover, \.open, \.hud, \.edge] {
             motion.custom[keyPath: tuning].speed = motion.custom[keyPath: tuning].speed.clamped(to: MotionTuning.speedRange)
             motion.custom[keyPath: tuning].bounce = motion.custom[keyPath: tuning].bounce.clamped(to: MotionTuning.bounceRange)

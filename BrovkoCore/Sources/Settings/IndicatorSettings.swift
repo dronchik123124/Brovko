@@ -1,0 +1,66 @@
+public enum BarStyle: String, CaseIterable, Codable, Sendable {
+    case monochrome
+    case colored
+    case gradient
+}
+
+public struct BarColor: Codable, Equatable, Sendable {
+    public var red: Double
+    public var green: Double
+    public var blue: Double
+
+    public init(red: Double, green: Double, blue: Double) {
+        self.red = red
+        self.green = green
+        self.blue = blue
+    }
+
+    mutating func clamp() {
+        red = red.clamped(to: 0...1)
+        green = green.clamped(to: 0...1)
+        blue = blue.clamped(to: 0...1)
+    }
+}
+
+/// The colours a person picked. All of them are kept, so trying another style never loses a choice.
+public struct BarColors: Codable, Equatable, Sendable {
+    public var single: BarColor
+    public var start: BarColor
+    public var end: BarColor
+
+    public init(single: BarColor, start: BarColor, end: BarColor) {
+        self.single = single
+        self.start = start
+        self.end = end
+    }
+
+    static let volume = BarColors(
+        single: BarColor(red: 0.98, green: 0.42, blue: 0.62),
+        start: BarColor(red: 0.42, green: 0.80, blue: 1), end: BarColor(red: 0.98, green: 0.42, blue: 0.62)
+    )
+    static let brightness = BarColors(
+        single: BarColor(red: 1, green: 0.80, blue: 0.27),
+        start: BarColor(red: 1, green: 0.52, blue: 0.25), end: BarColor(red: 1, green: 0.88, blue: 0.42)
+    )
+}
+
+/// How one indicator looks and whether it takes the place of the one from macOS.
+public struct IndicatorSettings: Codable, Equatable, Sendable {
+    public static let durationRange: ClosedRange<Double> = 0.5...5
+
+    public var isOn = true
+    public var replacesSystem = false
+    public var duration = 1.5
+    public var showsPercent = false
+    public var style = BarStyle.monochrome
+    public var colors: BarColors
+
+    init(colors: BarColors) { self.colors = colors }
+
+    mutating func clamp() {
+        duration = duration.clamped(to: Self.durationRange)
+        colors.single.clamp()
+        colors.start.clamp()
+        colors.end.clamp()
+    }
+}

@@ -29,11 +29,28 @@ struct PreferencesTests {
     }
 
     @Test func aNewSettingInsideAGroupDoesNotResetTheGroup() {
-        let data = Data(#"{"motion": {"preset": "custom", "custom": {"open": {"speed": 1.5}}}}"#.utf8)
+        let data = Data(#"{"volume": {"duration": 3, "style": "stripes"}, "motion": {"preset": "custom", "custom": {"open": {"speed": 1.5}}}}"#.utf8)
         var expected = Preferences()
+        expected.volume.duration = 3
         expected.motion.preset = .custom
         expected.motion.custom.open.speed = 1.5
         #expect(Preferences.decoded(from: data) == expected)
+    }
+
+    @Test func indicatorsKeepWithinTheirRanges() {
+        var broken = Preferences()
+        broken.volume.duration = 600
+        broken.brightness.duration = -1
+        broken.volume.colors.single = BarColor(red: 7, green: -2, blue: 0.5)
+        let preferences = Preferences.decoded(from: broken.encoded())
+        #expect(preferences.volume.duration == IndicatorSettings.durationRange.upperBound)
+        #expect(preferences.brightness.duration == IndicatorSettings.durationRange.lowerBound)
+        #expect(preferences.volume.colors.single == BarColor(red: 1, green: 0, blue: 0.5))
+    }
+
+    @Test func nothingIsTakenFromTheSystemUntilThePersonAsks() {
+        #expect(!Preferences().volume.replacesSystem)
+        #expect(!Preferences().brightness.replacesSystem)
     }
 
     @Test func numbersOutOfRangeComeBackIntoIt() {
