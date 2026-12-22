@@ -40,6 +40,11 @@ struct AudioObject: Hashable {
         return value?.takeRetainedValue() as String?
     }
 
+    func has(_ property: Property) -> Bool {
+        var address = property.address
+        return AudioObjectHasProperty(id, &address)
+    }
+
     func canSet(_ property: Property) -> Bool {
         var address = property.address, isSettable = DarwinBoolean(false)
         return AudioObjectHasProperty(id, &address)

@@ -50,7 +50,7 @@ final class SystemSound: SoundControl {
                 self.report = report
                 let properties = [OutputDevice.defaultDevice, AudioObject.Property(kAudioHardwarePropertyServiceRestarted)]
                 system = listen(.system, properties) { $0.follow() }
-                processes = listen(.system, [Recorders.processes]) { $0.followRecorders() }
+                processes = listen(.system, [Recorders.source]) { $0.followRecorders() }
                 followRecorders()
                 follow()
             }
@@ -100,7 +100,7 @@ final class SystemSound: SoundControl {
         }
 
         private func followRecorders() {
-            recorders.update { process in listen(process, [Recorders.isRecording]) { $0.followRecorders() } }
+            recorders.update { object, sign in listen(object, [sign]) { $0.followRecorders() } }
             notice()
         }
 
