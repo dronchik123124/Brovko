@@ -80,9 +80,11 @@ extension IslandState {
                 guard rules.swipes.contains(.toggleOpen) else { return [] }
                 return [.haptic(.trigger)] + open()
             }
-            guard rules.swipes.contains(.cycleActivity), activities.count > 1, let shown = openedActivity,
-                  let index = activities.firstIndex(of: shown) else { return [] }
+            guard rules.swipes.contains(.cycleActivity), !activities.isEmpty else { return [] }
+            // The idle page comes before the first activity
+            let index = openedActivity.flatMap { activities.firstIndex(of: $0) } ?? -1
             let next = activities[(index + 1) % activities.count]
+            guard next != openedActivity else { return [] }
             openedActivity = next
             chosen = next
             tucked.remove(next)

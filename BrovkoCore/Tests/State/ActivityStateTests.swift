@@ -88,4 +88,13 @@ struct ActivityStateTests: IslandStateSuite {
         #expect(send(.swiped(.left)).contains(.skipTrack(.next)))
         #expect(send(.swiped(.right)).contains(.skipTrack(.previous)))
     }
+
+    @Test mutating func swipeLeadsFromTheIdlePageToAnActivityThatStartedLater() {
+        send(.pointerEntered, .clicked, .activityStarted(.nowPlaying))
+        #expect(state.cardActivity == nil)
+        #expect(state.responds(to: .down, rules: rules))
+        send(.swiped(.down))
+        #expect(state.cardActivity == .nowPlaying)
+        #expect(!state.responds(to: .down, rules: rules))
+    }
 }
