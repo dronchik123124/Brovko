@@ -89,7 +89,8 @@ final class IslandCenter {
             hasOutline: preferences.contrastOutline,
             hasHaptics: preferences.hapticFeedback,
             hasNaturalSwipes: preferences.naturalSwipes,
-            hidesFromCapture: preferences.hideFromScreenCapture
+            hidesFromCapture: preferences.hideFromScreenCapture,
+            indicators: Dictionary(uniqueKeysWithValues: HUD.Kind.allCases.map { ($0, preferences.indicator($0).look) })
         )
 
         var old = Array(zip(placed, islands))

@@ -44,6 +44,19 @@ public struct BarColors: Codable, Equatable, Sendable {
     )
 }
 
+/// What the drawing of an indicator needs to know.
+public struct IndicatorLook: Equatable, Sendable {
+    public var style: BarStyle
+    public var colors: BarColors
+    public var showsPercent: Bool
+
+    public init(style: BarStyle, colors: BarColors, showsPercent: Bool = false) {
+        self.style = style
+        self.colors = colors
+        self.showsPercent = showsPercent
+    }
+}
+
 /// How one indicator looks and whether it takes the place of the one from macOS.
 public struct IndicatorSettings: Codable, Equatable, Sendable {
     public static let durationRange: ClosedRange<Double> = 0.5...5
@@ -56,6 +69,8 @@ public struct IndicatorSettings: Codable, Equatable, Sendable {
     public var colors: BarColors
 
     init(colors: BarColors) { self.colors = colors }
+
+    public var look: IndicatorLook { IndicatorLook(style: style, colors: colors, showsPercent: showsPercent) }
 
     mutating func clamp() {
         duration = duration.clamped(to: Self.durationRange)

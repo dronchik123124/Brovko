@@ -67,6 +67,9 @@ public struct Preferences: Codable, Equatable, Sendable {
         return rules
     }
 
+    /// Both kinds of light share one look.
+    public func indicator(_ kind: HUD.Kind) -> IndicatorSettings { kind == .volume ? volume : brightness }
+
     public func encoded() -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys

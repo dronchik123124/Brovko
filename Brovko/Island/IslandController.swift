@@ -10,6 +10,7 @@ struct IslandStyle: Equatable {
     var hasHaptics = true
     var hasNaturalSwipes = true
     var hidesFromCapture = false
+    var indicators: [HUD.Kind: IndicatorLook] = [:]
 }
 
 /// One island on one screen. Joins the state machine, the springs, the window and the pointer.
@@ -57,6 +58,7 @@ final class IslandController {
         panel.contentView = root
         panel.sharingType = style.hidesFromCapture ? .none : .readOnly
 
+        content.looks = style.indicators
         model.rules = style.rules
         model.stateChanged = { [unowned self] old, new in follow(old, new) }
         model.perform = { [unowned self] effect in perform(effect) }
@@ -106,6 +108,7 @@ final class IslandController {
         self.style = style
         self.geometry = geometry
         model.rules = style.rules
+        if style.indicators != old.0.indicators { content.looks = style.indicators }
         if style.hidesFromCapture != old.0.hidesFromCapture { panel.sharingType = style.hidesFromCapture ? .none : .readOnly }
         if geometry != old.1 { panel.setFrame(geometry.windowFrame(canvas: IslandLayout.canvas), display: true) }
         if !panel.isVisible { panel.orderFrontRegardless() }

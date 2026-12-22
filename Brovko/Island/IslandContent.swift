@@ -13,6 +13,7 @@ final class IslandContent {
     private(set) var cardActivity: ActivityKind?
     private(set) var camera = CGSize.zero
     private(set) var level = 0.0
+    var looks: [HUD.Kind: IndicatorLook] = [:]
 
     @ObservationIgnored var clicked: () -> Void = {}
     @ObservationIgnored var openSettings: () -> Void = {}
@@ -27,6 +28,10 @@ final class IslandContent {
             isCardShown = true
             cardActivity = state.cardActivity
         }
+    }
+
+    func look(of hud: HUD) -> IndicatorLook {
+        looks[hud.kind] ?? Preferences().indicator(hud.kind).look
     }
 
     func follow(_ frame: IslandFrame) {
