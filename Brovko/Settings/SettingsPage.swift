@@ -32,7 +32,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
 
     var isReady: Bool {
         switch self {
-        case .general, .motion, .about: true
+        case .general, .motion, .display, .sound, .about: true
         default: false
         }
     }

@@ -1,0 +1,101 @@
+import BrovkoCore
+import SwiftUI
+
+/// Everything that can be set for one indicator. The volume and the brightness differ only in a few words.
+struct IndicatorCards<Extra: View>: View {
+    @Environment(NotchDemo.self) private var notch
+    private let title: LocalizedStringResource
+    private let replacing: LocalizedStringResource
+    private let kind: HUD.Kind
+    @Binding private var settings: IndicatorSettings
+    private let extra: Extra
+
+    /// - Parameter replacing: explains what happens with the keys when the system indicator is replaced.
+    /// - Parameter extra: more rows at the end of the second card.
+    init(
+        _ title: LocalizedStringResource, replacing: LocalizedStringResource, kind: HUD.Kind,
+        settings: Binding<IndicatorSettings>, @ViewBuilder extra: () -> Extra
+    ) {
+        self.title = title
+        self.replacing = replacing
+        self.kind = kind
+        _settings = settings
+        self.extra = extra()
+    }
+
+    var body: some View {
+        SettingsCard {
+            ToggleRow(title, isOn: $settings.isOn)
+            if settings.isOn {
+                RowDivider()
+                ToggleRow("Replace the system indicator", note: replacing, isOn: $settings.replacesSystem)
+                if settings.replacesSystem { KeyAccessRow() }
+            }
+        }
+
+        if settings.isOn {
+            SettingsCard {
+                SliderRow(
+                    "Duration", value: $settings.duration, in: IndicatorSettings.durationRange, step: 0.1, dots: 10,
+                    text: "\(settings.duration, specifier: "%.1f") s"
+                )
+                RowDivider()
+                ToggleRow("Show percentage", isOn: $settings.showsPercent)
+                extra
+            }
+            .onChange(of: settings.showsPercent, demonstrate)
+
+            SettingsCard("Bar style") { BarStylePicker(settings: $settings) }
+                .onChange(of: settings.look, demonstrate)
+        }
+    }
+
+    private func demonstrate() {
+        notch.show(HUD(kind: kind, level: 0.62), settings.duration)
+    }
+}
+
+/// Tells what is missing before the keys can be taken, or nothing at all when everything works.
+private struct KeyAccessRow: View {
+    @Environment(MediaKeys.self) private var keys
+
+    var body: some View {
+        if let text {
+            RowDivider()
+            HStack(alignment: .center, spacing: 12) {
+                Image(systemName: isTrouble ? "exclamationmark.triangle.fill" : "info.circle")
+                    .foregroundStyle(isTrouble ? AnyShapeStyle(.orange) : AnyShapeStyle(.tertiary))
+                LText(text)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if keys.access != .granted {
+                    Button(action: keys.grant) { LText("Grant") }
+                }
+            }
+            .padding(12)
+        }
+    }
+
+    private var isTrouble: Bool { keys.access != .granted || keys.isFailed }
+
+    private var text: LocalizedStringResource? {
+        switch keys.access {
+        case .granted where keys.isFailed:
+            "macOS did not let Brovko take the keys, so they work as usual. Turn this off and on to try again."
+        case .granted:
+            if #available(macOS 27.3, *) { "While Brovko takes the keys, macOS shows its own mark in the menu bar." } else { nil }
+        case .partial:
+            "Brovko may control other apps, but not take the keys. In System Settings choose Override System Protections for it."
+        case .missing:
+            if #available(macOS 27.3, *) {
+                "Needs your permission. In System Settings add Brovko to System & App Protection Override and choose Override System Protections."
+            } else if #available(macOS 27, *) {
+                "Needs your permission. In System Settings turn on Brovko under Privacy & Security, Device Control and Data Access."
+            } else {
+                "Needs your permission. In System Settings turn on Brovko under Privacy & Security, Accessibility."
+            }
+        }
+    }
+}

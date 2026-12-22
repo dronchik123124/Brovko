@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%.1f s" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f с"
+          }
+        }
+      }
+    },
     "%.2fx" : {
       "shouldTranslate" : false
     },
@@ -74,6 +84,26 @@
         }
       }
     },
+    "Appears next to the one from macOS. Stays away while macOS adjusts the keyboard light by itself, because then it would come up all day long." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З'являється поруч із системним. Не показується, поки macOS сама підлаштовує підсвітку клавіатури, бо інакше вискакував би цілий день."
+          }
+        }
+      }
+    },
+    "Bar style" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стиль смужки"
+          }
+        }
+      }
+    },
     "Battery" : {
       "localizations" : {
         "uk" : {
@@ -124,6 +154,16 @@
         }
       }
     },
+    "Brightness indicator" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Індикатор яскравості"
+          }
+        }
+      }
+    },
     "Brovko" : {
       "shouldTranslate" : false
     },
@@ -137,12 +177,42 @@
         }
       }
     },
+    "Brovko may control other apps, but not take the keys. In System Settings choose Override System Protections for it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko може керувати програмами, але не може забирати клавіші. У Системних параметрах виберіть для нього обхід захисту системи."
+          }
+        }
+      }
+    },
     "Brovko Settings" : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Налаштування Brovko"
+          }
+        }
+      }
+    },
+    "Brovko takes the brightness keys, changes the brightness itself and shows only its own indicator. Without this both indicators appear. Works for the built-in display, all others stay with macOS." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko забирає клавіші яскравості, сам змінює яскравість і показує лише свій індикатор. Без цього з'являються обидва. Працює для вбудованого екрана, решта лишаються за macOS."
+          }
+        }
+      }
+    },
+    "Brovko takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS."
           }
         }
       }
@@ -173,6 +243,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Спокійний"
+          }
+        }
+      }
+    },
+    "Color" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір"
+          }
+        }
+      }
+    },
+    "Colored" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кольорова"
           }
         }
       }
@@ -257,6 +347,26 @@
         }
       }
     },
+    "Duration" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривалість"
+          }
+        }
+      }
+    },
+    "End color" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір у кінці"
+          }
+        }
+      }
+    },
     "English" : {
       "shouldTranslate" : false
     },
@@ -316,6 +426,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Жести"
+          }
+        }
+      }
+    },
+    "Gradient" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Градієнт"
+          }
+        }
+      }
+    },
+    "Grant" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволити"
           }
         }
       }
@@ -410,6 +540,16 @@
         }
       }
     },
+    "Keyboard light indicator" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Індикатор підсвітки клавіатури"
+          }
+        }
+      }
+    },
     "Language" : {
       "localizations" : {
         "uk" : {
@@ -450,6 +590,16 @@
         }
       }
     },
+    "macOS did not let Brovko take the keys, so they work as usual. Turn this off and on to try again." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS не дала Brovko забирати клавіші, тож вони працюють як звичайно. Вимкніть і ввімкніть це, щоб спробувати ще раз."
+          }
+        }
+      }
+    },
     "macOS is waiting for your approval" : {
       "localizations" : {
         "uk" : {
@@ -470,6 +620,16 @@
         }
       }
     },
+    "Monochrome" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Біла"
+          }
+        }
+      }
+    },
     "Motion" : {
       "localizations" : {
         "uk" : {
@@ -486,6 +646,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Природний напрямок"
+          }
+        }
+      }
+    },
+    "Needs your permission. In System Settings add Brovko to System & App Protection Override and choose Override System Protections." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен ваш дозвіл. У Системних параметрах додайте Brovko до списку «Дозвіл на обхід захисту системи та програм» і виберіть обхід захисту системи."
+          }
+        }
+      }
+    },
+    "Needs your permission. In System Settings turn on Brovko under Privacy & Security, Accessibility." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен ваш дозвіл. У Системних параметрах увімкніть Brovko: Приватність і безпека, Доступність."
+          }
+        }
+      }
+    },
+    "Needs your permission. In System Settings turn on Brovko under Privacy & Security, Device Control and Data Access." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен ваш дозвіл. У Системних параметрах увімкніть Brovko: Приватність і безпека, Керування пристроями й доступ до даних."
           }
         }
       }
@@ -600,6 +790,16 @@
         }
       }
     },
+    "Push at the limit" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поштовх на межі"
+          }
+        }
+      }
+    },
     "Quit Brovko" : {
       "localizations" : {
         "uk" : {
@@ -616,6 +816,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "У системних налаштуваннях увімкнено зменшення руху, тому острівець змінюється швидко й плавно, без пружних рухів."
+          }
+        }
+      }
+    },
+    "Replace the system indicator" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замінити системний індикатор"
           }
         }
       }
@@ -660,6 +870,16 @@
         }
       }
     },
+    "Show percentage" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати відсотки"
+          }
+        }
+      }
+    },
     "Soon" : {
       "localizations" : {
         "uk" : {
@@ -686,6 +906,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Швидкість"
+          }
+        }
+      }
+    },
+    "Start color" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір на початку"
           }
         }
       }
@@ -780,12 +1010,42 @@
         }
       }
     },
+    "Volume indicator" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Індикатор гучності"
+          }
+        }
+      }
+    },
     "When the card is open and there is more than one activity, swipe down for the next one." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коли картка відкрита й активностей кілька, свайп вниз показує наступну."
+          }
+        }
+      }
+    },
+    "When there is nowhere left to go, another press stretches the island a little. The same happens with brightness." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли далі вже нікуди, ще одне натискання трохи розтягує острівець. З яскравістю так само."
+          }
+        }
+      }
+    },
+    "While Brovko takes the keys, macOS shows its own mark in the menu bar." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки Brovko забирає клавіші, macOS показує свою позначку в рядку меню."
           }
         }
       }

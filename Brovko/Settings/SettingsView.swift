@@ -55,6 +55,8 @@ struct SettingsView: View {
                 switch page {
                 case .general: GeneralPage()
                 case .motion: MotionPage()
+                case .display: DisplayPage()
+                case .sound: SoundPage()
                 case .about: AboutPage()
                 default: EmptyView()
                 }

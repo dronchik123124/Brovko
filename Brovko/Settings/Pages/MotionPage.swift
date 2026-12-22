@@ -106,14 +106,3 @@ struct MotionPage: View {
         }
     }
 }
-
-/// Plays a movement on the real notch. The settings window knows nothing about the island itself.
-@MainActor
-@Observable
-final class NotchDemo {
-    @ObservationIgnored let play: @MainActor (MotionKind) -> Void
-
-    init(play: @escaping @MainActor (MotionKind) -> Void) {
-        self.play = play
-    }
-}

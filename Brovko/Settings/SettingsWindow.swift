@@ -5,14 +5,16 @@ import SwiftUI
 final class SettingsWindow: NSObject, NSWindowDelegate {
     private let settings: AppSettings
     private let demo: NotchDemo
+    private let keys: MediaKeys
     private var window: NSWindow?
     private var titleUpdate: ObservedUpdate<String>?
     private var otherApp: NSRunningApplication?
     private var appSwitch: NSObjectProtocol?
 
-    init(settings: AppSettings, demo: NotchDemo) {
+    init(settings: AppSettings, demo: NotchDemo, keys: MediaKeys) {
         self.settings = settings
         self.demo = demo
+        self.keys = keys
         super.init()
         remember(NSWorkspace.shared.frontmostApplication)
         appSwitch = NSWorkspace.shared.notificationCenter.addObserver(
@@ -67,6 +69,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             rootView: SettingsView()
                 .environment(settings)
                 .environment(demo)
+                .environment(keys)
                 .localized(by: settings.localizer)
         )
         // Otherwise the hidden title bar would be added to the height of the window

@@ -1,4 +1,5 @@
 import AppKit
+import BrovkoCore
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -14,7 +15,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     #endif
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let settingsWindow = SettingsWindow(settings: settings, demo: NotchDemo { [weak self] kind in self?.center?.play(kind) })
+        let show: @MainActor (HUD, Double) -> Void = { [weak self] hud, seconds in
+            self?.center?.send(.overlay(.hud(hud), seconds: seconds))
+        }
+        let keys = MediaKeys()
+        let demo = NotchDemo(play: { [weak self] kind in self?.center?.play(kind) }, show: show)
+        let settingsWindow = SettingsWindow(settings: settings, demo: demo, keys: keys)
         let menu = AppMenu(settings: settings) { settingsWindow.show() }
         let center = IslandCenter(settings: settings, menu: menu) { settingsWindow.show() }
         self.settingsWindow = settingsWindow
@@ -30,9 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if UserDefaults.standard.bool(forKey: "showDebug") { debugPanel.show() }
         #endif
         center.start()
-        let indicators = IndicatorCenter(settings: settings, keys: MediaKeys()) { hud, seconds in
-            center.send(.overlay(.hud(hud), seconds: seconds))
-        }
+        let indicators = IndicatorCenter(settings: settings, keys: keys, show: show)
         self.indicators = indicators
         indicators.start()
     }
