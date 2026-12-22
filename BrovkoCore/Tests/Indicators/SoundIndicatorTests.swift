@@ -186,6 +186,18 @@ struct LightIndicatorTests {
         #expect(indicator.changedByPerson(to: 0.4375, at: 0.2) == nil)
     }
 
+    @Test mutating func returningToTheLastLevelIsNewsAgain() {
+        #expect(indicator.changedByPerson(to: 0.5, at: 10) != nil)
+        // In between the light in the room took it down, and nobody told us
+        #expect(indicator.changedByPerson(to: 0.5, at: 3600) == HUD(kind: .brightness, level: 0.5))
+    }
+
+    @Test mutating func aDisplayWithItsOwnStepsShowsOneNumber() {
+        _ = indicator.press(MediaKeyPress(key: .brightnessUp), level: 0.5, at: 0)
+        indicator.answered(0.5627)
+        #expect(indicator.changedByPerson(to: 0.5627, at: 0.45) == nil)
+    }
+
     @Test mutating func itIsQuietRightAfterTheLaunch() {
         indicator.hush(from: 0)
         #expect(indicator.changedByPerson(to: 0.4, at: 1) == nil)
