@@ -1,0 +1,45 @@
+# Private notes and references
+/private/
+
+# Personal build settings
+Local.xcconfig
+
+# Secrets and signing material
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+
+# Build output
+/build/
+/dist/
+/DerivedData/
+.build/
+*.xcarchive
+*.xcresult
+*.dSYM
+*.dmg
+*.app
+*.log
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Swift Package Manager
+.swiftpm/
+
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
