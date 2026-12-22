@@ -27,7 +27,7 @@ final class DebugRemote {
         case "volume", "brightness", "keyboardLight":
             let hud = HUD(
                 kind: HUD.Kind(rawValue: name)!, level: number ?? 0.5, isMuted: words.contains("muted"),
-                output: words.compactMap(SoundOutput.init).first ?? .speaker,
+                output: words.compactMap(SoundOutput.init(rawValue:)).first ?? .speaker,
                 limit: words.contains("upper") ? .upper : words.contains("lower") ? .lower : nil
             )
             center.send(.overlay(.hud(hud), seconds: 1.5))

@@ -1,4 +1,5 @@
 import Foundation
+import UniformTypeIdentifiers
 
 /// What the sound comes out of, as far as the picture of the indicator is concerned.
 public enum SoundOutput: String, CaseIterable, Sendable {
@@ -8,7 +9,31 @@ public enum SoundOutput: String, CaseIterable, Sendable {
     case airPodsPro
     case airPodsMax
 
-    /// macOS says only "Bluetooth" about a wireless device, so the rest has to come from its name.
+    /// macOS knows a type for every product of Apple and Beats.
+    /// - Parameter model: the product and the vendor the way CoreAudio writes them, for example "200e 4c".
+    public init?(bluetoothModel model: String) {
+        let numbers = model.split(separator: " ").compactMap { UInt16($0, radix: 16) }
+        guard numbers.count == 2, let type = UTType(
+            tag: "\(numbers[1]):\(numbers[0])",
+            tagClass: UTTagClass(rawValue: "public.bluetooth-vendor-product-id"), conformingTo: nil
+        ) else { return nil }
+        func isKind(_ name: String) -> Bool { UTType(name).map(type.conforms) ?? false }
+        if isKind("com.apple.beats-pill") {
+            self = .speaker
+        } else if isKind("com.apple.airpods-max") {
+            self = .airPodsMax
+        } else if isKind("com.apple.airpods-pro") {
+            self = .airPodsPro
+        } else if isKind("com.apple.airpods") {
+            self = .airPods
+        } else if isKind("public.headphones") {
+            self = .headphones
+        } else {
+            return nil
+        }
+    }
+
+    /// For the products of everybody else there is only the name.
     /// Most of them are worn on the head, that is why everything unknown counts as headphones.
     public init(bluetoothName name: String) {
         let name = name.lowercased()

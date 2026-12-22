@@ -38,6 +38,14 @@ struct IndicatorLookTests {
         #expect(SoundOutput(bluetoothName: name) == output)
     }
 
+    @Test(arguments: [
+        ("200e 4c", SoundOutput.airPodsPro), ("200f 4c", .airPods), ("200a 4c", .airPodsMax), ("2006 4c", .headphones),
+        ("1234 57", nil), ("Speaker", nil), ("", nil),
+    ])
+    func bluetoothModelsAreKnownToTheSystem(model: String, output: SoundOutput?) {
+        #expect(SoundOutput(bluetoothModel: model) == output)
+    }
+
     @Test func percentIsRoundedAndSilentWhenMuted() {
         #expect(HUD(kind: .volume, level: 0.4375).percent == 44)
         #expect(HUD(kind: .volume, level: 0.004).percent == 1)
