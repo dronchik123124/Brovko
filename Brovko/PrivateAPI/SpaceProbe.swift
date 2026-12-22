@@ -18,17 +18,14 @@ struct SpaceProbe {
 
     init?() {
         guard
-            let library = dlopen("/System/Library/PrivateFrameworks/SkyLight.framework/SkyLight", RTLD_LAZY),
-            let connection = dlsym(library, "SLSMainConnectionID"),
-            let currentSpace = dlsym(library, "SLSManagedDisplayGetCurrentSpace"),
-            let spaceType = dlsym(library, "SLSSpaceGetType")
-        else {
-            Log.island.notice("SkyLight is not available, fullscreen Spaces will not be noticed")
-            return nil
-        }
-        self.connection = unsafeBitCast(connection, to: Connection.self)()
-        self.currentSpace = unsafeBitCast(currentSpace, to: CurrentSpace.self)
-        self.spaceType = unsafeBitCast(spaceType, to: SpaceType.self)
+            let library = PrivateLibrary("SkyLight"),
+            let connection = library.function("SLSMainConnectionID", as: Connection.self),
+            let currentSpace = library.function("SLSManagedDisplayGetCurrentSpace", as: CurrentSpace.self),
+            let spaceType = library.function("SLSSpaceGetType", as: SpaceType.self)
+        else { return nil }
+        self.connection = connection()
+        self.currentSpace = currentSpace
+        self.spaceType = spaceType
     }
 
     func isFullscreen(display: CGDirectDisplayID) -> Bool {
