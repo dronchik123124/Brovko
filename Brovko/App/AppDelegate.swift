@@ -29,7 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = StatusItem(menu: menu, settings: settings)
         NSApp.mainMenu = menu.makeMainMenu()
         #if DEBUG
-        let debugPanel = DebugPanel(center: center)
+        let debugPanel = DebugPanel(center: center, keys: keys)
         self.debugPanel = debugPanel
         debugRemote = DebugRemote(center: center, settingsWindow: settingsWindow)
         menu.extras = [AppMenu.Extra(title: "Debug") { debugPanel.show() }]

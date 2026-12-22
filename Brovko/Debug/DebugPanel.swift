@@ -7,10 +7,14 @@ import SwiftUI
 @MainActor
 final class DebugPanel {
     private let center: IslandCenter
+    private let keys: MediaKeys
+    private let journal = KeyJournal()
     private var window: NSWindow?
 
-    init(center: IslandCenter) {
+    init(center: IslandCenter, keys: MediaKeys) {
         self.center = center
+        self.keys = keys
+        keys.seen = { [journal] sighting in DispatchQueue.main.async { journal.add(sighting) } }
     }
 
     func show() {
@@ -21,7 +25,7 @@ final class DebugPanel {
 
     private func makeWindow() -> NSWindow {
         let window = PoliteWindow(
-            contentRect: CGRect(x: 0, y: 0, width: 330, height: 560),
+            contentRect: CGRect(x: 0, y: 0, width: 330, height: 760),
             styleMask: [.titled, .closable],
             backing: .buffered,
             defer: false
@@ -30,7 +34,7 @@ final class DebugPanel {
         window.isReleasedWhenClosed = false
         window.level = .floating
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        window.contentView = NSHostingView(rootView: DebugView(center: center))
+        window.contentView = NSHostingView(rootView: DebugView(center: center, keys: keys, journal: journal))
         window.center()
         return window
     }
@@ -38,6 +42,8 @@ final class DebugPanel {
 
 private struct DebugView: View {
     let center: IslandCenter
+    let keys: MediaKeys
+    let journal: KeyJournal
     @Bindable private var clock = IslandClock.shared
     @State private var level = 0.5
     @State private var isShaking = false
@@ -78,6 +84,7 @@ private struct DebugView: View {
                 row("Swipe", SwipeDirection.allCases.map { ($0.rawValue, .swiped($0)) })
                 row("Away", [("Hide", .concealed(true)), ("Show", .concealed(false))])
             }
+            Section { KeyJournalView(keys: keys, journal: journal) }
         }
         .formStyle(.grouped)
         .controlSize(.small)
