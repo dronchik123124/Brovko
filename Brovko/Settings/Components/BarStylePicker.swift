@@ -54,7 +54,8 @@ struct BarStylePicker: View {
 
 private extension BarColor {
     init(_ color: Color) {
-        let color = NSColor(color).usingColorSpace(.sRGB) ?? .white
+        // NSColor.white is a gray and has no red to ask for
+        let color = NSColor(color).usingColorSpace(.sRGB) ?? NSColor(srgbRed: 1, green: 1, blue: 1, alpha: 1)
         self.init(red: color.redComponent, green: color.greenComponent, blue: color.blueComponent)
     }
 }
