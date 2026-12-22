@@ -50,7 +50,8 @@ final class IslandController {
         view = IslandView(
             compact: CompactContent().environment(content).localized(by: localizer),
             overlay: OverlayContent().environment(content).localized(by: localizer),
-            card: CardContent().environment(content).localized(by: localizer)
+            card: CardContent().environment(content).localized(by: localizer),
+            row: IndicatorRow().environment(content).localized(by: localizer)
         )
         // The window may reach over the top edge of the screen, the view always starts at the edge
         let root = NSView()
@@ -139,13 +140,15 @@ final class IslandController {
     }
 
     private func move(to layout: IslandLayout, as move: Motion.Move) {
-        let frame = layout.contentFrame.offsetBy(dx: view.bounds.midX, dy: 0)
+        let middle = view.bounds.midX
+        let frame = layout.contentFrame.offsetBy(dx: middle, dy: 0)
         switch layout.content {
         case .none: break
         case .compact: view.compact.place(at: frame)
         case .overlay: view.overlay.place(at: frame)
         case .card: view.card.place(at: frame)
         }
+        if let row = layout.row { view.row.place(at: row.offsetBy(dx: middle, dy: 0)) }
         presentation.move(to: layout, as: move, motion: style.motion)
         watchForPointer()
         startMoving()

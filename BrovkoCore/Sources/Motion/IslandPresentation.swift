@@ -29,6 +29,8 @@ public struct IslandFrame: Equatable, Sendable {
     public var compact: ContentLook
     public var overlay: ContentLook
     public var card: ContentLook
+    /// The indicator under the open card.
+    public var row: ContentLook
     /// Filled part of the indicator bar, from 0 to 1. A bouncy spring may go a little past the ends.
     public var level: Double
 }
@@ -48,6 +50,7 @@ public struct IslandPresentation: Equatable, Sendable {
     private var compact: SpringValue
     private var overlay: SpringValue
     private var card: SpringValue
+    private var row: SpringValue
     private var level = SpringValue(0)
     private var pushLeft = SpringValue(0)
     private var pushRight = SpringValue(0)
@@ -58,7 +61,7 @@ public struct IslandPresentation: Equatable, Sendable {
         \.left, \.right, \.top, \.bottom, \.topRadius, \.bottomRadius, \.lift,
     ]
     private static let rest: [WritableKeyPath<IslandPresentation, SpringValue> & Sendable] = [
-        \.compact, \.overlay, \.card, \.pushLeft, \.pushRight, \.level,
+        \.compact, \.overlay, \.card, \.row, \.pushLeft, \.pushRight, \.level,
     ]
 
     public init(layout: IslandLayout, motion: Motion = Motion()) {
@@ -75,6 +78,7 @@ public struct IslandPresentation: Equatable, Sendable {
         compact = SpringValue(layout.content == .compact ? 1 : 0)
         overlay = SpringValue(layout.content == .overlay ? 1 : 0)
         card = SpringValue(layout.content == .card ? 1 : 0)
+        row = SpringValue(layout.row == nil ? 0 : 1)
     }
 
     public var frame: IslandFrame {
@@ -93,6 +97,7 @@ public struct IslandPresentation: Equatable, Sendable {
             compact: ContentLook(visibility: compact.value, motion: motion),
             overlay: ContentLook(visibility: overlay.value, motion: motion),
             card: ContentLook(visibility: card.value, motion: motion),
+            row: ContentLook(visibility: row.value, motion: motion),
             level: level.value
         )
     }
@@ -110,6 +115,7 @@ public struct IslandPresentation: Equatable, Sendable {
         show(\.compact, next.content == .compact)
         show(\.overlay, next.content == .overlay)
         show(\.card, next.content == .card)
+        show(\.row, next.row != nil)
     }
 
     /// The shape does not jump to the fingers. Its target follows them and a quick spring closes the distance.
@@ -129,7 +135,7 @@ public struct IslandPresentation: Equatable, Sendable {
         switch overlay {
         case .hud(let hud):
             let value = hud.isMuted ? 0 : hud.level
-            if shownIndicator == hud.kind, self.overlay.value >= 0.05 {
+            if shownIndicator == hud.kind, max(self.overlay.value, row.value) >= 0.05 {
                 level.animate(to: value, with: motion.spring(for: .bar))
             } else {
                 level = SpringValue(value)

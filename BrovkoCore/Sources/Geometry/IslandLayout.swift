@@ -15,6 +15,8 @@ public struct IslandLayout: Equatable, Sendable {
     public var lift: CGFloat
     /// Where the content lies. It ignores the hover bump, so nothing inside shifts when the pointer comes.
     public var contentFrame: CGRect
+    /// Where an indicator goes while the card is open.
+    public var row: CGRect?
     /// The part of a closed island that has to stay empty, because the camera is there.
     public var camera: CGSize
 
@@ -23,6 +25,7 @@ public struct IslandLayout: Equatable, Sendable {
     static let peekWidth: CGFloat = 270
     static let capsuleMiddle: CGFloat = 46
     static let cardRadius: CGFloat = 30
+    static let rowHeight: CGFloat = 38
     /// A touch inside the outline of the hardware, whose corners measure 5 and 10.25 points.
     static let restingRadii = (top: CGFloat(4.5), bottom: CGFloat(10.6))
 
@@ -74,6 +77,11 @@ public struct IslandLayout: Equatable, Sendable {
         camera = CGSize(width: middle, height: rest.height)
         let cameraHeight = content == .card && !isCapsule ? rest.height : 0
         contentFrame = CGRect(x: -width / 2, y: geometry.gap + cameraHeight, width: width, height: height - cameraHeight)
+
+        if content == .card, state.overlay?.isHUD == true {
+            row = CGRect(x: -width / 2, y: contentFrame.maxY, width: width, height: Self.rowHeight)
+            height += Self.rowHeight
+        }
 
         if state.isRaised {
             width += Motion.hoverGrowth.width

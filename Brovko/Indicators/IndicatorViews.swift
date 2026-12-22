@@ -23,6 +23,29 @@ struct IndicatorWings: View {
     }
 }
 
+/// The same under an open card, where there is room for a long bar.
+struct IndicatorRow: View {
+    @Environment(IslandContent.self) private var content
+
+    var body: some View {
+        if let hud = content.row {
+            HStack(spacing: 10) {
+                IndicatorPicture(hud: hud)
+                IndicatorBar(level: content.level, look: content.look(of: hud)).frame(height: 6)
+                if content.look(of: hud).showsPercent {
+                    IndicatorPercent(hud: hud).frame(width: 34, alignment: .trailing)
+                }
+            }
+            .padding(.horizontal, 26)
+            .padding(.bottom, 10)
+            .frame(maxHeight: .infinity)
+            .foregroundStyle(.white)
+            .environment(\.colorScheme, .dark)
+            .indicatorAccessibility(hud)
+        }
+    }
+}
+
 private struct IndicatorPicture: View {
     let hud: HUD
 

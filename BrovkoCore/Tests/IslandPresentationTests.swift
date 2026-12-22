@@ -74,6 +74,19 @@ struct IslandPresentationTests {
         #expect(island.frame.level == 0.2)
     }
 
+    @Test func barKeepsItsPlaceWhenTheCardOpensUnderIt() {
+        var island = IslandPresentation(layout: Self.closed)
+        island.setLevel(of: Self.bar(.volume, 0.3))
+        island.move(to: Self.volume, as: .hudIn, motion: Motion())
+        run(&island, seconds: 0.5)
+        island.move(to: IslandLayoutTests.layout([IslandLayoutTests.volume, .clicked]), as: .open, motion: Motion())
+        run(&island, seconds: 1)
+        #expect(island.frame.overlay.opacity == 0)
+        #expect(island.frame.row.opacity == 1)
+        island.setLevel(of: Self.bar(.volume, 0.4))
+        #expect(island.frame.level == 0.3)
+    }
+
     @Test func barDoesNotGrowOutOfANotice() {
         var island = IslandPresentation(layout: Self.closed)
         island.setLevel(of: Self.bar(.volume, 0.3))

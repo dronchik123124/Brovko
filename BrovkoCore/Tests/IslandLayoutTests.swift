@@ -10,6 +10,7 @@ struct IslandLayoutTests {
     static let situations: [[IslandEvent]] = [
         [], [.pointerEntered], [.activityStarted(.nowPlaying)], [.activityStarted(.nowPlaying), .pointerEntered],
         [volume], [.overlay(.peek, seconds: 1)], [.clicked], [.activityStarted(.agentSessions), .clicked],
+        [.activityStarted(.agentSessions), .clicked, volume],
     ]
 
     static func state(_ events: [IslandEvent]) -> IslandState {
@@ -72,6 +73,22 @@ struct IslandLayoutTests {
         for geometry in [Self.notch, tuned] {
             #expect(Self.layout([event], on: geometry).contour.body == CGRect(x: -92.5, y: 0, width: 185, height: 32))
         }
+    }
+
+    @Test func indicatorGetsItsOwnRowUnderTheOpenCard() throws {
+        for geometry in [Self.notch, Self.capsule] {
+            let calm = Self.layout([.clicked], on: geometry)
+            let busy = Self.layout([.clicked, Self.volume], on: geometry)
+            let row = try #require(busy.row)
+            #expect(calm.row == nil)
+            #expect(busy.content == .card)
+            #expect(busy.contentFrame == calm.contentFrame)
+            #expect(busy.contour.width == calm.contour.width)
+            #expect(row.minY == calm.contour.bottom)
+            #expect(row.maxY == busy.contour.bottom)
+        }
+        #expect(Self.layout([Self.volume]).row == nil)
+        #expect(Self.layout([.clicked, .overlay(.alert(.device), seconds: 1)]).row == nil)
     }
 
     @Test func hoverAddsTheSameAmountToAnyClosedShape() {

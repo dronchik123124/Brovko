@@ -5,7 +5,12 @@ extension Motion.Move {
         let after = new.phase
         let overlays: Set<IslandPhase> = [.hud, .peek]
 
-        if after == .expanded {
+        let hadIndicator = old.overlay?.isHUD == true
+        let hasIndicator = new.overlay?.isHUD == true
+
+        if before == .expanded, after == .expanded, hadIndicator != hasIndicator {
+            self = hasIndicator ? .hudIn : .hudOut
+        } else if after == .expanded {
             self = .open
         } else if before == .expanded {
             self = .close

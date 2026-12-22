@@ -9,6 +9,8 @@ import Observation
 final class IslandContent {
     private(set) var compact: ActivityKind?
     private(set) var overlay: Overlay?
+    /// The indicator under the open card.
+    private(set) var row: HUD?
     private(set) var isCardShown = false
     private(set) var cardActivity: ActivityKind?
     private(set) var camera = CGSize.zero
@@ -27,6 +29,7 @@ final class IslandContent {
         case .card:
             isCardShown = true
             cardActivity = state.cardActivity
+            if case .hud(let hud) = state.overlay { row = hud }
         }
     }
 
@@ -42,6 +45,7 @@ final class IslandContent {
     func forgetHidden(in layout: IslandLayout) {
         if layout.content != .compact, compact != nil { compact = nil }
         if layout.content != .overlay, overlay != nil { overlay = nil }
+        if layout.row == nil, row != nil { row = nil }
         if layout.content != .card, isCardShown {
             isCardShown = false
             cardActivity = nil

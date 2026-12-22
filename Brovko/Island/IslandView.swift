@@ -11,6 +11,7 @@ final class IslandView: NSView {
     let compact: ContentHolder
     let overlay: ContentHolder
     let card: ContentHolder
+    let row: ContentHolder
 
     private let shape = CAShapeLayer()
     private let line = CAShapeLayer()
@@ -20,10 +21,11 @@ final class IslandView: NSView {
     private var contour: IslandContour?
     private var wakeArea: NSTrackingArea?
 
-    init(compact: some View, overlay: some View, card: some View) {
+    init(compact: some View, overlay: some View, card: some View, row: some View) {
         self.compact = ContentHolder(compact)
         self.overlay = ContentHolder(overlay)
         self.card = ContentHolder(card)
+        self.row = ContentHolder(row)
         super.init(frame: CGRect(origin: .zero, size: IslandLayout.canvas))
         wantsLayer = true
 
@@ -37,7 +39,7 @@ final class IslandView: NSView {
 
         contents.frame = bounds
         contents.wantsLayer = true
-        for holder in [self.compact, self.overlay, self.card] { contents.addSubview(holder) }
+        for holder in [self.compact, self.overlay, self.card, self.row] { contents.addSubview(holder) }
         layer?.addSublayer(shape)
         addSubview(contents)
         layer?.addSublayer(line)
@@ -66,11 +68,12 @@ final class IslandView: NSView {
         compact.apply(frame.compact)
         overlay.apply(frame.overlay)
         card.apply(frame.card)
+        row.apply(frame.row)
         CATransaction.commit()
     }
 
     func settle() {
-        for holder in [compact, overlay, card] { holder.settle() }
+        for holder in [compact, overlay, card, row] { holder.settle() }
     }
 
     /// The part of the screen where the pointer wakes the island up. Outside it mouse moves cost nothing.
