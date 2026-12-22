@@ -31,7 +31,7 @@ struct SoundIndicatorTests {
     }
 
     @Test mutating func theMuteKeyKeepsTheLevel() {
-        #expect(press(.mute) == SoundIndicator.Order(isMuted: true, hud: HUD(kind: .volume, level: 0.5, isMuted: true)))
+        #expect(press(.mute) == SoundIndicator.Order(isMuted: true, hud: HUD(kind: .volume, level: 0.5, isMuted: true), clicks: false))
         #expect(press(.mute) == SoundIndicator.Order(isMuted: false, hud: HUD(kind: .volume, level: 0.5)))
     }
 

@@ -23,6 +23,8 @@ public struct SoundIndicator: Equatable, Sendable {
         public var level: Double?
         public var isMuted: Bool?
         public var hud: HUD
+        /// Whether macOS would play its short sound now.
+        public var clicks = true
     }
 
     /// Smaller changes come from devices that round, not from people.
@@ -47,7 +49,11 @@ public struct SoundIndicator: Equatable, Sendable {
         switch press.key {
         case .mute:
             guard sound.canMute, !press.isRepeat else { return nil }
-            order = Order(isMuted: !sound.isMuted, hud: hud(level: keeper.level(for: sound.level, at: time), isMuted: !sound.isMuted, sound))
+            order = Order(
+                isMuted: !sound.isMuted,
+                hud: hud(level: keeper.level(for: sound.level, at: time), isMuted: !sound.isMuted, sound),
+                clicks: sound.isMuted
+            )
         case .volumeUp, .volumeDown:
             let step = keeper.press(up: press.key == .volumeUp, isFine: press.isFine, reading: sound.level, at: time)
             // As in macOS, any step brings the sound back, and the last one down takes it away
