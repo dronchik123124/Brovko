@@ -55,6 +55,12 @@ public struct IslandState: Equatable, Sendable {
     /// The activity shown in the open card. Without one the card shows the idle page.
     public var cardActivity: ActivityKind? { openness == .open ? openedActivity : nil }
 
+    /// Whether a swipe would do anything right now. The shape should not follow fingers that lead nowhere.
+    public func responds(to swipe: SwipeDirection, rules: IslandRules) -> Bool {
+        var trial = self
+        return !trial.handle(.swiped(swipe), rules: rules).isEmpty
+    }
+
     public mutating func handle(_ event: IslandEvent, rules: IslandRules) -> [IslandEffect] {
         switch event {
         case .pointerEntered, .pointerExited, .pointerIsFar, .clicked, .clickedOutside, .escapePressed:

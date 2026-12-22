@@ -72,6 +72,16 @@ struct ActivityStateTests: IslandStateSuite {
         #expect(state == before)
     }
 
+    @Test mutating func islandKnowsWhichSwipesLeadSomewhere() {
+        #expect(state.responds(to: .down, rules: rules))
+        #expect(!state.responds(to: .up, rules: rules))
+        #expect(!state.responds(to: .left, rules: rules))
+        send(.activityStarted(.nowPlaying), .clicked)
+        #expect(!state.responds(to: .down, rules: rules))
+        #expect(state.responds(to: .up, rules: rules))
+        #expect(state.phase == .expanded)
+    }
+
     @Test mutating func sidewaysSwipeSkipsOnlyWhenMusicPlays() {
         #expect(send(.swiped(.left)).isEmpty)
         send(.activityStarted(.nowPlaying))
