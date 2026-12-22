@@ -8,7 +8,7 @@ struct RandomStateTests: IslandStateSuite {
     @Test mutating func randomEventsNeverLeaveTheIslandStuck() {
         var random = SeededRandom(seed: 21)
         let events: [IslandEvent] = [
-            .pointerEntered, .pointerExited, .pointerIsFar, .clicked, .clickedOutside, .escapePressed,
+            .pointerEntered, .pointerExited, .clicked, .clickedOutside, .escapePressed,
             .swiped(.up), .swiped(.down), .swiped(.left), .swiped(.right),
             .activityStarted(.nowPlaying), .activityChanged(.nowPlaying), .activityEnded(.nowPlaying),
             .activityStarted(.agentSessions), .activityEnded(.agentSessions), .attentionRequested, .attentionResolved,
@@ -30,7 +30,7 @@ struct RandomStateTests: IslandStateSuite {
                 #expect(state.attention != .calling || running.contains(.calmDown))
                 #expect(state.attention == .none || state.activities.contains(.agentSessions))
             }
-            track(send(.paused(false), .concealed(false), .activityEnded(.nowPlaying), .activityEnded(.agentSessions), .pointerIsFar), in: &running)
+            track(send(.paused(false), .concealed(false), .activityEnded(.nowPlaying), .activityEnded(.agentSessions), .pointerExited), in: &running)
             for _ in 0..<10 {
                 guard let next = first(of: running) else { break }
                 running.remove(next)

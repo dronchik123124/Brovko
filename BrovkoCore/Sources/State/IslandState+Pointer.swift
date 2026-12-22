@@ -1,6 +1,6 @@
 extension IslandState {
     mutating func handlePointer(_ event: IslandEvent, rules: IslandRules) -> [IslandEffect] {
-        if event == .pointerExited || event == .pointerIsFar { isPointerInside = false }
+        if event == .pointerExited { isPointerInside = false }
         guard !isPaused, !isConcealed else { return [] }
 
         switch event {
@@ -28,10 +28,6 @@ extension IslandState {
             case .hovered: return [.cancelTimer(.openOnHover), .startTimer(.close, rules.hoverCloseDelay)]
             case .open: return [.startTimer(.close, rules.cardCloseDelay)]
             }
-
-        case .pointerIsFar:
-            guard openness != .closed, !isPreview else { return [] }
-            return [.cancelTimer(.close), .cancelTimer(.openOnHover)] + close()
 
         case .clicked:
             if openness == .open {

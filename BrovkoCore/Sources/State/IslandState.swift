@@ -19,7 +19,7 @@ public struct IslandState: Equatable, Sendable {
     var waitingOverlay: Waiting?
     var overlaySeconds = 0.0
     var isPreview = false
-    var canReopen = false
+    public internal(set) var canReopen = false
 
     struct Waiting: Equatable, Sendable {
         var overlay: Overlay
@@ -63,7 +63,7 @@ public struct IslandState: Equatable, Sendable {
 
     public mutating func handle(_ event: IslandEvent, rules: IslandRules) -> [IslandEffect] {
         switch event {
-        case .pointerEntered, .pointerExited, .pointerIsFar, .clicked, .clickedOutside, .escapePressed:
+        case .pointerEntered, .pointerExited, .clicked, .clickedOutside, .escapePressed:
             handlePointer(event, rules: rules)
         case .swiped(let direction):
             swipe(direction, rules: rules)

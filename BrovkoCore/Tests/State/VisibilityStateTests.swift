@@ -30,7 +30,7 @@ struct VisibilityStateTests: IslandStateSuite {
     @Test mutating func previewPlaysWithoutThePointer() {
         #expect(send(.preview(.open)).contains { $0.isTimer(.endPreview) })
         #expect(state.phase == .expanded)
-        send(.pointerIsFar)
+        send(.pointerExited)
         #expect(state.phase == .expanded)
         send(.timerFired(.endPreview))
         #expect(state.phase == .hidden)

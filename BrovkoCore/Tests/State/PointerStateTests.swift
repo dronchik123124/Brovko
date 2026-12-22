@@ -85,14 +85,6 @@ struct PointerStateTests: IslandStateSuite {
         #expect(send(.clickedOutside).isEmpty)
     }
 
-    @Test mutating func watchdogClosesWhenTheExitWasLost() {
-        send(.pointerEntered, .clicked, .pointerIsFar)
-        #expect(state.phase == .hidden)
-        #expect(!state.isPointerInside)
-        send(.pointerEntered, .pointerIsFar)
-        #expect(state.phase != .hover)
-    }
-
     @Test mutating func hoverOpensOnlyWhenAskedTo() {
         #expect(!send(.pointerEntered).contains { $0.isTimer(.openOnHover) })
         send(.pointerExited, .timerFired(.close))

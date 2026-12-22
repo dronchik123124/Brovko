@@ -94,7 +94,6 @@ public enum IslandEvent: Equatable, Sendable {
 
     case pointerEntered
     case pointerExited
-    case pointerIsFar
     case clicked
     case clickedOutside
     case escapePressed
