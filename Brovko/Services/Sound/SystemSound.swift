@@ -40,6 +40,7 @@ final class SystemSound: SoundControl {
         private var device: OutputDevice?
         private var output = SoundOutput.speaker
         private var recorders = Recorders()
+        private var restart: AudioObjectListener?
         private var system: AudioObjectListener?
         private var layout: AudioObjectListener?
         private var values: AudioObjectListener?
@@ -48,11 +49,7 @@ final class SystemSound: SoundControl {
         func start(report: @escaping @MainActor (SoundState?) -> Void) {
             queue.async { [self] in
                 self.report = report
-                let properties = [OutputDevice.defaultDevice, AudioObject.Property(kAudioHardwarePropertyServiceRestarted)]
-                system = listen(.system, properties) { $0.follow() }
-                processes = listen(.system, [Recorders.source]) { $0.followRecorders() }
-                followRecorders()
-                follow()
+                build()
             }
         }
 
@@ -88,8 +85,18 @@ final class SystemSound: SoundControl {
             }
         }
 
-        /// Also runs after the audio service was restarted, when every old listener is gone,
-        /// and when a device gets other controls than it had, for example a headset at the start of a call.
+        /// Also runs after the audio service was restarted, when every old listener is gone.
+        private func build() {
+            for listener in [restart, system, processes] { listener?.stop() }
+            recorders.stop()
+            restart = listen(.system, [AudioObject.Property(kAudioHardwarePropertyServiceRestarted)]) { $0.build() }
+            system = listen(.system, [OutputDevice.defaultDevice]) { $0.follow() }
+            processes = listen(.system, [Recorders.source]) { $0.followRecorders() }
+            followRecorders()
+            follow()
+        }
+
+        /// Also runs when a device gets other controls than it had, for example a headset at the start of a call.
         private func follow() {
             layout?.stop()
             values?.stop()
