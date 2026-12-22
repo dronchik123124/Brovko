@@ -22,10 +22,21 @@ public struct SoundState: Equatable, Sendable {
     }
 }
 
+/// What came out of an order.
+public enum SoundAnswer: Equatable, Sendable {
+    case done(SoundState)
+    /// The device reported an error.
+    case refused(SoundState?)
+    /// By then the sound went to another device, and nothing was changed there.
+    case late
+}
+
 /// Decides what a volume key does and which changes made by others are worth showing.
 public struct SoundIndicator: Equatable, Sendable {
     /// What to tell the device, and what to show without waiting for its answer.
     public struct Order: Equatable, Sendable {
+        /// The only device this is meant for. The same level can be far too loud in headphones.
+        public var device: UInt32
         public var level: Double?
         public var isMuted: Bool?
         public var hud: HUD
@@ -35,8 +46,18 @@ public struct SoundIndicator: Equatable, Sendable {
 
     /// Smaller changes come from devices that round, not from people.
     static let smallestChange = 0.002
+    /// How many times the mute key may do nothing before macOS gets it back.
+    static let mutePatience = 2
+
+    private struct MuteRequest: Equatable, Sendable {
+        var isMuted: Bool
+        var time: Double
+    }
 
     private var keeper = LevelKeeper()
+    /// Only while the device has not done it.
+    private var muteRequest: MuteRequest?
+    private var muteMisses = 0
     private var known: SoundState?
     private var quiet = QuietTime()
 
@@ -47,7 +68,8 @@ public struct SoundIndicator: Equatable, Sendable {
         guard let sound, keeper.isObeyed else { return [] }
         // In a call macOS can turn off the microphone with the mute key. We cannot,
         // and nobody should believe that they are not heard when they are.
-        return sound.canMute && !sound.isMicrophoneOn ? [.volumeUp, .volumeDown, .mute] : [.volumeUp, .volumeDown]
+        let takesMute = sound.canMute && !sound.isMicrophoneOn && muteMisses < Self.mutePatience
+        return takesMute ? [.volumeUp, .volumeDown, .mute] : [.volumeUp, .volumeDown]
     }
 
     public mutating func press(_ press: MediaKeyPress, sound: SoundState, at time: Double) -> Order? {
@@ -57,8 +79,10 @@ public struct SoundIndicator: Equatable, Sendable {
         switch press.key {
         case .mute:
             guard sound.canMute, !press.isRepeat else { return nil }
+            if let muteRequest, time - muteRequest.time >= LevelKeeper.settleTime { muteMisses += 1 }
+            muteRequest = MuteRequest(isMuted: !sound.isMuted, time: time)
             order = Order(
-                isMuted: !sound.isMuted,
+                device: sound.device, isMuted: !sound.isMuted,
                 hud: hud(level: keeper.level(for: sound.level, at: time), isMuted: !sound.isMuted, sound),
                 clicks: sound.isMuted
             )
@@ -68,7 +92,7 @@ public struct SoundIndicator: Equatable, Sendable {
             let isMuted = sound.canMute ? step.level == 0 : sound.isMuted
             let changesMute = isMuted != sound.isMuted
             order = Order(
-                level: step.limit == nil ? step.level : nil,
+                device: sound.device, level: step.limit == nil ? step.level : nil,
                 isMuted: changesMute ? isMuted : nil,
                 hud: hud(level: step.level, isMuted: isMuted, sound, limit: changesMute ? nil : step.limit)
             )
@@ -82,10 +106,25 @@ public struct SoundIndicator: Equatable, Sendable {
         return order
     }
 
-    /// - Parameter level: what the device says right after the order, or nothing if it reported an error.
-    public mutating func answered(_ level: Double?, to order: Order) {
-        // The level after an order that did not touch it says nothing about how the device follows
-        if order.level != nil || level == nil { keeper.answered(level) }
+    public mutating func answered(_ answer: SoundAnswer, to order: Order) {
+        switch answer {
+        case .late:
+            return
+        case .refused(let sound):
+            keeper.answered(nil)
+            known = sound
+        case .done(let sound):
+            noticeMute(sound)
+            // The level after an order that did not touch it says nothing about how the device follows
+            if order.level != nil { keeper.answered(sound.level) }
+            if !keeper.isObeyed { known = sound }
+        }
+    }
+
+    private mutating func noticeMute(_ sound: SoundState) {
+        guard muteRequest?.isMuted == sound.isMuted else { return }
+        muteRequest = nil
+        muteMisses = 0
     }
 
     /// Tells what to show when the device reports a change, whoever made it.
@@ -96,6 +135,8 @@ public struct SoundIndicator: Equatable, Sendable {
         }
         // Another device brings its own level along, and nobody turned anything
         if meet(sound) { quiet.extend(from: time, by: QuietTime.afterSwitch) }
+        noticeMute(sound)
+        keeper.noticed(sound.level, at: time)
         var view = sound
         view.level = keeper.level(for: sound.level, at: time)
         defer { known = view }
@@ -113,11 +154,18 @@ public struct SoundIndicator: Equatable, Sendable {
         quiet.extend(from: time, by: seconds)
     }
 
+    /// A device that did not listen gets another chance, for example after the Mac woke up.
+    public mutating func forget() {
+        keeper.forget()
+        muteRequest = nil
+        muteMisses = 0
+    }
+
     /// Returns true when the sound goes somewhere else than before.
     @discardableResult
     private mutating func meet(_ sound: SoundState) -> Bool {
         guard known?.device != sound.device || known?.output != sound.output else { return false }
-        keeper.forget()
+        forget()
         known = nil
         return true
     }

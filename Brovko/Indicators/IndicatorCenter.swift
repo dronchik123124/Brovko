@@ -97,9 +97,9 @@ final class IndicatorCenter {
     private func turnSound(_ press: MediaKeyPress) {
         guard let state = sound.state, let order = soundIndicator.press(press, sound: state, at: now) else { return }
         present(order.hud)
-        sound.apply(level: order.level, isMuted: order.isMuted) { [weak self] level in
+        sound.apply(order) { [weak self] answer in
             guard let self else { return }
-            soundIndicator.answered(level, to: order)
+            soundIndicator.answered(answer, to: order)
             if order.clicks { click.play(isInverted: press.modifiers == .shift) }
             claimKeys()
         }
@@ -127,6 +127,7 @@ final class IndicatorCenter {
     private func screensChanged() {
         light.refresh()
         lightIndicator.forget()
+        soundIndicator.forget()
         claimKeys()
     }
 

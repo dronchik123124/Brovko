@@ -8,8 +8,7 @@ protocol SoundControl: AnyObject {
     /// Nothing when the level of the device cannot be changed.
     var state: SoundState? { get }
     var changed: (@MainActor () -> Void)? { get set }
-    /// - Parameter done: gets the level the device reports afterwards, or nothing if it refused.
-    func apply(level: Double?, isMuted: Bool?, done: @escaping @MainActor (Double?) -> Void)
+    func apply(_ order: SoundIndicator.Order, done: @escaping @MainActor (SoundAnswer) -> Void)
 }
 
 /// Asks and tells CoreAudio on a queue of its own: one step takes as long as a whole frame of animation.
@@ -27,10 +26,10 @@ final class SystemSound: SoundControl {
         }
     }
 
-    func apply(level: Double?, isMuted: Bool?, done: @escaping @MainActor (Double?) -> Void) {
-        hardware.apply(level: level, isMuted: isMuted) { [weak self] state, isObeyed in
+    func apply(_ order: SoundIndicator.Order, done: @escaping @MainActor (SoundAnswer) -> Void) {
+        hardware.apply(order) { [weak self] state, answer in
             self?.state = state
-            done(isObeyed ? state?.level : nil)
+            done(answer)
         }
     }
 
@@ -57,17 +56,27 @@ final class SystemSound: SoundControl {
             }
         }
 
-        func apply(level: Double?, isMuted: Bool?, done: @escaping @MainActor (SoundState?, Bool) -> Void) {
+        func apply(_ order: SoundIndicator.Order, done: @escaping @MainActor (SoundState?, SoundAnswer) -> Void) {
             queue.async { [self] in
-                var isObeyed = device != nil
-                if let isMuted, device?.setMuted(isMuted) == false { isObeyed = false }
-                if let isMuted, let alerts = OutputDevice(OutputDevice.alertDevice), alerts.object != device?.object {
-                    _ = alerts.setMuted(isMuted)
+                let isInTime = device?.object.id == order.device
+                let isObeyed = isInTime && carryOut(order), state = state
+                let answer: SoundAnswer = switch state {
+                case _ where !isInTime: .late
+                case let state? where isObeyed: .done(state)
+                default: .refused(state)
                 }
-                if let level, device?.setVolume(level) == false { isObeyed = false }
-                let state = state, result = isObeyed
-                DispatchQueue.main.async { done(state, result) }
+                DispatchQueue.main.async { done(state, answer) }
             }
+        }
+
+        private func carryOut(_ order: SoundIndicator.Order) -> Bool {
+            var isObeyed = true
+            if let isMuted = order.isMuted {
+                if device?.setMuted(isMuted) == false { isObeyed = false }
+                if let alerts = OutputDevice(OutputDevice.alertDevice), alerts.object != device?.object { _ = alerts.setMuted(isMuted) }
+            }
+            if let level = order.level, device?.setVolume(level) == false { isObeyed = false }
+            return isObeyed
         }
 
         private func listen(

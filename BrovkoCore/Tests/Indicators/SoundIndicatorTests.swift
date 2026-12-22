@@ -14,12 +14,12 @@ struct SoundIndicatorTests {
         guard let order else { return nil }
         if let level = order.level { sound.level = level }
         if let isMuted = order.isMuted { sound.isMuted = isMuted }
-        indicator.answered(sound.level, to: order)
+        indicator.answered(.done(sound), to: order)
         return order
     }
 
     private mutating func refuse(_ key: MediaKey) {
-        if let order = indicator.press(MediaKeyPress(key: key), sound: sound, at: time) { indicator.answered(nil, to: order) }
+        if let order = indicator.press(MediaKeyPress(key: key), sound: sound, at: time) { indicator.answered(.refused(sound), to: order) }
     }
 
     private mutating func change(level: Double, isMuted: Bool = false, at time: Double) -> HUD? {
@@ -29,13 +29,13 @@ struct SoundIndicatorTests {
     }
 
     @Test mutating func aStepMovesTheLevelAndShowsIt() {
-        #expect(press(.volumeUp) == SoundIndicator.Order(level: 0.5625, hud: HUD(kind: .volume, level: 0.5625)))
+        #expect(press(.volumeUp) == SoundIndicator.Order(device: 1, level: 0.5625, hud: HUD(kind: .volume, level: 0.5625)))
         #expect(press(.volumeDown, [.option, .shift])?.level == 0.546875)
     }
 
     @Test mutating func theMuteKeyKeepsTheLevel() {
-        #expect(press(.mute) == SoundIndicator.Order(isMuted: true, hud: HUD(kind: .volume, level: 0.5, isMuted: true), clicks: false))
-        #expect(press(.mute) == SoundIndicator.Order(isMuted: false, hud: HUD(kind: .volume, level: 0.5)))
+        #expect(press(.mute) == SoundIndicator.Order(device: 1, isMuted: true, hud: HUD(kind: .volume, level: 0.5, isMuted: true), clicks: false))
+        #expect(press(.mute) == SoundIndicator.Order(device: 1, isMuted: false, hud: HUD(kind: .volume, level: 0.5)))
     }
 
     @Test mutating func holdingTheMuteKeyDoesNotFlicker() {
@@ -52,15 +52,15 @@ struct SoundIndicatorTests {
 
     @Test mutating func theLastStepDownMutes() {
         sound.level = 0.0625
-        #expect(press(.volumeDown) == SoundIndicator.Order(level: 0, isMuted: true, hud: HUD(kind: .volume, level: 0, isMuted: true)))
-        #expect(press(.volumeDown) == SoundIndicator.Order(hud: HUD(kind: .volume, level: 0, isMuted: true, limit: .lower)))
-        #expect(press(.volumeUp) == SoundIndicator.Order(level: 0.0625, isMuted: false, hud: HUD(kind: .volume, level: 0.0625)))
+        #expect(press(.volumeDown) == SoundIndicator.Order(device: 1, level: 0, isMuted: true, hud: HUD(kind: .volume, level: 0, isMuted: true)))
+        #expect(press(.volumeDown) == SoundIndicator.Order(device: 1, hud: HUD(kind: .volume, level: 0, isMuted: true, limit: .lower)))
+        #expect(press(.volumeUp) == SoundIndicator.Order(device: 1, level: 0.0625, isMuted: false, hud: HUD(kind: .volume, level: 0.0625)))
     }
 
     @Test mutating func bringingTheSoundBackAtTheTopIsNotAPush() {
         sound.level = 1
         press(.mute)
-        #expect(press(.volumeUp) == SoundIndicator.Order(isMuted: false, hud: HUD(kind: .volume, level: 1)))
+        #expect(press(.volumeUp) == SoundIndicator.Order(device: 1, isMuted: false, hud: HUD(kind: .volume, level: 1)))
         #expect(press(.volumeUp)?.hud.limit == .upper)
     }
 
@@ -98,6 +98,60 @@ struct SoundIndicatorTests {
         sound.device = 2
         _ = indicator.changed(to: sound, at: 0)
         #expect(!indicator.claims(sound).isEmpty)
+    }
+
+    @Test mutating func afterARefusalOnlyTheDeviceIsBelieved() {
+        _ = change(level: 0.5, at: 0)
+        refuse(.volumeUp)
+        // macOS has the key again and really gets there
+        #expect(change(level: 0.5625, at: 5) == HUD(kind: .volume, level: 0.5625))
+    }
+
+    @Test mutating func anAnswerFromTheOldDeviceSaysNothingAboutTheNewOne() throws {
+        let pressed = indicator.press(MediaKeyPress(key: .volumeUp), sound: sound, at: 0)
+        let order = try #require(pressed)
+        #expect(order.device == 1)
+        sound.device = 2
+        _ = indicator.changed(to: sound, at: 0.1)
+        indicator.answered(.late, to: order)
+        #expect(indicator.claims(sound).count == 3)
+        #expect(press(.volumeUp)?.device == 2)
+    }
+
+    @Test mutating func aMuteKeyWithoutAnEffectGoesBackToTheSystem() {
+        func ignored(_ time: Double) {
+            if let order = indicator.press(MediaKeyPress(key: .mute), sound: sound, at: time) {
+                indicator.answered(.done(sound), to: order)
+            }
+        }
+        // Pressing twice in a hurry proves nothing, a slow device needs its time
+        for time in [1, 1.1, 1.2, 5] { ignored(time) }
+        #expect(indicator.claims(sound).contains(.mute))
+        ignored(10)
+        #expect(indicator.claims(sound) == [.volumeUp, .volumeDown])
+        indicator.forget()
+        #expect(indicator.claims(sound).contains(.mute))
+    }
+
+    @Test mutating func aMuteThatWorksLateIsFineToo() {
+        for time in stride(from: 1.0, to: 20, by: 2) {
+            guard let order = indicator.press(MediaKeyPress(key: .mute), sound: sound, at: time) else { continue }
+            indicator.answered(.done(sound), to: order)
+            sound.isMuted.toggle()
+            _ = indicator.changed(to: sound, at: time + 1)
+        }
+        #expect(indicator.claims(sound).contains(.mute))
+    }
+
+    @Test mutating func aDeviceWithItsOwnStepsShowsOneNumber() throws {
+        _ = change(level: 0.5, at: 0)
+        let pressed = indicator.press(MediaKeyPress(key: .volumeUp), sound: sound, at: 5)
+        let order = try #require(pressed)
+        sound.level = 0.6
+        indicator.answered(.done(sound), to: order)
+        #expect(order.hud.level == 0.5625)
+        #expect(indicator.changed(to: sound, at: 10) == nil)
+        #expect(change(level: 0.5, at: 20)?.level == 0.5)
     }
 
     @Test mutating func theSameDeviceComingBackGetsAnotherChance() {
