@@ -21,4 +21,9 @@ CODE_SIGN_STYLE = Manual
 CODE_SIGN_IDENTITY = -
 DEVELOPMENT_TEAM =
 
+// Brovko will hold the Accessibility permission. The hardened runtime stops
+// other processes from injecting code into it and borrowing that permission.
+// It is on in Debug too: a missing entitlement has to fail here, not at a user's Mac.
+ENABLE_HARDENED_RUNTIME = YES
+
 #include? "../Local.xcconfig"

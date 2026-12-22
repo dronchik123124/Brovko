@@ -27,6 +27,7 @@ targets:
       PRODUCT_NAME: Brovko
       PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.Brovko
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      CODE_SIGN_ENTITLEMENTS: Config/Brovko.entitlements
       GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_LSUIElement: YES
       INFOPLIST_KEY_CFBundleDisplayName: Brovko

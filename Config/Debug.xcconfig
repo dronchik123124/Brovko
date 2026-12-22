@@ -6,3 +6,6 @@ DEBUG_INFORMATION_FORMAT = dwarf
 SWIFT_OPTIMIZATION_LEVEL = -Onone
 GCC_OPTIMIZATION_LEVEL = 0
 SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG
+// Xcode would move the app code into a separate library, and the hardened runtime
+// refuses to load it when the certificate has no team
+ENABLE_DEBUG_DYLIB = NO
