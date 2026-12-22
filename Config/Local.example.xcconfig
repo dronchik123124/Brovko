@@ -1,0 +1,3 @@
+// Copy to Local.xcconfig in the project root. That file is ignored by git.
+// Name of any code signing certificate in your keychain, a self-signed one is enough:
+CODE_SIGN_IDENTITY = My Code Signing Certificate

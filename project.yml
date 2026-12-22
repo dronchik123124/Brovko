@@ -1,0 +1,70 @@
+# Source of truth for Brovko.xcodeproj. After editing, run: xcodegen generate
+name: Brovko
+options:
+  bundleIdPrefix: io.github.dronchik123124
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: en
+  xcodeVersion: "27.3"
+  createIntermediateGroups: true
+  # Every build setting lives in Config/*.xcconfig, so nothing here can silently override it
+  settingPresets: none
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+fileGroups:
+  - Config
+targets:
+  Brovko:
+    type: application
+    platform: macOS
+    sources:
+      - path: Brovko
+        type: syncedFolder
+    dependencies:
+      - target: BrovkoCore
+    settings:
+      PRODUCT_NAME: Brovko
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.Brovko
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_LSUIElement: YES
+      INFOPLIST_KEY_CFBundleDisplayName: Brovko
+      INFOPLIST_KEY_NSHumanReadableCopyright: Copyright (c) 2026 dronchik
+      LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/../Frameworks
+  BrovkoCore:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: BrovkoCore/Sources
+        type: syncedFolder
+    settings:
+      PRODUCT_NAME: BrovkoCore
+      DEFINES_MODULE: YES
+      SKIP_INSTALL: YES
+  BrovkoCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: BrovkoCore/Tests
+        type: syncedFolder
+    dependencies:
+      - target: BrovkoCore
+    settings:
+      PRODUCT_NAME: BrovkoCoreTests
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.BrovkoCoreTests
+      GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Brovko:
+    build:
+      targets:
+        Brovko: all
+        BrovkoCoreTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - BrovkoCoreTests
+    archive:
+      config: Release
