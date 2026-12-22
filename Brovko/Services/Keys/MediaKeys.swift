@@ -1,0 +1,97 @@
+import AppKit
+import BrovkoCore
+import Observation
+import os
+
+/// Keeps the media keys only while that is wanted, allowed and of any use.
+@MainActor
+@Observable
+final class MediaKeys {
+    private(set) var access = KeyAccess.current
+    /// macOS did not let the tap work although the permission is there.
+    private(set) var isFailed = false
+
+    @ObservationIgnored var pressed: (@MainActor (MediaKeyPress) -> Void)?
+    /// Hears about everything that goes through the tap. Only the debug panel sets it.
+    @ObservationIgnored var seen: (@Sendable (MediaKeyTap.Sighting) -> Void)?
+
+    @ObservationIgnored private var wanted: Set<MediaKey> = []
+    /// Shared with the queue of the watcher, which has to stop the tap without waiting for the main thread.
+    @ObservationIgnored private let tap = OSAllocatedUnfairLock<MediaKeyTap?>(initialState: nil)
+    @ObservationIgnored private var watcher: KeyAccessWatcher?
+    @ObservationIgnored private var sight: SightWatcher?
+    @ObservationIgnored private var hasAsked = false
+
+    /// - Parameter isReplacing: the person wants our indicators instead of the ones from macOS.
+    /// - Parameter keys: what can be taken right now. Empty when the devices have nothing to change.
+    func take(_ keys: Set<MediaKey>, isReplacing: Bool) {
+        wanted = keys
+        if isReplacing, watcher == nil {
+            isFailed = false
+            sight = SightWatcher { [weak self] _ in self?.update() }
+            let watcher = KeyAccessWatcher { [weak self, tap] isGranted in
+                if !isGranted { tap.withLock(\.self)?.stop(.accessLost) }
+                DispatchQueue.main.async { self?.accessChanged() }
+            }
+            watcher.start()
+            self.watcher = watcher
+        } else if !isReplacing, let watcher {
+            watcher.stop()
+            self.watcher = nil
+            sight = nil
+        }
+        update()
+    }
+
+    /// The question of macOS comes only once. After that the way leads straight to its settings.
+    func grant() {
+        if hasAsked || access == .partial {
+            NSWorkspace.shared.open(KeyAccess.settings)
+        } else {
+            hasAsked = true
+            KeyAccess.ask()
+        }
+    }
+
+    private func accessChanged() {
+        access = KeyAccess.current
+        isFailed = false
+        Log.app.notice("Access to the keys: \(String(describing: self.access), privacy: .public)")
+        update()
+    }
+
+    private func update() {
+        let shouldRun = !wanted.isEmpty && watcher != nil && access == .granted && !isFailed && sight?.isClear == true
+        if let running = tap.withLock(\.self) {
+            running.claimed = shouldRun ? wanted : []
+            if !shouldRun {
+                tap.withLock { $0 = nil }
+                running.stop()
+            }
+        } else if shouldRun {
+            start()
+        }
+    }
+
+    private func start() {
+        let run = MediaKeyTap { [weak self] press in
+            DispatchQueue.main.async { self?.pressed?(press) }
+        } seen: { [seen] sighting in
+            seen?(sighting)
+        } ended: { [weak self] ending in
+            DispatchQueue.main.async { self?.ended(ending) }
+        }
+        run.claimed = wanted
+        tap.withLock { $0 = run }
+        run.start()
+        Log.app.notice("Started to take media keys")
+    }
+
+    private func ended(_ ending: MediaKeyTap.Ending) {
+        Log.app.notice("Stopped to take media keys: \(String(describing: ending), privacy: .public)")
+        guard ending != .stopped else { return }
+        tap.withLock { $0 = nil }
+        access = KeyAccess.current
+        isFailed = access == .granted
+    }
+}
