@@ -28,13 +28,15 @@ public struct HUD: Equatable, Sendable {
     /// From 0 to 1.
     public var level: Double
     public var isMuted: Bool
+    public var output: SoundOutput
     /// Set when the key was pressed although the value could not go any further.
     public var limit: Limit?
 
-    public init(kind: Kind, level: Double, isMuted: Bool = false, limit: Limit? = nil) {
+    public init(kind: Kind, level: Double, isMuted: Bool = false, output: SoundOutput = .speaker, limit: Limit? = nil) {
         self.kind = kind
         self.level = min(max(level, 0), 1)
         self.isMuted = isMuted
+        self.output = output
         self.limit = limit
     }
 }
