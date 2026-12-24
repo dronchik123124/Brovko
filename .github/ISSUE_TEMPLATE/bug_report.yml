@@ -1,0 +1,35 @@
+name: Bug report
+description: Something looks wrong or does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you saw and what you expected instead. English or Ukrainian, both are fine.
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Your Mac
+      placeholder: MacBook Pro 14, M3 Pro
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: Version of macOS
+      placeholder: "27.2"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Live Notch
+      description: It is on the About page. If you built it yourself, add the commit.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Other displays, the player, headphones, a screen recording. Please check that it shows nothing private.
