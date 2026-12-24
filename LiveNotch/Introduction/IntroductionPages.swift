@@ -341,6 +341,6 @@ struct ReadyPage: View {
             .accessibilityHidden(true)
         }
         .frame(maxHeight: .infinity)
-        .onAppear { withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) { isShining = true } }
+        .onAppear { withAnimation(.easeOut(duration: 1.6).repeatCount(5, autoreverses: false)) { isShining = true } }
     }
 }

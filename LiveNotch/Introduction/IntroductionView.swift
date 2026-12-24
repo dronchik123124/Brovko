@@ -17,7 +17,7 @@ struct IntroductionView: View {
     var body: some View {
         ZStack(alignment: .top) {
             // The lights are larger than the window and must not stretch it
-            Color.clear.overlay { IntroductionSky() }
+            Color.clear.overlay { IntroductionSky() }.accessibilityHidden(true)
             content
                 .id(page)
                 .transition(turning)
@@ -106,40 +106,6 @@ struct IntroductionView: View {
         guard let next = Introduction.Page(rawValue: page.rawValue + step) else { return }
         isForward = step > 0
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.5, bounce: 0.12)) { introduction.turn(to: next) }
-    }
-}
-
-/// Bright where the notch hangs, so that the black shape stands out, and dark under the words. The lights are gradients
-/// and not blurred shapes, so moving them costs almost nothing.
-private struct IntroductionSky: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isAway = false
-
-    var body: some View {
-        ZStack {
-            LinearGradient(
-                stops: [
-                    .init(color: Color(red: 0.34, green: 0.38, blue: 0.95), location: 0), .init(color: Color(red: 0.40, green: 0.26, blue: 0.78), location: 0.3),
-                    .init(color: Color(red: 0.15, green: 0.10, blue: 0.36), location: 0.62), .init(color: Color(red: 0.07, green: 0.05, blue: 0.19), location: 1),
-                ],
-                startPoint: .top, endPoint: .bottom
-            )
-            light(Color(red: 0.30, green: 0.74, blue: 1), size: 620, from: CGPoint(x: -330, y: -250), to: CGPoint(x: -210, y: -190))
-            light(Color(red: 1, green: 0.50, blue: 0.62), size: 680, from: CGPoint(x: 350, y: -260), to: CGPoint(x: 230, y: -210))
-            light(Color(red: 1, green: 0.72, blue: 0.44), size: 380, from: CGPoint(x: 250, y: -330), to: CGPoint(x: 370, y: -240))
-            light(Color(red: 0.42, green: 0.30, blue: 1), size: 720, from: CGPoint(x: -240, y: 330), to: CGPoint(x: 160, y: 380))
-        }
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 9).repeatForever(autoreverses: true)) { isAway = true }
-        }
-        .accessibilityHidden(true)
-    }
-
-    private func light(_ color: Color, size: CGFloat, from: CGPoint, to: CGPoint) -> some View {
-        RadialGradient(colors: [color.opacity(0.62), color.opacity(0)], center: .center, startRadius: 0, endRadius: size / 2)
-            .frame(width: size, height: size)
-            .offset(x: isAway ? to.x : from.x, y: isAway ? to.y : from.y)
     }
 }
 
