@@ -63,6 +63,7 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var devices = DeviceSettings()
     public var focus = FocusSettings()
     public var calendar = CalendarSettings()
+    public var updates = UpdateSettings()
 
     public static let wingRange: ClosedRange<Double> = 30...60
 
