@@ -14,6 +14,29 @@
     "%.2fx" : {
       "shouldTranslate" : false
     },
+    "%@" : {
+      "shouldTranslate" : false
+    },
+    "%@ left" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ще %@"
+          }
+        }
+      }
+    },
+    "%@ to full" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ще %@"
+          }
+        }
+      }
+    },
     "%lld pt" : {
       "localizations" : {
         "uk" : {
@@ -227,6 +250,16 @@
         }
       }
     },
+    "Brovko shows in the island when this Focus turns on or off." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko показує в острівці, коли це зосередження вмикається чи вимикається."
+          }
+        }
+      }
+    },
     "Brovko takes the brightness keys, changes the brightness itself and shows only its own indicator. Without this both indicators appear. Works for the built-in display, all others stay with macOS." : {
       "localizations" : {
         "uk" : {
@@ -277,6 +310,46 @@
         }
       }
     },
+    "Case %lld%%" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Футляр %lld%%"
+          }
+        }
+      }
+    },
+    "Charged" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заряджено"
+          }
+        }
+      }
+    },
+    "Charging" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заряджається"
+          }
+        }
+      }
+    },
+    "Choose a mode" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обери режим"
+          }
+        }
+      }
+    },
     "Color" : {
       "localizations" : {
         "uk" : {
@@ -293,6 +366,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Кольорова"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключено"
+          }
+        }
+      }
+    },
+    "Connected to power" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключено до живлення"
           }
         }
       }
@@ -337,6 +430,16 @@
         }
       }
     },
+    "Disconnected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відключено"
+          }
+        }
+      }
+    },
     "Display" : {
       "localizations" : {
         "uk" : {
@@ -367,12 +470,32 @@
         }
       }
     },
+    "Do Not Disturb" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не турбувати"
+          }
+        }
+      }
+    },
     "Draws a notch on displays that do not have one. Without it, those displays get a floating capsule that comes out when you touch the middle of the top edge." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показує чорний виріз на екранах, де його немає. Без цього там з'являється капсула, якщо торкнутися курсором середини верхнього краю."
+          }
+        }
+      }
+    },
+    "Driving" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За кермом"
           }
         }
       }
@@ -400,6 +523,16 @@
     "English" : {
       "shouldTranslate" : false
     },
+    "Event" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подія"
+          }
+        }
+      }
+    },
     "Expand on hover" : {
       "localizations" : {
         "uk" : {
@@ -410,12 +543,39 @@
         }
       }
     },
+    "Fitness" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фітнес"
+          }
+        }
+      }
+    },
     "Focus" : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Зосередження"
+          }
+        }
+      }
+    },
+    "focus.reading" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reading"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читання"
           }
         }
       }
@@ -436,6 +596,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Безкоштовний, з відкритим кодом, ліцензія MIT."
+          }
+        }
+      }
+    },
+    "Gaming" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ігри"
           }
         }
       }
@@ -580,6 +750,16 @@
         }
       }
     },
+    "L %lld%%" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Л %lld%%"
+          }
+        }
+      }
+    },
     "Language" : {
       "localizations" : {
         "uk" : {
@@ -620,6 +800,36 @@
         }
       }
     },
+    "Low battery" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Низький заряд"
+          }
+        }
+      }
+    },
+    "Low Power Mode is off" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Енергозбереження вимкнено"
+          }
+        }
+      }
+    },
+    "Low Power Mode is on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Енергозбереження ввімкнено"
+          }
+        }
+      }
+    },
     "macOS did not let Brovko take the keys, so they work as usual and both indicators appear." : {
       "localizations" : {
         "uk" : {
@@ -650,6 +860,26 @@
         }
       }
     },
+    "Mindfulness" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усвідомленість"
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим"
+          }
+        }
+      }
+    },
     "Monochrome" : {
       "localizations" : {
         "uk" : {
@@ -666,6 +896,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Рух"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назва"
           }
         }
       }
@@ -730,6 +970,16 @@
         }
       }
     },
+    "On battery" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Від батареї"
+          }
+        }
+      }
+    },
     "Open" : {
       "localizations" : {
         "uk" : {
@@ -760,12 +1010,32 @@
         }
       }
     },
+    "Other" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інше"
+          }
+        }
+      }
+    },
     "Pause Brovko" : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Призупинити Brovko"
+          }
+        }
+      }
+    },
+    "Personal" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Особистий час"
           }
         }
       }
@@ -806,6 +1076,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Завершити Brovko"
+          }
+        }
+      }
+    },
+    "R %lld%%" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "П %lld%%"
           }
         }
       }
@@ -876,6 +1156,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показувати відсотки"
+          }
+        }
+      }
+    },
+    "Sleep" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сон"
           }
         }
       }
@@ -970,6 +1260,16 @@
         }
       }
     },
+    "Tell about this Focus" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщати про це зосередження"
+          }
+        }
+      }
+    },
     "The island follows your fingers: swipe down to open. Turn it off to reverse the direction." : {
       "localizations" : {
         "uk" : {
@@ -1056,6 +1356,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поки Brovko забирає клавіші, macOS показує свою позначку в рядку меню."
+          }
+        }
+      }
+    },
+    "Work" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Робота"
           }
         }
       }
