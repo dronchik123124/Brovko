@@ -28,6 +28,8 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var language = AppLanguage.system
 
     public var hideInFullscreen = true
+    /// Only a video, not every app that fills the screen. News still come out, and a swipe brings the island back.
+    public var hideInVideo = true
     public var hideInMissionControl = true
     public var hideWhileGaming = false
     public var hideFromScreenCapture = false

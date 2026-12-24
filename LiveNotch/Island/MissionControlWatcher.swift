@@ -71,16 +71,9 @@ final class MissionControlWatcher {
     }
 
     nonisolated private static func isOverviewThere() -> Bool {
-        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[CFString: Any]] ?? []
-        let windows = list.compactMap { window -> WindowGlance? in
-            guard let owner = window[kCGWindowOwnerName] as? String, let layer = window[kCGWindowLayer] as? Int,
-                  let bounds = window[kCGWindowBounds] as? NSDictionary, let frame = CGRect(dictionaryRepresentation: bounds)
-            else { return nil }
-            return WindowGlance(owner: owner, layer: layer, frame: frame)
-        }
         var displays = [CGDirectDisplayID](repeating: 0, count: 16), count: UInt32 = 0
         CGGetActiveDisplayList(UInt32(displays.count), &displays, &count)
-        return Overview.isOpen(windows, displays: displays.prefix(Int(count)).map(CGDisplayBounds))
+        return Overview.isOpen(WindowGlance.onScreen(), displays: displays.prefix(Int(count)).map(CGDisplayBounds))
     }
 }
 

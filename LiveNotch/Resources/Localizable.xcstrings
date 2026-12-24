@@ -1266,6 +1266,16 @@
         }
       }
     },
+    "Hide in fullscreen video" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати під час відео на весь екран"
+          }
+        }
+      }
+    },
     "Hide in Mission Control" : {
       "localizations" : {
         "uk" : {
@@ -2542,6 +2552,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Субагенти"
+          }
+        }
+      }
+    },
+    "Swipe right on the notch to bring the island back. Alerts and finished sessions still come out for a moment." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайпни по вирізу вправо, щоб повернути острівець. Сповіщення та завершені сесії все одно з'являються на мить."
           }
         }
       }

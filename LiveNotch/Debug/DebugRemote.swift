@@ -57,6 +57,7 @@ final class DebugRemote {
             )
             center.send(.overlay(.hud(hud), seconds: 1.5))
         case "pause": settings.isPaused = word != "off"
+        case "video": center.send(.video(word != "off"))
         case "renew": center.renew()
         case "space": center.renewSpace()
         case "menu": center.islands.first?.playMenu(seconds: number ?? 1.5)

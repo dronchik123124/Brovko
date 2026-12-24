@@ -28,6 +28,7 @@ final class IslandCenter {
     @ObservationIgnored private let space = IslandSpace()
 
     @ObservationIgnored private var missionControl: MissionControlWatcher?
+    @ObservationIgnored private var videos: VideoWatcher?
     @ObservationIgnored private var sight: SightWatcher?
     @ObservationIgnored private var screens: ScreenWatcher?
     @ObservationIgnored private var update: ObservedUpdate<Wanted>?
@@ -70,7 +71,10 @@ final class IslandCenter {
         )
         pointerScreen = EventMonitor(.mouseMoved) { [unowned self] _ in followPointer() }
         let workspace = NSWorkspace.shared.notificationCenter
-        listen(workspace, NSWorkspace.activeSpaceDidChangeNotification) { [unowned self] in conceal() }
+        listen(workspace, NSWorkspace.activeSpaceDidChangeNotification) { [unowned self] in
+            conceal()
+            videos?.follow(placed.map(\.display))
+        }
         listen(workspace, NSWorkspace.accessibilityDisplayOptionsDidChangeNotification) { [unowned self] in arrange() }
         space?.passingChanged = { [unowned self] in conceal() }
         sight = SightWatcher { [unowned self] sight in
@@ -129,6 +133,7 @@ final class IslandCenter {
         )
 
         watchMissionControl(space != nil && preferences.hideInMissionControl)
+        watchVideos(preferences.hideInVideo && !preferences.hideInFullscreen)
         remember()
         var old = Array(zip(placed, islands))
         islands = zip(chosen, places).map { screen, place in
@@ -144,6 +149,7 @@ final class IslandCenter {
             var state = IslandState(after: memory)
             _ = state.handle(.paused(wanted.isPaused), rules: style.rules)
             _ = state.handle(concealment(on: place.display), rules: style.rules)
+            _ = state.handle(.video(isVideo(on: place.display)), rules: style.rules)
             return IslandController(
                 state: state, geometry: geometry, style: style, space: space, isTransient: place.isTransient,
                 localizer: settings.localizer, music: music, agents: agents, calendar: calendar, notices: notices, menu: menu,
@@ -157,6 +163,7 @@ final class IslandCenter {
             island.model.send(.paused(wanted.isPaused))
         }
         conceal()
+        videos?.follow(placed.map(\.display))
     }
 
     private func remember() {
@@ -181,12 +188,19 @@ final class IslandCenter {
         missionControl?.place()
     }
 
+    private func watchVideos(_ isOn: Bool) {
+        guard isOn != (videos != nil) else { return }
+        videos?.stop()
+        videos = isOn ? spaces.map { VideoWatcher(spaces: $0) { [unowned self] in conceal() } } : nil
+    }
+
     private func conceal() {
         // While Mission Control opens over a fullscreen window, macOS does not show anything new that is drawn
         // in the other windows. The island could only leave in one leap after that, so its window fades away.
         let isFrozen = space?.isOutranked == true || (missionControl?.isOpen == true && space?.isPassed == true)
         for (place, island) in zip(placed, islands) {
             island.model.send(concealment(on: place.display))
+            island.model.send(.video(isVideo(on: place.display)))
             island.fade(isFrozen)
         }
         look()
@@ -198,9 +212,11 @@ final class IslandCenter {
     }
 
     private func concealment(on display: CGDirectDisplayID) -> IslandEvent {
-        let isFullscreen = settings.preferences.hideInFullscreen && spaces?.isFullscreen(display: display) == true
+        let isFullscreen = settings.preferences.hideInFullscreen && spaces.map { $0.isFullscreen($0.current(on: display)) } == true
         return .concealed(isFullscreen || missionControl?.isOpen == true, briefly: !isFullscreen)
     }
+
+    private func isVideo(on display: CGDirectDisplayID) -> Bool { videos?.isVideo(on: display) == true }
 
     private func followPointer() {
         guard let screen = NSScreen.chosen(by: .pointer).first, screen.displayID != placed.first?.display else { return }

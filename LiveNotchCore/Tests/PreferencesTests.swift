@@ -24,6 +24,7 @@ struct PreferencesTests {
         preferences.tuning.width = -4
         preferences.motion.preset = .bouncy
         preferences.hideInFullscreen = false
+        preferences.hideInVideo = false
         #expect(Preferences.decoded(from: preferences.encoded()) == preferences)
     }
 

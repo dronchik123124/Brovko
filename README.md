@@ -43,7 +43,7 @@ Live Notch puts them where your eyes already pass. It is a native app written in
 And the details:
 
 - **Movement you can catch.** The shape follows your fingers, and any movement can be interrupted halfway. The Motion page has presets, sliders and a live preview.
-- **At home on every desktop.** The island stays in its place when you switch desktops. It hides in fullscreen and in Mission Control, and you can turn off both.
+- **At home on every desktop.** The island stays in its place when you switch desktops. It hides in fullscreen and in Mission Control, and you can turn off both. If you keep it in fullscreen, it still makes way for a fullscreen video, and only alerts, news of your sessions and the volume come out for a moment. This can be turned off too.
 - **Displays without a notch** get a capsule that comes out when the pointer touches the middle of the top edge. You can have a notch drawn there instead.
 - **One display or all of them:** the main one, the built-in one, the one with the pointer, or every display.
 - **Hidden from recordings.** The island can be left out of screenshots and screen sharing.
@@ -62,6 +62,7 @@ Swipes are made with two fingers on the trackpad, over the notch. Any of them ca
 | Swipe left or right while music plays | Next or previous track |
 | Swipe up on the closed island | Hides this activity until something new happens in it |
 | Swipe left without music | Hides everything, a swipe right brings it back |
+| Swipe right over a fullscreen video | Brings the island back, a swipe left hides it again |
 | Right-click | Settings, pause and quit |
 
 The paw in the menu bar opens the same menu. If the menu bar is full, macOS may hide the paw. On macOS 27 look behind the arrow, or just open Live Notch again: that shows the settings and ends a pause.

@@ -2,7 +2,7 @@ import ColorSync
 import CoreGraphics
 import Foundation
 
-/// Tells what a Space is, and whether a display currently shows a fullscreen one. There is no public way to learn
+/// Tells what a Space is, and which one a display currently shows. There is no public way to learn
 /// this from the background, so the answer comes from SkyLight. Without it the island simply stays visible.
 @MainActor
 struct SpaceProbe {
@@ -40,10 +40,12 @@ struct SpaceProbe {
 
     func name(of space: UInt64) -> String { spaceName?(connection, space)?.takeRetainedValue() as String? ?? "" }
 
-    func isFullscreen(display: CGDirectDisplayID) -> Bool {
+    func isFullscreen(_ space: UInt64) -> Bool { space != 0 && kind(of: space) == Self.fullscreen }
+
+    /// Zero when this macOS does not tell.
+    func current(on display: CGDirectDisplayID) -> UInt64 {
         guard let uuid = CGDisplayCreateUUIDFromDisplayID(display)?.takeRetainedValue(),
-              let name = CFUUIDCreateString(nil, uuid) else { return false }
-        let space = currentSpace(connection, name)
-        return space != 0 && kind(of: space) == Self.fullscreen
+              let name = CFUUIDCreateString(nil, uuid) else { return 0 }
+        return currentSpace(connection, name)
     }
 }

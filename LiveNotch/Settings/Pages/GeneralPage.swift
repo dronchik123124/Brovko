@@ -29,6 +29,14 @@ struct GeneralPage: View {
             RowDivider()
             ToggleRow("Hide in fullscreen", isOn: $settings.preferences.hideInFullscreen)
             RowDivider()
+            if !settings.preferences.hideInFullscreen {
+                ToggleRow(
+                    "Hide in fullscreen video",
+                    note: "Swipe right on the notch to bring the island back. Alerts and finished sessions still come out for a moment.",
+                    isOn: $settings.preferences.hideInVideo
+                )
+                RowDivider()
+            }
             ToggleRow("Hide in Mission Control", isOn: $settings.preferences.hideInMissionControl)
             RowDivider()
             ToggleRow(
