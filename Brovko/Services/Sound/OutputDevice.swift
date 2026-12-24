@@ -23,7 +23,11 @@ struct OutputDevice {
 
     init?(_ role: AudioObject.Property = defaultDevice) {
         guard let id = AudioObject.system.value(role, like: AudioObjectID(0)), id != kAudioObjectUnknown else { return nil }
-        object = AudioObject(id: id)
+        self.init(AudioObject(id: id))
+    }
+
+    init(_ object: AudioObject) {
+        self.object = object
         mutes = Self.mutes(of: object)
     }
 

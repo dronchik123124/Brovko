@@ -102,7 +102,7 @@ final class MediaKeys {
     }
 
     private func update() {
-        let shouldRun = !wanted.isEmpty && watcher != nil && isAccessFresh && access == .granted && !isFailed && sight?.isClear == true
+        let shouldRun = !wanted.isEmpty && watcher != nil && isAccessFresh && access == .granted && !isFailed && sight?.sight.isClear == true
         if let running = tap.withLock(\.self) {
             running.claimed = shouldRun ? wanted : []
             if !shouldRun {

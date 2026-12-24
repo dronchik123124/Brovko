@@ -91,3 +91,45 @@ final class AudioObjectListener: @unchecked Sendable {
         DispatchQueue.global().asyncAfter(deadline: .now() + 1) { context.release() }
     }
 }
+
+/// Hears changes of the sound system as a whole, also after its service was restarted.
+/// All listeners are gone then, and nobody tells what has changed meanwhile.
+@MainActor
+final class SoundSystemListener {
+    private static let restart = AudioObject.Property(kAudioHardwarePropertyServiceRestarted)
+
+    private let properties: [AudioObject.Property]
+    private let changed: (_ isRestarted: Bool) -> Void
+    private var listeners: [AudioObjectListener] = []
+
+    /// - Parameter changed: after a restart everything is worth reading again, and an old number may stand for another object.
+    init(_ properties: [AudioObject.Property], changed: @escaping (_ isRestarted: Bool) -> Void) {
+        self.properties = properties
+        self.changed = changed
+        listen()
+    }
+
+    func stop() {
+        listeners.forEach { $0.stop() }
+        listeners = []
+    }
+
+    private func listen() {
+        listeners = [
+            AudioObjectListener(.system, [Self.restart]) { [weak self] in Task { @MainActor in self?.startOver() } },
+            AudioObjectListener(.system, properties) { [weak self] in Task { @MainActor in self?.report() } },
+        ]
+    }
+
+    private func report() {
+        // Something may still be on its way after the stop
+        if !listeners.isEmpty { changed(false) }
+    }
+
+    private func startOver() {
+        guard !listeners.isEmpty else { return }
+        stop()
+        listen()
+        changed(true)
+    }
+}

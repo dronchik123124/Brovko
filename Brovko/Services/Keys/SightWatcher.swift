@@ -1,22 +1,14 @@
 import AppKit
+import BrovkoCore
 
 /// Tells whether anybody can see the island at all. While nobody can, the keys belong to macOS.
 @MainActor
 final class SightWatcher {
-    private enum Obstacle {
-        case locked
-        case screenSaver
-        case darkDisplays
-        case sleep
-        case anotherUser
-    }
-
-    private(set) var isClear = true
-    private let changed: @MainActor (Bool) -> Void
-    private var obstacles: Set<Obstacle> = []
+    private(set) var sight = Sight()
+    private let changed: @MainActor (Sight) -> Void
     private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
 
-    init(changed: @escaping @MainActor (Bool) -> Void) {
+    init(changed: @escaping @MainActor (Sight) -> Void) {
         self.changed = changed
         let workspace = NSWorkspace.shared.notificationCenter
         // The names about the lock and the screen saver are not documented, but they have not changed for many years
@@ -32,12 +24,12 @@ final class SightWatcher {
         listen(workspace, NSWorkspace.sessionDidBecomeActiveNotification) { $0.askTheSession() }
         listen(system, Notification.Name("com.apple.screenIsLocked")) { $0.set(.locked, true) }
         listen(system, Notification.Name("com.apple.screenIsUnlocked")) {
-            $0.set(.locked, false)
-            // Nothing covers an unlocked desktop, so a lost notification cannot switch us off for good
-            $0.set(.screenSaver, false)
+            $0.change { $0.unlock() }
         }
         listen(system, Notification.Name("com.apple.screensaver.didstart")) { $0.set(.screenSaver, true) }
         listen(system, Notification.Name("com.apple.screensaver.didstop")) { $0.set(.screenSaver, false) }
+        listen(system, Notification.Name("com.apple.screenLockUIIsShown")) { $0.change { $0.askPassword(true) } }
+        listen(system, Notification.Name("com.apple.screenLockUIIsHidden")) { $0.change { $0.askPassword(false) } }
         askTheSession()
     }
 
@@ -53,16 +45,17 @@ final class SightWatcher {
     }
 
     /// The session knows better than a chain of notifications, one of which can get lost.
-    private func askTheSession() {
+    func askTheSession() {
         let session = CGSessionCopyCurrentDictionary() as? [String: Any]
         set(.anotherUser, session?[kCGSessionOnConsoleKey] as? Bool != true)
         set(.locked, session?["CGSSessionScreenIsLocked"] as? Bool == true)
     }
 
-    private func set(_ obstacle: Obstacle, _ isThere: Bool) {
-        if isThere { obstacles.insert(obstacle) } else { obstacles.remove(obstacle) }
-        guard isClear != obstacles.isEmpty else { return }
-        isClear = obstacles.isEmpty
-        changed(isClear)
+    private func set(_ obstacle: Sight.Obstacle, _ isThere: Bool) { change { $0.set(obstacle, isThere) } }
+
+    private func change(_ change: (inout Sight) -> Void) {
+        let old = sight
+        change(&sight)
+        if sight != old { changed(sight) }
     }
 }
