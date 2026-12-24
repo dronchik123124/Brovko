@@ -15,6 +15,17 @@ struct LocalizationTests {
         #expect(catalog.problems(language: "uk", pluralForms: ["one", "few", "many", "other"]) == [])
     }
 
+    @Test func whatMacOSShowsAboutPermissionsIsTheSameEverywhere() throws {
+        let catalog = try StringCatalog(Self.app.appending(path: "Resources/InfoPlist.xcstrings"))
+        #expect(catalog.problems(language: "uk", pluralForms: []) == [])
+        let plist = try PropertyListSerialization.propertyList(
+            from: Data(contentsOf: Self.root.appending(path: "Config/Info.plist")), format: nil
+        ) as? [String: Any]
+        let texts = (plist ?? [:]).filter { $0.key.hasSuffix("UsageDescription") }.compactMapValues { $0 as? String }
+        #expect(texts == catalog.strings.compactMapValues { $0.localizations?["en"]?.stringUnit?.value })
+        #expect(!texts.isEmpty)
+    }
+
     @Test func pluralsExistInEnglishToo() throws {
         let missing = try StringCatalog(Self.catalog).strings.filter { _, entry in
             entry.localizations?["uk"]?.pluralForms.isEmpty == false

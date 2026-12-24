@@ -1,0 +1,60 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSAppleEventsUsageDescription" : {
+      "comment" : "Shown by macOS when Brovko asks to control a player or a browser",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko asks this app what it plays, so that it can show the track, press the buttons for you and copy a link to it."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko питає в цієї програми, що вона грає, щоб показувати трек, натискати за тебе кнопки й копіювати посилання."
+          }
+        }
+      }
+    },
+    "NSAudioCaptureUsageDescription" : {
+      "comment" : "Shown by macOS when the live wave is turned on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko listens to the player so that the small wave moves with the music. Nothing is recorded or sent."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko слухає плеєр, щоб маленька хвиля рухалася разом із музикою. Нічого не записується й нікуди не надсилається."
+          }
+        }
+      }
+    },
+    "NSCalendarsFullAccessUsageDescription" : {
+      "comment" : "Shown by macOS when the calendar is turned on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko shows your next event in the island before it starts. It only reads the calendars, nothing leaves this Mac."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brovko показує в острівці наступну подію, перш ніж вона почнеться. Він лише читає календарі, і нічого не залишає цей Mac."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

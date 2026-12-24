@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Brovko asks this app what it plays, so that it can show the track, press the buttons for you and copy a link to it.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Brovko listens to the player so that the small wave moves with the music. Nothing is recorded or sent.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Brovko shows your next event in the island before it starts. It only reads the calendars, nothing leaves this Mac.</string>
 	<key>NSSupportsAutomaticTermination</key>
 	<false/>
 	<key>NSSupportsSuddenTermination</key>
