@@ -161,6 +161,7 @@ struct GesturesPage: View {
             Image(systemName: isPraise ? "sparkles" : introduction.isPointerOnNotch ? "hand.draw.fill" : "arrow.up")
                 .symbolEffect(.bounce, value: introduction.misses)
                 .contentTransition(.symbolEffect(.replace))
+                .accessibilityHidden(true)
             LText(isPraise ? "Well done" : !introduction.isYourTurn ? "See how it works" : introduction.isPointerOnNotch ? "Now swipe" : "Put the pointer on the notch")
                 .contentTransition(.opacity)
         }
@@ -175,6 +176,7 @@ struct GesturesPage: View {
 }
 
 private struct LessonRow: View {
+    @Environment(Localizer.self) private var localizer
     let lesson: Lesson
     let isNow: Bool
     let isLearned: Bool
@@ -205,6 +207,7 @@ private struct LessonRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isNow ? .isSelected : [])
+        .accessibilityValue(isLearned ? localizer("Done") : "")
     }
 
     private var symbol: String {
