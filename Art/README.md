@@ -5,10 +5,10 @@ Agent Sessions loads each character from a picture and a description. You can ad
 ## Add your own
 
 1. Make a folder with two files in it: `character.json` and `sheet.png`.
-2. Put the folder into `~/Library/Application Support/Brovko/Characters/`.
-3. Start Brovko again and choose the character under Agent Sessions > Look.
+2. Put the folder into `~/Library/Application Support/LiveNotch/Characters/`.
+3. Start Live Notch again and choose the character under Agent Sessions > Look.
 
-A folder named `claude` replaces the bundled character. The `brovko` folder stays available to saved settings but is hidden in the picker. A character with a mistake in it is left out, and the
+A folder named `claude` replaces the bundled character. The `dog` folder stays available to saved settings but is hidden in the picker. A character with a mistake in it is left out, and the
 log says which one.
 
 ## The picture
@@ -21,7 +21,7 @@ because that is what the island looks like.
 
 ```json
 {
-  "name": "Brovko",
+  "name": "Dog",
   "cell": 24,
   "poses": {
     "sit": {"row": 1, "rate": 3, "frames": [0, 0, 0, 1]},
@@ -66,13 +66,13 @@ Only `sit` is required. When a pose is missing, the one in the last column is sh
 
 ## Edit the built-in characters
 
-Each character has three text files in `Art/brovko` or `Art/claude`.
+Each character has three text files in `Art/dog` or `Art/claude`.
 
 - `palette.txt` gives every color a letter.
 - `parts.txt` has the head, the body, the paws and the rest, one letter for a pixel and a dot for nothing.
 - `poses.txt` puts the parts together into frames.
 
-Run `python3 scripts/sprites.py claude` or `python3 scripts/sprites.py brovko` to rebuild the corresponding folder under `Characters`. To see all the poses at once,
+Run `python3 scripts/sprites.py claude` or `python3 scripts/sprites.py dog` to rebuild the corresponding folder under `Characters`. To see all the poses at once,
 add `--preview file.png`.
 
 ## Codex artwork
@@ -88,7 +88,7 @@ so keep this pack outside that folder until Codex support is enabled.
 # Devices
 
 The headphones, keyboards and other devices in the notices are pictures too. Each device is a strip of small views, from
-its back to its front. Brovko shows them one after another, and that looks like a turn. Nothing is
+its back to its front. Live Notch shows them one after another, and that looks like a turn. Nothing is
 calculated in 3D while the app runs, so a device looks the same on every Mac.
 
 `Devices` has a strip for every kind of device and `views.json`, which says how large one view is and from which side it

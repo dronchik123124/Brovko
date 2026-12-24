@@ -11,7 +11,7 @@ static dispatch_source_t parentWatch;
 
 __attribute__((constructor)) static void watchParent(void) {
     // Without the variable the adapter behaves as upstream made it, for example in a shell
-    if (getenv("BROVKO_WATCH_PARENT") == NULL) {
+    if (getenv("LIVENOTCH_WATCH_PARENT") == NULL) {
         return;
     }
     pid_t parent = getppid();

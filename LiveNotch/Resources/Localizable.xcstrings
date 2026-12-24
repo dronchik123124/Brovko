@@ -1,0 +1,3134 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%.1f s" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%.1f с"
+          }
+        }
+      }
+    },
+    "%.2fx" : {
+      "shouldTranslate" : false
+    },
+    "%@" : {
+      "shouldTranslate" : false
+    },
+    "%@ left" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ще %@"
+          }
+        }
+      }
+    },
+    "%@ to full" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ще %@"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld хв"
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld з %2$lld"
+          }
+        }
+      }
+    },
+    "%lld pt" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pt"
+          }
+        }
+      }
+    },
+    "%lld s" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld с"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
+    },
+    "3D models" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3D-моделі"
+          }
+        }
+      }
+    },
+    "A thin light line around the open card, so it stands out on a dark desktop." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тонка світла лінія навколо відкритої картки, щоб її було видно на темному тлі."
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про Live Notch"
+          }
+        }
+      }
+    },
+    "Activity width on each side" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ширина активності з кожного боку"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додати"
+          }
+        }
+      }
+    },
+    "After the island has hidden, click the notch to find the session in the card, or swipe right on the notch to bring the small island back." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли острівець сховався, клацни по вирізу, щоб знайти сесію в картці, або свайпни по ньому вправо, щоб повернути маленький острівець."
+          }
+        }
+      }
+    },
+    "After the start" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Після початку"
+          }
+        }
+      }
+    },
+    "Agent Sessions" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agent Sessions"
+          }
+        }
+      }
+    },
+    "All displays" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі екрани"
+          }
+        }
+      }
+    },
+    "An event is coming" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подія наближається"
+          }
+        }
+      }
+    },
+    "An event starts" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подія починається"
+          }
+        }
+      }
+    },
+    "Answer the pending request before previewing an animation." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спочатку дай відповідь на запит сесії, потім переглянь анімації."
+          }
+        }
+      }
+    },
+    "Appears next to the one from macOS. Stays away while macOS adjusts the keyboard light by itself, because then it would come up all day long. Looks like the brightness indicator." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З'являється поруч із системним. Не показується, поки macOS сама підлаштовує підсвітку клавіатури, бо інакше вискакував би цілий день. Має такий самий вигляд, як індикатор яскравості."
+          }
+        }
+      }
+    },
+    "Arrival" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поява"
+          }
+        }
+      }
+    },
+    "Asks these two directly instead of listening to all apps. Browsers and other players are not shown then." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Питає їх напряму, а не слухає всі програми. Браузери й інші плеєри тоді не показуються."
+          }
+        }
+      }
+    },
+    "Asleep" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спить"
+          }
+        }
+      }
+    },
+    "At rest" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спокій"
+          }
+        }
+      }
+    },
+    "Bar style" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стиль смужки"
+          }
+        }
+      }
+    },
+    "Battery" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Батарея"
+          }
+        }
+      }
+    },
+    "Battery notices" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення про батарею"
+          }
+        }
+      }
+    },
+    "Before the start" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До початку"
+          }
+        }
+      }
+    },
+    "Behaviour" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поведінка"
+          }
+        }
+      }
+    },
+    "Bounce" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пружність"
+          }
+        }
+      }
+    },
+    "Bouncy" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пружний"
+          }
+        }
+      }
+    },
+    "Brightness" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Яскравість"
+          }
+        }
+      }
+    },
+    "Brightness indicator" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Індикатор яскравості"
+          }
+        }
+      }
+    },
+    "Live Notch" : {
+      "shouldTranslate" : false
+    },
+    "Live Notch does not understand the file ~/.claude/settings.json and will not touch it. It may have a mistake in it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch не розуміє файл ~/.claude/settings.json і не чіпатиме його. Можливо, у ньому помилка."
+          }
+        }
+      }
+    },
+    "Live Notch is an independent project, not affiliated with or endorsed by Anthropic or Apple." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch - незалежний проєкт, не пов'язаний з Anthropic чи Apple і не схвалений ними."
+          }
+        }
+      }
+    },
+    "Live Notch learns the name of the project folder, what happens, the name of the tool, the number of the step in Claude's plan and the app the session runs in. Your prompts, commands, files and the answers are dropped at once and go nowhere." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch дізнається назву теки проєкту, що відбувається, назву інструмента, номер кроку в плані Claude та програму, у якій іде сесія. Твої запити, команди, файли й відповіді одразу відкидаються і нікуди не потрапляють."
+          }
+        }
+      }
+    },
+    "Live Notch may control %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch може керувати програмою «%@»."
+          }
+        }
+      }
+    },
+    "Live Notch may control other apps, but not take the keys. In System Settings choose Override System Protections for it, Choose Apps is not enough." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch може керувати програмами, але не може забирати клавіші. У Системних параметрах вибери для нього повний обхід засобів безпеки системи, а не «Вибрати програми»."
+          }
+        }
+      }
+    },
+    "Live Notch may not control %@. In System Settings turn it on under Privacy & Security, Automation." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch не може керувати програмою «%@». Увімкни це в Системних параметрах: Приватність і безпека, Автоматизація."
+          }
+        }
+      }
+    },
+    "Live Notch may not see your events yet. macOS calls this full access to calendars." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch ще не бачить твоїх подій. macOS називає це повним доступом до календарів."
+          }
+        }
+      }
+    },
+    "Live Notch needs your permission to control %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб керувати програмою «%@», Live Notch потрібен твій дозвіл."
+          }
+        }
+      }
+    },
+    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Override System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. У Системних параметрах додай його до списку «Дозвіл на обхід захисту системи та програм» і вибери повний обхід засобів безпеки системи, а не «Вибрати програми». Після цього macOS показує в рядку меню свою позначку."
+          }
+        }
+      }
+    },
+    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Accessibility." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. Увімкни його в Системних параметрах: Приватність і безпека, Доступність."
+          }
+        }
+      }
+    },
+    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Device Control and Data Access." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. Увімкни його в Системних параметрах: Приватність і безпека, Керування пристроями й доступ до даних."
+          }
+        }
+      }
+    },
+    "Live Notch Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування Live Notch"
+          }
+        }
+      }
+    },
+    "Live Notch shows in the island when this Focus turns on or off." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch показує в острівці, коли це зосередження вмикається чи вимикається."
+          }
+        }
+      }
+    },
+    "Live Notch takes the brightness keys, changes the brightness itself and shows only its own indicator. Without this both indicators appear. Works for the built-in display, all others stay with macOS." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch забирає клавіші яскравості, сам змінює яскравість і показує лише свій індикатор. Без цього з'являються обидва. Працює для вбудованого екрана, решта лишаються за macOS."
+          }
+        }
+      }
+    },
+    "Live Notch takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS. So does the mute key while an app uses the microphone, because it may mute the microphone." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS. Клавіша вимкнення звуку теж, поки якась програма користується мікрофоном, бо вона може вимикати мікрофон."
+          }
+        }
+      }
+    },
+    "Live Notch warns at this level and once more at 5%. macOS has its own warning at 10%, and no app can turn it off." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch попередить на цьому рівні та ще раз на 5%. macOS має власне попередження на 10%, і жодна програма не може його вимкнути."
+          }
+        }
+      }
+    },
+    "Built-in display" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вбудований екран"
+          }
+        }
+      }
+    },
+    "Bye" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бувай"
+          }
+        }
+      }
+    },
+    "Calendar" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календар"
+          }
+        }
+      }
+    },
+    "Calendar notices" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення календаря"
+          }
+        }
+      }
+    },
+    "Calendars" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Календарі"
+          }
+        }
+      }
+    },
+    "Calm" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спокійний"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасувати"
+          }
+        }
+      }
+    },
+    "Case %lld%%" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Футляр %lld%%"
+          }
+        }
+      }
+    },
+    "Charged" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заряджено"
+          }
+        }
+      }
+    },
+    "Charging" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заряджається"
+          }
+        }
+      }
+    },
+    "Choose a mode" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обери режим"
+          }
+        }
+      }
+    },
+    "Choose an action to play it with sample sessions. Click it again to replay." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибери дію, щоб побачити її на прикладі тестових сесій. Натисни ще раз, щоб повторити."
+          }
+        }
+      }
+    },
+    "Claude Code %@ does not report when you press Esc. The character may look busy for a while then." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code %@ не повідомляє про натискання Esc. Персонаж може ще деякий час виглядати зайнятим."
+          }
+        }
+      }
+    },
+    "Claude Code does not report to Live Notch yet." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code поки нічого не повідомляє Live Notch."
+          }
+        }
+      }
+    },
+    "Claude Code still reports to Live Notch, but nothing is shown while this is off." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code досі звітує Live Notch, але поки це вимкнено, нічого не показується."
+          }
+        }
+      }
+    },
+    "Claude Code was not found on this Mac." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code на цьому Mac не знайдено."
+          }
+        }
+      }
+    },
+    "Color" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір"
+          }
+        }
+      }
+    },
+    "Colored" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кольорова"
+          }
+        }
+      }
+    },
+    "Command" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команда"
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключити"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключено"
+          }
+        }
+      }
+    },
+    "Connected to power" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключено до живлення"
+          }
+        }
+      }
+    },
+    "Connected, but Claude Code can report more or differently now." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключено, але тепер Claude Code може повідомляти більше або інакше."
+          }
+        }
+      }
+    },
+    "Connected. A session appears with its next event." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключено. Сесія з'явиться з наступною подією."
+          }
+        }
+      }
+    },
+    "Connection" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключення"
+          }
+        }
+      }
+    },
+    "Connectivity" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пристрої"
+          }
+        }
+      }
+    },
+    "Contrast outline" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контрастний контур"
+          }
+        }
+      }
+    },
+    "Copy link" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копіювати посилання"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свій"
+          }
+        }
+      }
+    },
+    "Date and time" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата й час"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звичайний"
+          }
+        }
+      }
+    },
+    "Device notices" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення про пристрої"
+          }
+        }
+      }
+    },
+    "Disconnect" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відключити"
+          }
+        }
+      }
+    },
+    "Disconnected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відключено"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран"
+          }
+        }
+      }
+    },
+    "Display on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Де показувати"
+          }
+        }
+      }
+    },
+    "Display with the pointer" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран з курсором"
+          }
+        }
+      }
+    },
+    "Do Not Disturb" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не турбувати"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        }
+      }
+    },
+    "Done, background tasks go on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово, фонові завдання тривають"
+          }
+        }
+      }
+    },
+    "Draws a notch on displays that do not have one. Without it, those displays get a floating capsule that comes out when you touch the middle of the top edge." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує чорний виріз на екранах, де його немає. Без цього там з'являється капсула, якщо торкнутися курсором середини верхнього краю."
+          }
+        }
+      }
+    },
+    "Driving" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За кермом"
+          }
+        }
+      }
+    },
+    "Duo" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дует"
+          }
+        }
+      }
+    },
+    "Duration" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тривалість"
+          }
+        }
+      }
+    },
+    "During a Focus" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під час зосередження"
+          }
+        }
+      }
+    },
+    "Editing" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Редагує"
+          }
+        }
+      }
+    },
+    "End color" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір у кінці"
+          }
+        }
+      }
+    },
+    "English" : {
+      "shouldTranslate" : false
+    },
+    "Error" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Помилка"
+          }
+        }
+      }
+    },
+    "Event" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подія"
+          }
+        }
+      }
+    },
+    "Event names" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назви подій"
+          }
+        }
+      }
+    },
+    "Example" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приклад"
+          }
+        }
+      }
+    },
+    "Expand on hover" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розкривати при наведенні"
+          }
+        }
+      }
+    },
+    "Extra button" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додаткова кнопка"
+          }
+        }
+      }
+    },
+    "Favorite" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Улюблене"
+          }
+        }
+      }
+    },
+    "Finished" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершення роботи"
+          }
+        }
+      }
+    },
+    "Fitness" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фітнес"
+          }
+        }
+      }
+    },
+    "Focus" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зосередження"
+          }
+        }
+      }
+    },
+    "Focus notices" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення про зосередження"
+          }
+        }
+      }
+    },
+    "focus.reading" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reading"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читання"
+          }
+        }
+      }
+    },
+    "For a browser this means any of its windows, not only the tab that plays." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для браузера це будь-яке його вікно, а не лише вкладка, яка грає."
+          }
+        }
+      }
+    },
+    "Force simulated notch" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імітувати виріз"
+          }
+        }
+      }
+    },
+    "Free and open source, under the MIT license." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовний, з відкритим кодом, ліцензія MIT."
+          }
+        }
+      }
+    },
+    "Fully charged" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повністю заряджено"
+          }
+        }
+      }
+    },
+    "Gaming" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ігри"
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загальні"
+          }
+        }
+      }
+    },
+    "Gestures" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жести"
+          }
+        }
+      }
+    },
+    "Gradient" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Градієнт"
+          }
+        }
+      }
+    },
+    "Grant" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозволити"
+          }
+        }
+      }
+    },
+    "Haptic feedback" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тактильний відгук"
+          }
+        }
+      }
+    },
+    "Has a question for you" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Має до тебе запитання"
+          }
+        }
+      }
+    },
+    "Headphones" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Навушники"
+          }
+        }
+      }
+    },
+    "Hide extras in titles" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати зайве в назвах"
+          }
+        }
+      }
+    },
+    "Hide from screen capture" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати із записів екрана"
+          }
+        }
+      }
+    },
+    "Hide in fullscreen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати на повному екрані"
+          }
+        }
+      }
+    },
+    "Hide in Mission Control" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати в Mission Control"
+          }
+        }
+      }
+    },
+    "Hide while the player is in front" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховати, коли плеєр попереду"
+          }
+        }
+      }
+    },
+    "Hitting the limit" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удар об край"
+          }
+        }
+      }
+    },
+    "Hooks are turned off in the settings of Claude Code, so it reports nothing." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У налаштуваннях Claude Code вимкнено хуки, тому він нічого не повідомляє."
+          }
+        }
+      }
+    },
+    "Hover" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наведення"
+          }
+        }
+      }
+    },
+    "Idle" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без діла"
+          }
+        }
+      }
+    },
+    "Idle activity" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активність у спокої"
+          }
+        }
+      }
+    },
+    "in %lld min" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "за %lld хв"
+          }
+        }
+      }
+    },
+    "In the island" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В острівці"
+          }
+        }
+      }
+    },
+    "Indicators" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Індикатори"
+          }
+        }
+      }
+    },
+    "Join" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приєднатися"
+          }
+        }
+      }
+    },
+    "Keeps the island out of screenshots and recordings. Some apps and macOS versions may ignore this, so do not rely on it to hide private things." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець не потрапляє на знімки та записи екрана. Деякі додатки й версії macOS можуть це ігнорувати, тому не покладайся на цей перемикач, якщо треба сховати щось особисте."
+          }
+        }
+      }
+    },
+    "Keyboard brightness" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підсвітка клавіатури"
+          }
+        }
+      }
+    },
+    "Keyboard light indicator" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Індикатор підсвітки клавіатури"
+          }
+        }
+      }
+    },
+    "L %lld%%" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Л %lld%%"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мова"
+          }
+        }
+      }
+    },
+    "Launch at login" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускати під час входу в систему"
+          }
+        }
+      }
+    },
+    "Leaves out words such as Official Video or Remastered that sites and players add to the name." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прибирає слова на зразок Official Video чи Remastered, які сайти й плеєри додають до назви."
+          }
+        }
+      }
+    },
+    "Link" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посилання"
+          }
+        }
+      }
+    },
+    "Live Activities" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Живі активності"
+          }
+        }
+      }
+    },
+    "Live wave" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жива хвиля"
+          }
+        }
+      }
+    },
+    "Lock Screen" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран блокування"
+          }
+        }
+      }
+    },
+    "Look" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вигляд"
+          }
+        }
+      }
+    },
+    "Looking on the web" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шукає в інтернеті"
+          }
+        }
+      }
+    },
+    "Low battery" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Низький заряд"
+          }
+        }
+      }
+    },
+    "Low Power Mode" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим енергозбереження"
+          }
+        }
+      }
+    },
+    "Low Power Mode is off" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Енергозбереження вимкнено"
+          }
+        }
+      }
+    },
+    "Low Power Mode is on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Енергозбереження ввімкнено"
+          }
+        }
+      }
+    },
+    "macOS did not let Live Notch take the keys, so they work as usual and both indicators appear." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS не дала Live Notch забирати клавіші, тож вони працюють як звичайно і з'являються обидва індикатори."
+          }
+        }
+      }
+    },
+    "macOS is waiting for your approval" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS чекає на твій дозвіл"
+          }
+        }
+      }
+    },
+    "macOS tells Live Notch only about a Focus that has its filter. Open each Focus you use, choose Add Filter, then Live Notch, and pick a mode." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS повідомляє Live Notch лише про те зосередження, до якого додано його фільтр. Відкрий кожне зосередження, яким користуєшся, натисни «Додати фільтр», вибери Live Notch і вкажи режим."
+          }
+        }
+      }
+    },
+    "Main display" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Головний екран"
+          }
+        }
+      }
+    },
+    "Meeting" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зустріч"
+          }
+        }
+      }
+    },
+    "Mindfulness" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усвідомленість"
+          }
+        }
+      }
+    },
+    "Mini characters" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мініперсонажі"
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим"
+          }
+        }
+      }
+    },
+    "Mode icon instead of the wave" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значок режиму замість хвилі"
+          }
+        }
+      }
+    },
+    "Mode name" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назва режиму"
+          }
+        }
+      }
+    },
+    "Monochrome" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Біла"
+          }
+        }
+      }
+    },
+    "Most recent" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остання"
+          }
+        }
+      }
+    },
+    "Motion" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Рух"
+          }
+        }
+      }
+    },
+    "Music" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Музика"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назва"
+          }
+        }
+      }
+    },
+    "Natural movement" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Природний напрямок"
+          }
+        }
+      }
+    },
+    "Needs macOS 14.4" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібна macOS 14.4"
+          }
+        }
+      }
+    },
+    "Needs you to sign in again" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібно увійти ще раз"
+          }
+        }
+      }
+    },
+    "Needs your permission" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен твій дозвіл"
+          }
+        }
+      }
+    },
+    "New track" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новий трек"
+          }
+        }
+      }
+    },
+    "News from Agent Sessions" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новини від Agent Sessions"
+          }
+        }
+      }
+    },
+    "News under the island" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новини під острівцем"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далі"
+          }
+        }
+      }
+    },
+    "Next track" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наступний трек"
+          }
+        }
+      }
+    },
+    "No accounts, no analytics, no telemetry." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без реєстрації, аналітики й телеметрії."
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немає"
+          }
+        }
+      }
+    },
+    "Notch height" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Висота вирізу"
+          }
+        }
+      }
+    },
+    "Notch width" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ширина вирізу"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщення"
+          }
+        }
+      }
+    },
+    "Now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зараз"
+          }
+        }
+      }
+    },
+    "Now Playing" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зараз грає"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимк."
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімк."
+          }
+        }
+      }
+    },
+    "On battery" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Від батареї"
+          }
+        }
+      }
+    },
+    "On now: %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зараз увімкнено: %@"
+          }
+        }
+      }
+    },
+    "One for each subagent, three at most." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По одному на кожного субагента, щонайбільше троє."
+          }
+        }
+      }
+    },
+    "Only Music and Spotify" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лише Музика і Spotify"
+          }
+        }
+      }
+    },
+    "Only silence comes from the player. Live Notch may not have the permission to hear it: look under Privacy & Security, Screen & System Audio Recording." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Від плеєра надходить лише тиша. Можливо, Live Notch не має дозволу його чути: подивись у Приватність і безпека, Записування системного звуку й екрана."
+          }
+        }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрити"
+          }
+        }
+      }
+    },
+    "Open %@ to see whether Live Notch may control it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрий програму «%@», щоб побачити, чи може Live Notch нею керувати."
+          }
+        }
+      }
+    },
+    "Opening" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розкриття"
+          }
+        }
+      }
+    },
+    "Opens the card when the pointer rests on the notch, without a click." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Картка відкривається без кліку, коли курсор затримується на вирізі."
+          }
+        }
+      }
+    },
+    "Other" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інше"
+          }
+        }
+      }
+    },
+    "Other tool" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інструмент"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        }
+      }
+    },
+    "Pause Live Notch" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Призупинити Live Notch"
+          }
+        }
+      }
+    },
+    "Permission" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дозвіл"
+          }
+        }
+      }
+    },
+    "Personal" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Особистий час"
+          }
+        }
+      }
+    },
+    "Play" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відтворити"
+          }
+        }
+      }
+    },
+    "Play on the notch" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати на острівці"
+          }
+        }
+      }
+    },
+    "Position in the track" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Місце в треку"
+          }
+        }
+      }
+    },
+    "Power connected or disconnected" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Живлення підключено чи відключено"
+          }
+        }
+      }
+    },
+    "Preset" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Характер"
+          }
+        }
+      }
+    },
+    "Preview in the island" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перегляд в острівці"
+          }
+        }
+      }
+    },
+    "Previous track" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попередній трек"
+          }
+        }
+      }
+    },
+    "Project names" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назви проєктів"
+          }
+        }
+      }
+    },
+    "Push at the limit" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поштовх на межі"
+          }
+        }
+      }
+    },
+    "Question" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запитання"
+          }
+        }
+      }
+    },
+    "Quit Live Notch" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершити Live Notch"
+          }
+        }
+      }
+    },
+    "R %lld%%" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "П %lld%%"
+          }
+        }
+      }
+    },
+    "Reading" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читає"
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чекає на завдання"
+          }
+        }
+      }
+    },
+    "Reduce Motion is on in System Settings, so the island uses short fades and no bounce." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У системних налаштуваннях увімкнено зменшення руху, тому острівець змінюється швидко й плавно, без пружних рухів."
+          }
+        }
+      }
+    },
+    "Repeat" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повтор"
+          }
+        }
+      }
+    },
+    "Replace the system indicator" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замінити системний індикатор"
+          }
+        }
+      }
+    },
+    "Restore defaults" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повернути стандартні"
+          }
+        }
+      }
+    },
+    "Resume Live Notch" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відновити Live Notch"
+          }
+        }
+      }
+    },
+    "Resume Live Notch to preview animations." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Віднови роботу Live Notch, щоб переглянути анімації."
+          }
+        }
+      }
+    },
+    "Running a command" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виконує команду"
+          }
+        }
+      }
+    },
+    "Session" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сесія"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування"
+          }
+        }
+      }
+    },
+    "Settings..." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування..."
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати"
+          }
+        }
+      }
+    },
+    "Show card" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати картку"
+          }
+        }
+      }
+    },
+    "Show its name" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати назву"
+          }
+        }
+      }
+    },
+    "Show percentage" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати відсотки"
+          }
+        }
+      }
+    },
+    "Show the player" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати програвач"
+          }
+        }
+      }
+    },
+    "Show the result" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показувати результат"
+          }
+        }
+      }
+    },
+    "Shows its window" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує її вікно"
+          }
+        }
+      }
+    },
+    "Shows music and videos from any app that macOS knows about." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує музику й відео з будь-якої програми, про яку знає macOS."
+          }
+        }
+      }
+    },
+    "Shows the status of your Claude Code sessions: what they do, and when one of them waits for you." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує стан твоїх сесій Claude Code: що вони роблять і коли котрась чекає на тебе."
+          }
+        }
+      }
+    },
+    "Shuffle" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перемішати"
+          }
+        }
+      }
+    },
+    "Sleep" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сон"
+          }
+        }
+      }
+    },
+    "Soon" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скоро"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук"
+          }
+        }
+      }
+    },
+    "Sound output" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вихід звуку"
+          }
+        }
+      }
+    },
+    "Sound Settings..." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Параметри звуку..."
+          }
+        }
+      }
+    },
+    "Sound when a session waits for you" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук, коли сесія чекає на тебе"
+          }
+        }
+      }
+    },
+    "Sound when Sleep turns on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук, коли вмикається «Сон»"
+          }
+        }
+      }
+    },
+    "Sound with the warning" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук разом із попередженням"
+          }
+        }
+      }
+    },
+    "Source" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Джерело"
+          }
+        }
+      }
+    },
+    "Speed" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Швидкість"
+          }
+        }
+      }
+    },
+    "Start color" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Колір на початку"
+          }
+        }
+      }
+    },
+    "Stay after a pause" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лишати після паузи"
+          }
+        }
+      }
+    },
+    "Stay in the card" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лишатися в картці"
+          }
+        }
+      }
+    },
+    "Step of the plan" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Крок плану"
+          }
+        }
+      }
+    },
+    "Stop preview" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинити перегляд"
+          }
+        }
+      }
+    },
+    "Stopped" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинено"
+          }
+        }
+      }
+    },
+    "Stopped by an error" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинено через помилку"
+          }
+        }
+      }
+    },
+    "Subagents" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Субагенти"
+          }
+        }
+      }
+    },
+    "Swipe to cycle activity" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп перемикає активності"
+          }
+        }
+      }
+    },
+    "Swipe to dismiss activity" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп ховає активність"
+          }
+        }
+      }
+    },
+    "Swipe to skip media" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп перемикає треки"
+          }
+        }
+      }
+    },
+    "Swipe to toggle open" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп відкриває і закриває"
+          }
+        }
+      }
+    },
+    "Swipe up on the closed island to tuck an activity away until something new happens in it. When there is no music, swipe left to tuck everything away and right to bring it back." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп вгору по закритому острівцю ховає активність, доки в ній не станеться щось нове. Коли музики немає, свайп вліво ховає все, а вправо повертає."
+          }
+        }
+      }
+    },
+    "Symbols" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Символи"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як у системі"
+          }
+        }
+      }
+    },
+    "Tell about this Focus" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сповіщати про це зосередження"
+          }
+        }
+      }
+    },
+    "The answer was too long" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповідь була задовга"
+          }
+        }
+      }
+    },
+    "The bars follow the real sound of the player. macOS asks for your permission and shows a purple dot in the menu bar all this time. The sound is not recorded and goes nowhere." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стовпчики рухаються за справжнім звуком плеєра. macOS попросить дозвіл і весь цей час показуватиме в рядку меню фіолетову крапку. Звук не записується й нікуди не передається."
+          }
+        }
+      }
+    },
+    "The card says which step of its plan Claude is on, such as 2 of 3. Without a plan there is nothing to show." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Картка каже, на якому кроці свого плану зараз Claude, наприклад 2 з 3. Якщо плану немає, то й показувати нічого."
+          }
+        }
+      }
+    },
+    "The charge appears only when macOS knows it. For AirPods macOS may show its own notice too, and no app can turn it off." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заряд видно лише тоді, коли його знає macOS. Про AirPods macOS може показати ще й власне сповіщення, і жодна програма не може його вимкнути."
+          }
+        }
+      }
+    },
+    "The closed island grows for a moment and says which session it is." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закритий острівець на мить збільшується і каже, котра це сесія."
+          }
+        }
+      }
+    },
+    "The closed island grows for a moment and shows the title and the artist." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закритий острівець на мить збільшується й показує назву та виконавця."
+          }
+        }
+      }
+    },
+    "The island follows your fingers: swipe down to open. Turn it off to reverse the direction." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець рухається за пальцями: свайп вниз відкриває. Вимкни, щоб змінити напрямок."
+          }
+        }
+      }
+    },
+    "The island tells for a moment about headphones and about everything that connects over Bluetooth: speakers, keyboards, mice, trackpads and game controllers." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець на мить розповідає про навушники та про все, що підключається через Bluetooth: колонки, клавіатури, миші, трекпади й ігрові контролери."
+          }
+        }
+      }
+    },
+    "The island tells for a moment when a Focus turns on or off." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець на мить розповідає, коли зосередження вмикається чи вимикається."
+          }
+        }
+      }
+    },
+    "The island tells for a moment when something happens to the battery of this Mac." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець на мить розповідає, коли щось відбувається з батареєю цього Mac."
+          }
+        }
+      }
+    },
+    "The next event comes into the island before it starts. Live Notch only reads the calendars of this Mac, nothing leaves it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наступна подія з'являється в острівці, перш ніж почнеться. Live Notch лише читає календарі цього Mac, і нічого з нього не виходить."
+          }
+        }
+      }
+    },
+    "The server does not answer" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер не відповідає"
+          }
+        }
+      }
+    },
+    "The settings of Claude Code could not be changed. They are as they were." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося змінити налаштування Claude Code. Вони лишилися такими, як були."
+          }
+        }
+      }
+    },
+    "The usage limit is reached" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вичерпано ліміт використання"
+          }
+        }
+      }
+    },
+    "Then the session waits for you for 30 seconds, sleeps for 30 more, and the island hides. If you are away from the Mac, the result waits for you." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далі сесія 30 секунд чекає на тебе, ще 30 спить, і острівець ховається. Якщо тебе нема за Маком, результат чекає на тебе."
+          }
+        }
+      }
+    },
+    "There is a problem with the account" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проблема з обліковим записом"
+          }
+        }
+      }
+    },
+    "Thinking" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Думає"
+          }
+        }
+      }
+    },
+    "This Mac has no battery." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У цьому Mac немає батареї."
+          }
+        }
+      }
+    },
+    "This macOS does not tell Live Notch about all apps, so only Music and Spotify are shown." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ця macOS не розповідає Live Notch про всі програми, тому видно лише Музику і Spotify."
+          }
+        }
+      }
+    },
+    "This will be added to ~/.claude/settings.json. The rest of the file stays as it is, and a copy of it is kept." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ось що буде додано до ~/.claude/settings.json. Решта файлу лишиться як є, а його копія збережеться."
+          }
+        }
+      }
+    },
+    "Tomorrow" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завтра"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спробувати ще раз"
+          }
+        }
+      }
+    },
+    "Tuning" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підгонка"
+          }
+        }
+      }
+    },
+    "Turn it off when other people can see your screen." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимкни, коли твій екран бачать інші."
+          }
+        }
+      }
+    },
+    "Turn the cover over" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перегортати обкладинку"
+          }
+        }
+      }
+    },
+    "Turn them off when other people can see your screen." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимкни, коли твій екран бачать інші."
+          }
+        }
+      }
+    },
+    "Turned off" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимкнено"
+          }
+        }
+      }
+    },
+    "Turned on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Увімкнено"
+          }
+        }
+      }
+    },
+    "Update" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновити"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версія %@"
+          }
+        }
+      }
+    },
+    "Volume" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гучність"
+          }
+        }
+      }
+    },
+    "Volume indicator" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Індикатор гучності"
+          }
+        }
+      }
+    },
+    "Waiting" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очікування"
+          }
+        }
+      }
+    },
+    "Waits for you" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чекає на тебе"
+          }
+        }
+      }
+    },
+    "Waits for your answer" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чекає на твою відповідь"
+          }
+        }
+      }
+    },
+    "Warn at" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попереджати на"
+          }
+        }
+      }
+    },
+    "Wave on the closed island" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хвиля на закритому острівці"
+          }
+        }
+      }
+    },
+    "Web search" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вебпошук"
+          }
+        }
+      }
+    },
+    "What the card shows when nothing goes on, and its last page when something does. Duo puts music and the calendar side by side. With nothing to show you see the date and the time." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Що показує картка, коли нічого не відбувається, і її остання сторінка, коли щось є. «Дует» ставить поруч музику й календар. Якщо показати нічого, видно дату й час."
+          }
+        }
+      }
+    },
+    "What to tell" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Про що сповіщати"
+          }
+        }
+      }
+    },
+    "When the open card has more than one page, swipe down for the next one. The dots at its edge do the same." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли у відкритій картці кілька сторінок, свайп вниз показує наступну. Крапки на її краю роблять те саме."
+          }
+        }
+      }
+    },
+    "When the track changes, its cover turns over like a card." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли змінюється трек, обкладинка перегортається, як картка."
+          }
+        }
+      }
+    },
+    "When there is nowhere left to go, another press stretches the island a little. One switch for volume and brightness." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли далі вже нікуди, ще одне натискання трохи розтягує острівець. Один перемикач для гучності та яскравості."
+          }
+        }
+      }
+    },
+    "While Live Notch takes the keys, macOS shows its own mark in the menu bar." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки Live Notch забирає клавіші, macOS показує свою позначку в рядку меню."
+          }
+        }
+      }
+    },
+    "While music plays, the closed island shows the Focus in place of the small wave." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки грає музика, закритий острівець показує режим замість маленької хвилі."
+          }
+        }
+      }
+    },
+    "Without it a session that waits for you stays in the island, but there is no line under it and no sound." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо вимкнути, сесія, яка чекає на тебе, лишиться в острівці, але без рядка під ним і без звуку."
+          }
+        }
+      }
+    },
+    "Work" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Робота"
+          }
+        }
+      }
+    },
+    "Working" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Працює"
+          }
+        }
+      }
+    },
+    "Works in Music. Other players get Shuffle or Repeat instead." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Працює в Музиці. Для інших плеєрів замість неї буде перемішування або повтор."
+          }
+        }
+      }
+    },
+    "Works in Spotify, Safari, Chrome and browsers made from it. In a browser Live Notch looks for the tab by its title, and macOS asks you about it on the first click. Other players get Shuffle or Repeat instead." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Працює у Spotify, Safari, Chrome і браузерах на його основі. У браузері Live Notch шукає вкладку за назвою, і macOS запитає тебе про це під час першого натискання. Для інших плеєрів замість неї буде перемішування або повтор."
+          }
+        }
+      }
+    },
+    "Українська" : {
+      "shouldTranslate" : false
+    }
+  },
+  "version" : "1.0"
+}

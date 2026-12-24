@@ -98,7 +98,7 @@ def enlarge(rows, scale):
 
 def main():
     parser = argparse.ArgumentParser(description="Build a pixel character from its parts and poses.")
-    parser.add_argument("name", nargs="?", default="brovko")
+    parser.add_argument("name", nargs="?", default="dog")
     parser.add_argument("--preview", type=Path, help="write a contact sheet on black")
     parser.add_argument("--output", type=Path, help="write the character outside the app's Characters folder")
     args = parser.parse_args()

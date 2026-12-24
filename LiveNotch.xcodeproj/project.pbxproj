@@ -1,0 +1,1071 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00851FF686A9D8A1659636EA /* helpers.h in Headers */ = {isa = PBXBuildFile; fileRef = 2D1EF580129EE960096668B6 /* helpers.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0623619D1264A54985935AD8 /* now_playing.h in Headers */ = {isa = PBXBuildFile; fileRef = 48D3D2DD234863A0AA0756CF /* now_playing.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		098D872DFFE4FC2DE5CDDF93 /* MediaRemoteAdapterTestClient in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 1AFCD2BECC3B07BABC591244 /* MediaRemoteAdapterTestClient */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		0AF1DAE5072B01E3C790B4C6 /* get.m in Sources */ = {isa = PBXBuildFile; fileRef = 66CBC302B3730F6D55675C36 /* get.m */; };
+		0C5FCFCDE60B32CDE372A1EC /* repeat.m in Sources */ = {isa = PBXBuildFile; fileRef = AC4381D99F50A1963BF62922 /* repeat.m */; };
+		14DF94BA2786075CB94E357E /* libLiveNotchCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 995A75935930CF25A4159F5F /* libLiveNotchCore.a */; };
+		1B278D4FD132EDFE17603C94 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = 62267F9CFD68E6892720C6D7 /* THIRD_PARTY_NOTICES.md */; };
+		1ED6016689CD6E99943E98C3 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 68C2EA61ACEE482E8419F8AA /* MediaPlayer.framework */; };
+		33094C6B5C8C4E1DCCC3AA47 /* MediaRemote.h in Headers */ = {isa = PBXBuildFile; fileRef = E6D6B8EA626C767C216A3032 /* MediaRemote.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		35C9B54F775E5066AEBCCBD0 /* helpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 6BA961088A0E4380B193CF77 /* helpers.m */; };
+		36F89F0E3605B9A9F10FAFFA /* keys.m in Sources */ = {isa = PBXBuildFile; fileRef = 0C24382451516DB22D170564 /* keys.m */; };
+		416FF0F666C685B5AAE1C70A /* libLiveNotchCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 995A75935930CF25A4159F5F /* libLiveNotchCore.a */; };
+		42E53CC7B7AB7F6C47EDA89E /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8B690EFE43BECC761B6F062A /* UniformTypeIdentifiers.framework */; };
+		47B7128916AF9EC3D9511BEC /* libLiveNotchCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 995A75935930CF25A4159F5F /* libLiveNotchCore.a */; };
+		4B25A591DC59D8D241A98FB9 /* Debounce.m in Sources */ = {isa = PBXBuildFile; fileRef = A402C8E20A72647709612ABC /* Debounce.m */; };
+		4F70E4D232B2C3D384E47500 /* MediaRemote.m in Sources */ = {isa = PBXBuildFile; fileRef = 2D5CDB9CC975BA80DE8EF872 /* MediaRemote.m */; };
+		570D7FE75C4F9D4DDD747F14 /* NowPlayingTest.m in Sources */ = {isa = PBXBuildFile; fileRef = 5C5E5AC4579872CF7418B3EE /* NowPlayingTest.m */; };
+		575ACB527B24C35C05046DD2 /* ParentWatch.m in Sources */ = {isa = PBXBuildFile; fileRef = 442B4A058B040E594ECA4F9B /* ParentWatch.m */; };
+		65B1D6911964E1A3A9DDB098 /* env.h in Headers */ = {isa = PBXBuildFile; fileRef = 0727710DCBF516F4ECC7D63D /* env.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		66752206D0009A99E068BA5A /* now_playing.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A043B61FF8DF741755480D2 /* now_playing.m */; };
+		7E565A958680262C8193AE88 /* speed.m in Sources */ = {isa = PBXBuildFile; fileRef = AC5012BB7CC53E1AE0B8D44F /* speed.m */; };
+		8A5D117A9C92017B9B2A4192 /* LiveNotchHook in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = BA08FB7B3066428C0B71879C /* LiveNotchHook */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8EB6A1495FCF49C958CA4B37 /* commands.m in Sources */ = {isa = PBXBuildFile; fileRef = C7BDE3870AA0C607864D288C /* commands.m */; };
+		92274E0081591484C5CC584B /* Characters in Resources */ = {isa = PBXBuildFile; fileRef = 5E6B89879BC585B145E69CE3 /* Characters */; };
+		92E773A299F4A6356530FC97 /* stream.m in Sources */ = {isa = PBXBuildFile; fileRef = 6D3E4566A9076E7451CF3B8E /* stream.m */; };
+		9434B2D584A3B4D0CDC9ED48 /* shuffle.m in Sources */ = {isa = PBXBuildFile; fileRef = EB402A5A17A5A5ECD193C279 /* shuffle.m */; };
+		9486C6CB4F56573B50ABE175 /* test.m in Sources */ = {isa = PBXBuildFile; fileRef = AC7B199CF7208A37F48C6117 /* test.m */; };
+		A507149EAC1947B64B676778 /* globals.h in Headers */ = {isa = PBXBuildFile; fileRef = 54E6FE26133F293CC109D7C1 /* globals.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AADF62A7A15B1DBCFF42C3F5 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 61B02F93F6BDA46510C74709 /* main.m */; };
+		AD6261E1F4B090B1CC4FD12C /* mediaremote-adapter.pl in Resources */ = {isa = PBXBuildFile; fileRef = E4B104B1BE6965705DDDE2CF /* mediaremote-adapter.pl */; };
+		B318B250A9C147B182DAF639 /* seek.m in Sources */ = {isa = PBXBuildFile; fileRef = 5465D33EEC2FD7F6E93C54C1 /* seek.m */; };
+		C5B23B15E6D3B8352EA23DA6 /* Debounce.h in Headers */ = {isa = PBXBuildFile; fileRef = 4CA0DEB9E6F2EB4DDA0BAD26 /* Debounce.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C67FBDD4F4B4CD4C3562D498 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D696DE8CC963943EDA56B350 /* Foundation.framework */; };
+		CA8491C3C380434E7F8834FB /* get.h in Headers */ = {isa = PBXBuildFile; fileRef = CEAEBF845BFFEAE68D5B12F7 /* get.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		CBC711E155F97ED267E47B7E /* globals.m in Sources */ = {isa = PBXBuildFile; fileRef = 39E00CCA98E276F01031616A /* globals.m */; };
+		CCAE1A28FC4837D9A6CF2BBE /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A36A2ECE2476AE2F32186FA /* AppKit.framework */; };
+		CD83D74EF5B47FD6A58E4860 /* send.m in Sources */ = {isa = PBXBuildFile; fileRef = 4D5998D6CE6118A1EE89178E /* send.m */; };
+		CE249C153789335067E70DA6 /* NowPlayingTest.h in Headers */ = {isa = PBXBuildFile; fileRef = AB00F7386E9B31231F26E433 /* NowPlayingTest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D15D59D6AD81B1EB437359C7 /* ParentWatch.m in Sources */ = {isa = PBXBuildFile; fileRef = 442B4A058B040E594ECA4F9B /* ParentWatch.m */; };
+		D91D9A4A97B3767FDAA2F04D /* Devices in Resources */ = {isa = PBXBuildFile; fileRef = AE70EAFA3CFD5D5B7191BD71 /* Devices */; };
+		DBBC2E5000D9DD9F14CBC94F /* env.m in Sources */ = {isa = PBXBuildFile; fileRef = 7DC0B530395BEB4AC316E8EF /* env.m */; };
+		DE7B6D17F409DF38F505AD8D /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FDE18299676BF9A4EF61234E /* ImageIO.framework */; };
+		EB9B62AA7E472F1F930D5F00 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D696DE8CC963943EDA56B350 /* Foundation.framework */; };
+		F2AD38C8067923143B7DA44F /* keys.h in Headers */ = {isa = PBXBuildFile; fileRef = B0CEEDD0C0E7B9E7219A4B5A /* keys.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FC7D46C0B258935142987B08 /* commands.h in Headers */ = {isa = PBXBuildFile; fileRef = FA5E66CFBE1BEAFB7DAD3FEF /* commands.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		FE8F73F7FE3314CF70025209 /* MediaRemoteAdapter.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6E8ED5B61539A03F0515709B /* MediaRemoteAdapter.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		22078C5B6DB3FFD43EA02E1D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CFAE5D157F56DD9AAC3860EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 67EADBE5CA197FA64181063F;
+			remoteInfo = LiveNotchHook;
+		};
+		2E45BAED065955BA8528CBB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CFAE5D157F56DD9AAC3860EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2C1D072FAF03FB4A9FBC00C3;
+			remoteInfo = LiveNotchCore;
+		};
+		42EB78A7542091135C0ACBA3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CFAE5D157F56DD9AAC3860EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 79D9DE6AAD48883E9A0DE467;
+			remoteInfo = LiveNotch;
+		};
+		6654447769F7650A10375D55 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CFAE5D157F56DD9AAC3860EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B58ABC5BDCBE8B7E8CE9F774;
+			remoteInfo = MediaRemoteAdapter;
+		};
+		6C73C5E08BD617404DC1B475 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CFAE5D157F56DD9AAC3860EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 82DB69CD1F6B2DE2A42FC8F5;
+			remoteInfo = MediaRemoteAdapterTestClient;
+		};
+		C52056A0D881917B03050460 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CFAE5D157F56DD9AAC3860EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2C1D072FAF03FB4A9FBC00C3;
+			remoteInfo = LiveNotchCore;
+		};
+		F2E118B17E930B04FF8EAA35 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CFAE5D157F56DD9AAC3860EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2C1D072FAF03FB4A9FBC00C3;
+			remoteInfo = LiveNotchCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3FEC7C12E0224E27A704D097 /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				098D872DFFE4FC2DE5CDDF93 /* MediaRemoteAdapterTestClient in Embed Dependencies */,
+				8A5D117A9C92017B9B2A4192 /* LiveNotchHook in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D02DEE994281DCF5AF739471 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				FE8F73F7FE3314CF70025209 /* MediaRemoteAdapter.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0727710DCBF516F4ECC7D63D /* env.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = env.h; sourceTree = "<group>"; };
+		09007540B023D5DC1439AB79 /* MediaRemoteAdapter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaRemoteAdapter.h; sourceTree = "<group>"; };
+		0C24382451516DB22D170564 /* keys.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = keys.m; sourceTree = "<group>"; };
+		1A043B61FF8DF741755480D2 /* now_playing.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = now_playing.m; sourceTree = "<group>"; };
+		1AFCD2BECC3B07BABC591244 /* MediaRemoteAdapterTestClient */ = {isa = PBXFileReference; includeInIndex = 0; path = MediaRemoteAdapterTestClient; sourceTree = BUILT_PRODUCTS_DIR; };
+		1E58F82C9327012879833651 /* LiveNotch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiveNotch.entitlements; sourceTree = "<group>"; };
+		27618AAC2C007CE8C2EF8078 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		2D1EF580129EE960096668B6 /* helpers.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = helpers.h; sourceTree = "<group>"; };
+		2D5CDB9CC975BA80DE8EF872 /* MediaRemote.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MediaRemote.m; sourceTree = "<group>"; };
+		39E00CCA98E276F01031616A /* globals.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = globals.m; sourceTree = "<group>"; };
+		3A51E70B88E8477FFCACE1B3 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		442B4A058B040E594ECA4F9B /* ParentWatch.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ParentWatch.m; sourceTree = "<group>"; };
+		48D3D2DD234863A0AA0756CF /* now_playing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = now_playing.h; sourceTree = "<group>"; };
+		4CA0DEB9E6F2EB4DDA0BAD26 /* Debounce.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Debounce.h; sourceTree = "<group>"; };
+		4D5998D6CE6118A1EE89178E /* send.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = send.m; sourceTree = "<group>"; };
+		5465D33EEC2FD7F6E93C54C1 /* seek.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = seek.m; sourceTree = "<group>"; };
+		54E6FE26133F293CC109D7C1 /* globals.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = globals.h; sourceTree = "<group>"; };
+		57163C36EDD87D0D127DFEAF /* LiveNotch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveNotch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A36A2ECE2476AE2F32186FA /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		5C5E5AC4579872CF7418B3EE /* NowPlayingTest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NowPlayingTest.m; sourceTree = "<group>"; };
+		5E6B89879BC585B145E69CE3 /* Characters */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Characters; sourceTree = SOURCE_ROOT; };
+		61B02F93F6BDA46510C74709 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		62267F9CFD68E6892720C6D7 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
+		6610E67E59EFD427AD9C57FF /* Local.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.example.xcconfig; sourceTree = "<group>"; };
+		66CBC302B3730F6D55675C36 /* get.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = get.m; sourceTree = "<group>"; };
+		68C2EA61ACEE482E8419F8AA /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
+		6BA961088A0E4380B193CF77 /* helpers.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = helpers.m; sourceTree = "<group>"; };
+		6D3E4566A9076E7451CF3B8E /* stream.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = stream.m; sourceTree = "<group>"; };
+		6E8ED5B61539A03F0515709B /* MediaRemoteAdapter.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MediaRemoteAdapter.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		7DC0B530395BEB4AC316E8EF /* env.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = env.m; sourceTree = "<group>"; };
+		8B690EFE43BECC761B6F062A /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
+		995A75935930CF25A4159F5F /* libLiveNotchCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLiveNotchCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		A402C8E20A72647709612ABC /* Debounce.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Debounce.m; sourceTree = "<group>"; };
+		A6A3B716B6B387873BCAFEFE /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		AB00F7386E9B31231F26E433 /* NowPlayingTest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NowPlayingTest.h; sourceTree = "<group>"; };
+		AC4381D99F50A1963BF62922 /* repeat.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = repeat.m; sourceTree = "<group>"; };
+		AC5012BB7CC53E1AE0B8D44F /* speed.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = speed.m; sourceTree = "<group>"; };
+		AC7B199CF7208A37F48C6117 /* test.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = test.m; sourceTree = "<group>"; };
+		AE70EAFA3CFD5D5B7191BD71 /* Devices */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Devices; sourceTree = SOURCE_ROOT; };
+		B0CEEDD0C0E7B9E7219A4B5A /* keys.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = keys.h; sourceTree = "<group>"; };
+		BA08FB7B3066428C0B71879C /* LiveNotchHook */ = {isa = PBXFileReference; includeInIndex = 0; path = LiveNotchHook; sourceTree = BUILT_PRODUCTS_DIR; };
+		BDBC1408AB87608250FA350E /* LiveNotchCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LiveNotchCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C4E43A3242A3E512833C883C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C7BDE3870AA0C607864D288C /* commands.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = commands.m; sourceTree = "<group>"; };
+		CEAEBF845BFFEAE68D5B12F7 /* get.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = get.h; sourceTree = "<group>"; };
+		D696DE8CC963943EDA56B350 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		E4B104B1BE6965705DDDE2CF /* mediaremote-adapter.pl */ = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = "mediaremote-adapter.pl"; sourceTree = "<group>"; };
+		E6D6B8EA626C767C216A3032 /* MediaRemote.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaRemote.h; sourceTree = "<group>"; };
+		EB402A5A17A5A5ECD193C279 /* shuffle.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = shuffle.m; sourceTree = "<group>"; };
+		FA5E66CFBE1BEAFB7DAD3FEF /* commands.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = commands.h; sourceTree = "<group>"; };
+		FDE18299676BF9A4EF61234E /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		0F168A948324961781EB59EE /* Sources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		28D034ABCBAD324C83EED2FC /* LiveNotchHook */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = LiveNotchHook;
+			sourceTree = "<group>";
+		};
+		4F23D63D730F03A5EDA575E2 /* LiveNotch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = LiveNotch;
+			sourceTree = "<group>";
+		};
+		E7E74E33139B4A0E7F45F9DB /* Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3B80D09CA7BF22F7DD64F6C1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14DF94BA2786075CB94E357E /* libLiveNotchCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AB153ACF6F72D452748F4D6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47B7128916AF9EC3D9511BEC /* libLiveNotchCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B4210D5ECEA93FD2DF60231E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EB9B62AA7E472F1F930D5F00 /* Foundation.framework in Frameworks */,
+				1ED6016689CD6E99943E98C3 /* MediaPlayer.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C810F3DDFF283BBFD1CB3FA4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C67FBDD4F4B4CD4C3562D498 /* Foundation.framework in Frameworks */,
+				CCAE1A28FC4837D9A6CF2BBE /* AppKit.framework in Frameworks */,
+				DE7B6D17F409DF38F505AD8D /* ImageIO.framework in Frameworks */,
+				42E53CC7B7AB7F6C47EDA89E /* UniformTypeIdentifiers.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4AB0D348AA6B14DAD314EFC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				416FF0F666C685B5AAE1C70A /* libLiveNotchCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1839AF9DADF6A727DBBDD5FA /* adapter */ = {
+			isa = PBXGroup;
+			children = (
+				FA5E66CFBE1BEAFB7DAD3FEF /* commands.h */,
+				C7BDE3870AA0C607864D288C /* commands.m */,
+				0727710DCBF516F4ECC7D63D /* env.h */,
+				7DC0B530395BEB4AC316E8EF /* env.m */,
+				CEAEBF845BFFEAE68D5B12F7 /* get.h */,
+				66CBC302B3730F6D55675C36 /* get.m */,
+				54E6FE26133F293CC109D7C1 /* globals.h */,
+				39E00CCA98E276F01031616A /* globals.m */,
+				B0CEEDD0C0E7B9E7219A4B5A /* keys.h */,
+				0C24382451516DB22D170564 /* keys.m */,
+				48D3D2DD234863A0AA0756CF /* now_playing.h */,
+				1A043B61FF8DF741755480D2 /* now_playing.m */,
+				AC4381D99F50A1963BF62922 /* repeat.m */,
+				5465D33EEC2FD7F6E93C54C1 /* seek.m */,
+				4D5998D6CE6118A1EE89178E /* send.m */,
+				EB402A5A17A5A5ECD193C279 /* shuffle.m */,
+				AC5012BB7CC53E1AE0B8D44F /* speed.m */,
+				6D3E4566A9076E7451CF3B8E /* stream.m */,
+				AC7B199CF7208A37F48C6117 /* test.m */,
+			);
+			path = adapter;
+			sourceTree = "<group>";
+		};
+		2DE74BE49DC0DFAA22BFE093 /* utility */ = {
+			isa = PBXGroup;
+			children = (
+				4CA0DEB9E6F2EB4DDA0BAD26 /* Debounce.h */,
+				A402C8E20A72647709612ABC /* Debounce.m */,
+				2D1EF580129EE960096668B6 /* helpers.h */,
+				6BA961088A0E4380B193CF77 /* helpers.m */,
+			);
+			path = utility;
+			sourceTree = "<group>";
+		};
+		342AC8E8413A87031BB3D047 /* private */ = {
+			isa = PBXGroup;
+			children = (
+				E6D6B8EA626C767C216A3032 /* MediaRemote.h */,
+				2D5CDB9CC975BA80DE8EF872 /* MediaRemote.m */,
+			);
+			path = private;
+			sourceTree = "<group>";
+		};
+		6EEB6551C3C4E3CB9D4440F3 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A6A3B716B6B387873BCAFEFE /* Base.xcconfig */,
+				3A51E70B88E8477FFCACE1B3 /* Debug.xcconfig */,
+				C4E43A3242A3E512833C883C /* Info.plist */,
+				1E58F82C9327012879833651 /* LiveNotch.entitlements */,
+				6610E67E59EFD427AD9C57FF /* Local.example.xcconfig */,
+				27618AAC2C007CE8C2EF8078 /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		82BD60BB4310DECDEB12E277 /* LiveNotchCore */ = {
+			isa = PBXGroup;
+			children = (
+				0F168A948324961781EB59EE /* Sources */,
+				E7E74E33139B4A0E7F45F9DB /* Tests */,
+			);
+			path = LiveNotchCore;
+			sourceTree = "<group>";
+		};
+		89D6408816596B2AEAD3E21B /* mediaremote-adapter */ = {
+			isa = PBXGroup;
+			children = (
+				9CE4BEF112EEA29B3BBF2F7B /* bin */,
+				9F9E42D02778579E21C2E704 /* include */,
+				FBB1BB7659CF80A771A457F6 /* src */,
+			);
+			path = "mediaremote-adapter";
+			sourceTree = "<group>";
+		};
+		98D31D632A22A5989792C810 = {
+			isa = PBXGroup;
+			children = (
+				5E6B89879BC585B145E69CE3 /* Characters */,
+				AE70EAFA3CFD5D5B7191BD71 /* Devices */,
+				62267F9CFD68E6892720C6D7 /* THIRD_PARTY_NOTICES.md */,
+				DE7081E80D1B8EAC7EABF27E /* AdapterWatch */,
+				6EEB6551C3C4E3CB9D4440F3 /* Config */,
+				4F23D63D730F03A5EDA575E2 /* LiveNotch */,
+				82BD60BB4310DECDEB12E277 /* LiveNotchCore */,
+				28D034ABCBAD324C83EED2FC /* LiveNotchHook */,
+				D42AAF8AF1E67BF3F7CEE6B2 /* ThirdParty */,
+				FF0E2E9245BCB2AC5129AE5B /* Frameworks */,
+				DD2AC19DB0438B90B132A2C6 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9CE4BEF112EEA29B3BBF2F7B /* bin */ = {
+			isa = PBXGroup;
+			children = (
+				E4B104B1BE6965705DDDE2CF /* mediaremote-adapter.pl */,
+			);
+			path = bin;
+			sourceTree = "<group>";
+		};
+		9F9E42D02778579E21C2E704 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				09007540B023D5DC1439AB79 /* MediaRemoteAdapter.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
+		C5D74DEFB1018ADD4E5D306C /* test */ = {
+			isa = PBXGroup;
+			children = (
+				61B02F93F6BDA46510C74709 /* main.m */,
+				AB00F7386E9B31231F26E433 /* NowPlayingTest.h */,
+				5C5E5AC4579872CF7418B3EE /* NowPlayingTest.m */,
+			);
+			path = test;
+			sourceTree = "<group>";
+		};
+		D42AAF8AF1E67BF3F7CEE6B2 /* ThirdParty */ = {
+			isa = PBXGroup;
+			children = (
+				89D6408816596B2AEAD3E21B /* mediaremote-adapter */,
+			);
+			path = ThirdParty;
+			sourceTree = "<group>";
+		};
+		DD2AC19DB0438B90B132A2C6 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				995A75935930CF25A4159F5F /* libLiveNotchCore.a */,
+				57163C36EDD87D0D127DFEAF /* LiveNotch.app */,
+				BDBC1408AB87608250FA350E /* LiveNotchCoreTests.xctest */,
+				BA08FB7B3066428C0B71879C /* LiveNotchHook */,
+				6E8ED5B61539A03F0515709B /* MediaRemoteAdapter.framework */,
+				1AFCD2BECC3B07BABC591244 /* MediaRemoteAdapterTestClient */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DE7081E80D1B8EAC7EABF27E /* AdapterWatch */ = {
+			isa = PBXGroup;
+			children = (
+				442B4A058B040E594ECA4F9B /* ParentWatch.m */,
+			);
+			path = AdapterWatch;
+			sourceTree = "<group>";
+		};
+		FBB1BB7659CF80A771A457F6 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				1839AF9DADF6A727DBBDD5FA /* adapter */,
+				342AC8E8413A87031BB3D047 /* private */,
+				C5D74DEFB1018ADD4E5D306C /* test */,
+				2DE74BE49DC0DFAA22BFE093 /* utility */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		FF0E2E9245BCB2AC5129AE5B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				5A36A2ECE2476AE2F32186FA /* AppKit.framework */,
+				D696DE8CC963943EDA56B350 /* Foundation.framework */,
+				FDE18299676BF9A4EF61234E /* ImageIO.framework */,
+				68C2EA61ACEE482E8419F8AA /* MediaPlayer.framework */,
+				8B690EFE43BECC761B6F062A /* UniformTypeIdentifiers.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		5F594C2CFEBE01CDD51E7FCF /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C5B23B15E6D3B8352EA23DA6 /* Debounce.h in Headers */,
+				33094C6B5C8C4E1DCCC3AA47 /* MediaRemote.h in Headers */,
+				CE249C153789335067E70DA6 /* NowPlayingTest.h in Headers */,
+				FC7D46C0B258935142987B08 /* commands.h in Headers */,
+				65B1D6911964E1A3A9DDB098 /* env.h in Headers */,
+				CA8491C3C380434E7F8834FB /* get.h in Headers */,
+				A507149EAC1947B64B676778 /* globals.h in Headers */,
+				00851FF686A9D8A1659636EA /* helpers.h in Headers */,
+				F2AD38C8067923143B7DA44F /* keys.h in Headers */,
+				0623619D1264A54985935AD8 /* now_playing.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		2C1D072FAF03FB4A9FBC00C3 /* LiveNotchCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19BF28249200E7B853B08588 /* Build configuration list for PBXNativeTarget "LiveNotchCore" */;
+			buildPhases = (
+				E4263C8E1030313E2C630315 /* Sources */,
+				FD9D2CAF2DB425321450142F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0F168A948324961781EB59EE /* Sources */,
+			);
+			name = LiveNotchCore;
+			packageProductDependencies = (
+			);
+			productName = LiveNotchCore;
+			productReference = 995A75935930CF25A4159F5F /* libLiveNotchCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		67EADBE5CA197FA64181063F /* LiveNotchHook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6EEFCBC29BC1625EF0FB2B47 /* Build configuration list for PBXNativeTarget "LiveNotchHook" */;
+			buildPhases = (
+				19479215C19D59AEA7F62117 /* Sources */,
+				0F112A1A9085B796DEC4F5B3 /* Resources */,
+				3B80D09CA7BF22F7DD64F6C1 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8107AFCBCEDFC3D81AC30CCD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				28D034ABCBAD324C83EED2FC /* LiveNotchHook */,
+			);
+			name = LiveNotchHook;
+			packageProductDependencies = (
+			);
+			productName = LiveNotchHook;
+			productReference = BA08FB7B3066428C0B71879C /* LiveNotchHook */;
+			productType = "com.apple.product-type.tool";
+		};
+		79D9DE6AAD48883E9A0DE467 /* LiveNotch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1CBA2D563DEB221CDCD6C987 /* Build configuration list for PBXNativeTarget "LiveNotch" */;
+			buildPhases = (
+				39641F273C0FA7B616A8CC91 /* Sources */,
+				0D59A74509C592F0139BAAC1 /* Resources */,
+				D4AB0D348AA6B14DAD314EFC /* Frameworks */,
+				D02DEE994281DCF5AF739471 /* Embed Frameworks */,
+				3FEC7C12E0224E27A704D097 /* Embed Dependencies */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				26D5592800FDD62D656AF190 /* PBXTargetDependency */,
+				1C71E58CB3AEE68336D72C3D /* PBXTargetDependency */,
+				E67AF9E282BA8FF0B82EDB5B /* PBXTargetDependency */,
+				03D6DCE5A02E4A4DB94C41AE /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				4F23D63D730F03A5EDA575E2 /* LiveNotch */,
+			);
+			name = LiveNotch;
+			packageProductDependencies = (
+			);
+			productName = LiveNotch;
+			productReference = 57163C36EDD87D0D127DFEAF /* LiveNotch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		82DB69CD1F6B2DE2A42FC8F5 /* MediaRemoteAdapterTestClient */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3C94F0E1F52EE49C049948FB /* Build configuration list for PBXNativeTarget "MediaRemoteAdapterTestClient" */;
+			buildPhases = (
+				09FC56CE252C1D52BF1BAA54 /* Sources */,
+				B4210D5ECEA93FD2DF60231E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MediaRemoteAdapterTestClient;
+			packageProductDependencies = (
+			);
+			productName = MediaRemoteAdapterTestClient;
+			productReference = 1AFCD2BECC3B07BABC591244 /* MediaRemoteAdapterTestClient */;
+			productType = "com.apple.product-type.tool";
+		};
+		B58ABC5BDCBE8B7E8CE9F774 /* MediaRemoteAdapter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A812AC2FDAAD2E44AA9939A4 /* Build configuration list for PBXNativeTarget "MediaRemoteAdapter" */;
+			buildPhases = (
+				5F594C2CFEBE01CDD51E7FCF /* Headers */,
+				B0B921A7BFE0B7173315F394 /* Sources */,
+				C810F3DDFF283BBFD1CB3FA4 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MediaRemoteAdapter;
+			packageProductDependencies = (
+			);
+			productName = MediaRemoteAdapter;
+			productReference = 6E8ED5B61539A03F0515709B /* MediaRemoteAdapter.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		CDFEA144BDB177C5A48751E3 /* LiveNotchCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23381AE399A478E3368D11E2 /* Build configuration list for PBXNativeTarget "LiveNotchCoreTests" */;
+			buildPhases = (
+				8C701697BB7832CF548E20E1 /* Sources */,
+				003C8AF06DD795DD0F200F18 /* Resources */,
+				5AB153ACF6F72D452748F4D6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				88AEABA6F900423C5B52D13A /* PBXTargetDependency */,
+				F2A38094494D3EDC536959C0 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E7E74E33139B4A0E7F45F9DB /* Tests */,
+			);
+			name = LiveNotchCoreTests;
+			packageProductDependencies = (
+			);
+			productName = LiveNotchCoreTests;
+			productReference = BDBC1408AB87608250FA350E /* LiveNotchCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CFAE5D157F56DD9AAC3860EA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					2C1D072FAF03FB4A9FBC00C3 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					67EADBE5CA197FA64181063F = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					79D9DE6AAD48883E9A0DE467 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					82DB69CD1F6B2DE2A42FC8F5 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					B58ABC5BDCBE8B7E8CE9F774 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					CDFEA144BDB177C5A48751E3 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 1C5AB0B58E679EEBD0A2B96F /* Build configuration list for PBXProject "LiveNotch" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 98D31D632A22A5989792C810;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DD2AC19DB0438B90B132A2C6 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				79D9DE6AAD48883E9A0DE467 /* LiveNotch */,
+				2C1D072FAF03FB4A9FBC00C3 /* LiveNotchCore */,
+				CDFEA144BDB177C5A48751E3 /* LiveNotchCoreTests */,
+				67EADBE5CA197FA64181063F /* LiveNotchHook */,
+				B58ABC5BDCBE8B7E8CE9F774 /* MediaRemoteAdapter */,
+				82DB69CD1F6B2DE2A42FC8F5 /* MediaRemoteAdapterTestClient */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		003C8AF06DD795DD0F200F18 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0D59A74509C592F0139BAAC1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92274E0081591484C5CC584B /* Characters in Resources */,
+				D91D9A4A97B3767FDAA2F04D /* Devices in Resources */,
+				1B278D4FD132EDFE17603C94 /* THIRD_PARTY_NOTICES.md in Resources */,
+				AD6261E1F4B090B1CC4FD12C /* mediaremote-adapter.pl in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0F112A1A9085B796DEC4F5B3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD9D2CAF2DB425321450142F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		09FC56CE252C1D52BF1BAA54 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				570D7FE75C4F9D4DDD747F14 /* NowPlayingTest.m in Sources */,
+				D15D59D6AD81B1EB437359C7 /* ParentWatch.m in Sources */,
+				AADF62A7A15B1DBCFF42C3F5 /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		19479215C19D59AEA7F62117 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		39641F273C0FA7B616A8CC91 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8C701697BB7832CF548E20E1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0B921A7BFE0B7173315F394 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B25A591DC59D8D241A98FB9 /* Debounce.m in Sources */,
+				4F70E4D232B2C3D384E47500 /* MediaRemote.m in Sources */,
+				575ACB527B24C35C05046DD2 /* ParentWatch.m in Sources */,
+				8EB6A1495FCF49C958CA4B37 /* commands.m in Sources */,
+				DBBC2E5000D9DD9F14CBC94F /* env.m in Sources */,
+				0AF1DAE5072B01E3C790B4C6 /* get.m in Sources */,
+				CBC711E155F97ED267E47B7E /* globals.m in Sources */,
+				35C9B54F775E5066AEBCCBD0 /* helpers.m in Sources */,
+				36F89F0E3605B9A9F10FAFFA /* keys.m in Sources */,
+				66752206D0009A99E068BA5A /* now_playing.m in Sources */,
+				0C5FCFCDE60B32CDE372A1EC /* repeat.m in Sources */,
+				B318B250A9C147B182DAF639 /* seek.m in Sources */,
+				CD83D74EF5B47FD6A58E4860 /* send.m in Sources */,
+				9434B2D584A3B4D0CDC9ED48 /* shuffle.m in Sources */,
+				7E565A958680262C8193AE88 /* speed.m in Sources */,
+				92E773A299F4A6356530FC97 /* stream.m in Sources */,
+				9486C6CB4F56573B50ABE175 /* test.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E4263C8E1030313E2C630315 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		03D6DCE5A02E4A4DB94C41AE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 67EADBE5CA197FA64181063F /* LiveNotchHook */;
+			targetProxy = 22078C5B6DB3FFD43EA02E1D /* PBXContainerItemProxy */;
+		};
+		1C71E58CB3AEE68336D72C3D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B58ABC5BDCBE8B7E8CE9F774 /* MediaRemoteAdapter */;
+			targetProxy = 6654447769F7650A10375D55 /* PBXContainerItemProxy */;
+		};
+		26D5592800FDD62D656AF190 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2C1D072FAF03FB4A9FBC00C3 /* LiveNotchCore */;
+			targetProxy = F2E118B17E930B04FF8EAA35 /* PBXContainerItemProxy */;
+		};
+		8107AFCBCEDFC3D81AC30CCD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2C1D072FAF03FB4A9FBC00C3 /* LiveNotchCore */;
+			targetProxy = C52056A0D881917B03050460 /* PBXContainerItemProxy */;
+		};
+		88AEABA6F900423C5B52D13A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2C1D072FAF03FB4A9FBC00C3 /* LiveNotchCore */;
+			targetProxy = 2E45BAED065955BA8528CBB7 /* PBXContainerItemProxy */;
+		};
+		E67AF9E282BA8FF0B82EDB5B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 82DB69CD1F6B2DE2A42FC8F5 /* MediaRemoteAdapterTestClient */;
+			targetProxy = 6C73C5E08BD617404DC1B475 /* PBXContainerItemProxy */;
+		};
+		F2A38094494D3EDC536959C0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 79D9DE6AAD48883E9A0DE467 /* LiveNotch */;
+			targetProxy = 42EB78A7542091135C0ACBA3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0A6AA9ED630A06E1A40D2CD6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3A51E70B88E8477FFCACE1B3 /* Debug.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		2975405351531F9183D2727E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEFINES_MODULE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.LiveNotchCore;
+				PRODUCT_NAME = LiveNotchCore;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		8531BFC801734BB85BADEB63 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ThirdParty/mediaremote-adapter/include $(SRCROOT)/ThirdParty/mediaremote-adapter/src";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.MediaRemoteAdapter;
+				PRODUCT_NAME = MediaRemoteAdapter;
+				SKIP_INSTALL = YES;
+				USE_HEADERMAP = NO;
+			};
+			name = Release;
+		};
+		885EE9800382633B576FA74D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 27618AAC2C007CE8C2EF8078 /* Release.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		B0B09CF022CA8C573F659780 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEFINES_MODULE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.LiveNotchCore;
+				PRODUCT_NAME = LiveNotchCore;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		B5990113D8F729534107B64E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.MediaRemoteAdapterTestClient;
+				PRODUCT_NAME = MediaRemoteAdapterTestClient;
+				SKIP_INSTALL = YES;
+				WARNING_CFLAGS = "-Wno-gnu-folding-constant";
+			};
+			name = Release;
+		};
+		B9800180E5013C8485AF56DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.hook;
+				PRODUCT_MODULE_NAME = LiveNotchHook;
+				PRODUCT_NAME = "livenotch-hook";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		C09ECEBBC0BAB4B3CB01A808 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.LiveNotchCoreTests;
+				PRODUCT_NAME = LiveNotchCoreTests;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "";
+			};
+			name = Debug;
+		};
+		CE8F6E8EAB1A1EFA2942B78D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.MediaRemoteAdapterTestClient;
+				PRODUCT_NAME = MediaRemoteAdapterTestClient;
+				SKIP_INSTALL = YES;
+				WARNING_CFLAGS = "-Wno-gnu-folding-constant";
+			};
+			name = Debug;
+		};
+		E496F593A962C7DD630774F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.hook;
+				PRODUCT_MODULE_NAME = LiveNotchHook;
+				PRODUCT_NAME = "livenotch-hook";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		E8C6D7FCED75816A72DB4FAD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/LiveNotch.entitlements;
+				COPY_PHASE_STRIP = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Live Notch";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 dronchik";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko;
+				PRODUCT_MODULE_NAME = LiveNotch;
+				PRODUCT_NAME = "Live Notch";
+			};
+			name = Debug;
+		};
+		F06AEEE6DDFBCA02ACE2BD83 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.LiveNotchCoreTests;
+				PRODUCT_NAME = LiveNotchCoreTests;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "";
+			};
+			name = Release;
+		};
+		F139D85DBC763207608C9366 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ThirdParty/mediaremote-adapter/include $(SRCROOT)/ThirdParty/mediaremote-adapter/src";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.MediaRemoteAdapter;
+				PRODUCT_NAME = MediaRemoteAdapter;
+				SKIP_INSTALL = YES;
+				USE_HEADERMAP = NO;
+			};
+			name = Debug;
+		};
+		F4AD896442207D9F62954830 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/LiveNotch.entitlements;
+				COPY_PHASE_STRIP = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Live Notch";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 dronchik";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko;
+				PRODUCT_MODULE_NAME = LiveNotch;
+				PRODUCT_NAME = "Live Notch";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		19BF28249200E7B853B08588 /* Build configuration list for PBXNativeTarget "LiveNotchCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2975405351531F9183D2727E /* Debug */,
+				B0B09CF022CA8C573F659780 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1C5AB0B58E679EEBD0A2B96F /* Build configuration list for PBXProject "LiveNotch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A6AA9ED630A06E1A40D2CD6 /* Debug */,
+				885EE9800382633B576FA74D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1CBA2D563DEB221CDCD6C987 /* Build configuration list for PBXNativeTarget "LiveNotch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E8C6D7FCED75816A72DB4FAD /* Debug */,
+				F4AD896442207D9F62954830 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		23381AE399A478E3368D11E2 /* Build configuration list for PBXNativeTarget "LiveNotchCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C09ECEBBC0BAB4B3CB01A808 /* Debug */,
+				F06AEEE6DDFBCA02ACE2BD83 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3C94F0E1F52EE49C049948FB /* Build configuration list for PBXNativeTarget "MediaRemoteAdapterTestClient" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CE8F6E8EAB1A1EFA2942B78D /* Debug */,
+				B5990113D8F729534107B64E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6EEFCBC29BC1625EF0FB2B47 /* Build configuration list for PBXNativeTarget "LiveNotchHook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B9800180E5013C8485AF56DE /* Debug */,
+				E496F593A962C7DD630774F0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A812AC2FDAAD2E44AA9939A4 /* Build configuration list for PBXNativeTarget "MediaRemoteAdapter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F139D85DBC763207608C9366 /* Debug */,
+				8531BFC801734BB85BADEB63 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CFAE5D157F56DD9AAC3860EA /* Project object */;
+}

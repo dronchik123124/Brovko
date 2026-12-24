@@ -1,6 +1,6 @@
 # Third-party notices
 
-Brovko includes the following software and pictures made by other people.
+Live Notch includes the following software and pictures made by other people.
 
 ## mediaremote-adapter
 
@@ -9,7 +9,7 @@ Brovko includes the following software and pictures made by other people.
 - Where: `ThirdParty/mediaremote-adapter`, only `bin`, `include`, `src` and `LICENSE`, without changes
 - Used for: reading what other apps play and sending them commands such as play, pause and next
 
-`AdapterWatch/ParentWatch.m` is part of Brovko and is compiled next to it.
+`AdapterWatch/ParentWatch.m` is part of Live Notch and is compiled next to it.
 
 ```
 BSD 3-Clause License
@@ -52,6 +52,6 @@ The license of all three is [CC BY 4.0](https://creativecommons.org/licenses/by/
 - AirPods Max by molignanoantonio12, https://sketchfab.com/3d-models/airpods-max-92ccaa254d814e80965b76ed10f89553
 
 Changes: some parts are left out, the rest is turned, painted and lit anew, and drawn as small pictures from many sides.
-The models themselves are not included. The authors have nothing to do with Brovko.
+The models themselves are not included. The authors have nothing to do with Live Notch.
 
-AirPods, AirPods Pro and AirPods Max are trademarks of Apple Inc. Brovko is not made or endorsed by Apple.
+AirPods, AirPods Pro and AirPods Max are trademarks of Apple Inc. Live Notch is not made or endorsed by Apple.
