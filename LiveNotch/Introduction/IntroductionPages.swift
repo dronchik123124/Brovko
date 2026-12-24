@@ -94,7 +94,6 @@ private extension Tour {
         case .volume: .sound
         case .battery: .battery
         case .devices: .connectivity
-        case .focus: .focus
         case .calendar: .calendar
         case .sessions: .agentSessions
         }
@@ -106,7 +105,6 @@ private extension Tour {
         case .volume: "Volume"
         case .battery: "Battery"
         case .devices: "Headphones"
-        case .focus: "Focus"
         case .calendar: "Calendar"
         case .sessions: "Agent Sessions"
         }
@@ -118,7 +116,6 @@ private extension Tour {
         case .volume: "Volume and brightness on a thin bar beside the camera."
         case .battery: "The charger, the time until it is full and a warning before it runs out."
         case .devices: "Headphones, keyboards and mice come and go together with their charge."
-        case .focus: "Which Focus has just begun, and when it is over."
         case .calendar: "Your next event a few minutes before it starts, with a button to join the call."
         case .sessions: "What your Claude Code sessions are busy with, and which of them waits for you."
         }

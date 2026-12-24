@@ -4026,16 +4026,6 @@
         }
       }
     },
-    "Which Focus has just begun, and when it is over." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Яке зосередження щойно почалося і коли воно закінчилося."
-          }
-        }
-      }
-    },
     "While Live Notch takes the keys, macOS shows its own mark in the menu bar." : {
       "localizations" : {
         "uk" : {

@@ -1,6 +1,6 @@
 /// The short shows of the introduction. Each of them leaves the island as empty as it was, so they can go one after another.
 public enum Tour: String, CaseIterable, Sendable {
-    case music, volume, battery, devices, focus, calendar, sessions
+    case music, volume, battery, devices, calendar, sessions
 
     public var script: DemoScript {
         switch self {
@@ -15,7 +15,6 @@ public enum Tour: String, CaseIterable, Sendable {
             })
         case .battery: DemoScript(rest: 3.8, [(0.4, .battery(.pluggedIn, level: 64))])
         case .devices: DemoScript(rest: 4.2, [(0.4, .device(.airPodsPro, .connected))])
-        case .focus: DemoScript(rest: 3.8, [(0.4, .focus(.work, isOn: true))])
         case .calendar:
             DemoScript(rest: 1, [
                 (0.4, .event(.soon, seconds: 2.4)), (3.6, .island(.activityEnded(.calendar))), (0, .island(.contentChanged(.calendar, isThere: false))),
