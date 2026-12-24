@@ -10,7 +10,7 @@
 
 Live Notch turns the black gap at the top of the screen into a small island. It shows the music that plays, the volume and the brightness, the battery, your next event and what your Claude Code sessions are busy with. When there is nothing to say, it stays out of the way.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 ![Platform: macOS 14 or newer](https://img.shields.io/badge/macOS-14%20or%20newer-black)
 ![Built with Swift 6](https://img.shields.io/badge/Swift-6-orange)
 ![Apple Silicon and Intel](https://img.shields.io/badge/Apple%20Silicon%20%7C%20Intel-lightgrey)
@@ -155,6 +155,8 @@ Found a bug or have an idea? [Open an issue](https://github.com/dronchik123124/L
 
 ## License
 
-[MIT](LICENSE). Software and pictures by other people are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright (C) 2026 dronchik. Live Notch is free software under the [GNU General Public License v3.0](LICENSE). You can use, study, change and share it. If you share a changed version, its source code has to be open under the same license.
+
+Software and pictures by other people are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Live Notch is an independent project, not affiliated with or endorsed by Anthropic or Apple.

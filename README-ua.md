@@ -10,7 +10,7 @@
 
 Live Notch перетворює чорний виріз угорі екрана на маленький острівець. Він показує музику, що грає, гучність і яскравість, батарею, найближчу подію та чим зайняті твої сесії Claude Code. А коли сказати нічого, він не заважає.
 
-[![Ліцензія: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Ліцензія: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 ![Платформа: macOS 14 або новіша](https://img.shields.io/badge/macOS-14%20or%20newer-black)
 ![Написано на Swift 6](https://img.shields.io/badge/Swift-6-orange)
 ![Apple Silicon та Intel](https://img.shields.io/badge/Apple%20Silicon%20%7C%20Intel-lightgrey)
@@ -155,6 +155,8 @@ Live Notch працює без жодних дозволів. macOS питає �
 
 ## Ліцензія
 
-[MIT](LICENSE). Чужі програми та зображення перелічені в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Copyright (C) 2026 dronchik. Live Notch - вільна програма під ліцензією [GNU General Public License v3.0](LICENSE). Її можна використовувати, вивчати, змінювати й поширювати. Якщо поширюєш змінену версію, її код має бути відкритим під тією самою ліцензією.
+
+Чужі програми та зображення перелічені в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Live Notch - незалежний проєкт, не пов'язаний з Anthropic чи Apple і не схвалений ними.

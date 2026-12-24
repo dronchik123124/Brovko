@@ -1136,12 +1136,12 @@
         }
       }
     },
-    "Free and open source, under the MIT license." : {
+    "Free and open source, under the GPL-3.0 license." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Безкоштовний, з відкритим кодом, ліцензія MIT."
+            "value" : "Безкоштовний, з відкритим кодом, ліцензія GPL-3.0."
           }
         }
       }

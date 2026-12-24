@@ -20,7 +20,7 @@ struct AboutPage: View {
 
         SettingsCard {
             VStack(alignment: .leading, spacing: 10) {
-                LText("Free and open source, under the MIT license.")
+                LText("Free and open source, under the GPL-3.0 license.")
                 LText("No accounts, no analytics, no telemetry.")
                 LText("Live Notch is an independent project, not affiliated with or endorsed by Anthropic or Apple.")
                     .foregroundStyle(.secondary)
