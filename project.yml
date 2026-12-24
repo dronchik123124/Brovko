@@ -21,8 +21,24 @@ targets:
     sources:
       - path: Brovko
         type: syncedFolder
+      # Only a data file for perl, the app never runs it by itself
+      - path: ThirdParty/mediaremote-adapter/bin/mediaremote-adapter.pl
+        buildPhase: resources
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
     dependencies:
       - target: BrovkoCore
+      # Not linked: perl loads it, the app itself has no use for it
+      - target: MediaRemoteAdapter
+        link: false
+        embed: true
+        codeSign: true
+      - target: MediaRemoteAdapterTestClient
+        link: false
+        embed: true
+        codeSign: true
+        copy:
+          destination: executables
     settings:
       PRODUCT_NAME: Brovko
       PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.Brovko
@@ -35,6 +51,56 @@ targets:
       INFOPLIST_KEY_CFBundleDisplayName: Brovko
       INFOPLIST_KEY_NSHumanReadableCopyright: Copyright (c) 2026 dronchik
       LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/../Frameworks
+      # The parts inside are signed before they are copied, so there is nothing left to strip
+      COPY_PHASE_STRIP: NO
+  # Reads what other apps play. See THIRD_PARTY_NOTICES.md for the version, the sources are not changed.
+  MediaRemoteAdapter:
+    type: framework
+    platform: macOS
+    sources:
+      - path: ThirdParty/mediaremote-adapter/src
+        excludes:
+          - test/*.m
+      - path: ThirdParty/mediaremote-adapter/include
+        buildPhase: none
+      # Ours: ends perl when the app is gone
+      - path: AdapterWatch
+    dependencies:
+      - sdk: Foundation.framework
+      - sdk: AppKit.framework
+      - sdk: ImageIO.framework
+      - sdk: UniformTypeIdentifiers.framework
+    settings:
+      PRODUCT_NAME: MediaRemoteAdapter
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.Brovko.MediaRemoteAdapter
+      GENERATE_INFOPLIST_FILE: YES
+      SKIP_INSTALL: YES
+      CLANG_ENABLE_OBJC_ARC: YES
+      # Modules would link MediaPlayer because of a header that is only needed for one constant
+      CLANG_ENABLE_MODULES: NO
+      # perl looks the functions up by name
+      GCC_SYMBOLS_PRIVATE_EXTERN: NO
+      HEADER_SEARCH_PATHS: $(SRCROOT)/ThirdParty/mediaremote-adapter/include $(SRCROOT)/ThirdParty/mediaremote-adapter/src
+      USE_HEADERMAP: NO
+      DYLIB_INSTALL_NAME_BASE: "@rpath"
+  # The adapter starts it to find out whether it still works on this macOS
+  MediaRemoteAdapterTestClient:
+    type: tool
+    platform: macOS
+    sources:
+      - path: ThirdParty/mediaremote-adapter/src/test
+      - path: AdapterWatch
+    dependencies:
+      - sdk: Foundation.framework
+      - sdk: MediaPlayer.framework
+    settings:
+      PRODUCT_NAME: MediaRemoteAdapterTestClient
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.Brovko.MediaRemoteAdapterTestClient
+      SKIP_INSTALL: YES
+      CLANG_ENABLE_OBJC_ARC: YES
+      CLANG_ENABLE_MODULES: NO
+      # The only warning in the sources: a constant used as the size of an array
+      WARNING_CFLAGS: -Wno-gnu-folding-constant
   BrovkoCore:
     type: library.static
     platform: macOS

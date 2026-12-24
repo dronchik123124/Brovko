@@ -7,11 +7,58 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0AAA7866F9BC5E69626E07C3 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B448BDA78541212B13572F1 /* MediaPlayer.framework */; };
+		1659D30BA107211483372259 /* shuffle.m in Sources */ = {isa = PBXBuildFile; fileRef = EB597F82BDC23BDE422ED7C5 /* shuffle.m */; };
+		27AB95B6A2FE54320399AB60 /* get.m in Sources */ = {isa = PBXBuildFile; fileRef = 584B12072655C772A6D2D5FF /* get.m */; };
+		2CEFB56C42A5982461627352 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = 12FEF12DC07C802281C61973 /* THIRD_PARTY_NOTICES.md */; };
 		2E6722B6A11D47D3F5E4BBBB /* libBrovkoCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 45F06AFC85183F36EB70736F /* libBrovkoCore.a */; };
+		36409A4CB24B8333FE4F7750 /* MediaRemoteAdapter.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6152CE92E723E9CAF29EA125 /* MediaRemoteAdapter.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3A3DAFAE7A55E1826ED36290 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A79194F55E2FCAB970742F8 /* Foundation.framework */; };
+		3B4120BB956682877BB0822C /* test.m in Sources */ = {isa = PBXBuildFile; fileRef = 051D2C9F42D5D38C91399671 /* test.m */; };
+		3BB502C785DD34FB956A59AC /* MediaRemote.m in Sources */ = {isa = PBXBuildFile; fileRef = 95A927CB1C8F43A2928C1759 /* MediaRemote.m */; };
+		3D32B1C3F3FFBBA7855CCEBA /* commands.h in Headers */ = {isa = PBXBuildFile; fileRef = 82859598C555819A5E27F684 /* commands.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3EBF1156A9FF361977412478 /* get.h in Headers */ = {isa = PBXBuildFile; fileRef = DF86AD7AA0D16BA0585D7F76 /* get.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		46BFDE54D1145F2D8F3300A5 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DD906D58F58075167CAE272 /* ImageIO.framework */; };
+		4A7EB9B899EA0EE9BB51B4CE /* ParentWatch.m in Sources */ = {isa = PBXBuildFile; fileRef = 0C4259F701BE584614FA0AC7 /* ParentWatch.m */; };
+		5059AD8E661723B8CF9B5360 /* keys.h in Headers */ = {isa = PBXBuildFile; fileRef = B4E59EB5767BD03DFEE25F9D /* keys.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5260CEB510E02E8F2EE40552 /* Debounce.m in Sources */ = {isa = PBXBuildFile; fileRef = F09CDC361A2C9A01BEADAA38 /* Debounce.m */; };
+		55DCE931A8AEBE1BEF44FAF2 /* MediaRemote.h in Headers */ = {isa = PBXBuildFile; fileRef = 3FF4C9D62D83C594FFBFB5E3 /* MediaRemote.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		5612DE3BC1405D168EFB460D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 073EED7D86C4E45FD6D3304C /* main.m */; };
+		5E003C5046E0D17832ACB286 /* now_playing.m in Sources */ = {isa = PBXBuildFile; fileRef = 77111614A8AE32CCF5AB46B9 /* now_playing.m */; };
+		62578FF6D0B218719EE21301 /* now_playing.h in Headers */ = {isa = PBXBuildFile; fileRef = ABF611D17316D134BF6AC00D /* now_playing.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		6C3BB3EC04C1CFDAE33B57DF /* env.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A45624ECC0CE45EC0356EA5 /* env.m */; };
+		7D745CBF24F96124B2BAD136 /* speed.m in Sources */ = {isa = PBXBuildFile; fileRef = 9015F8D4C0306F99958BA071 /* speed.m */; };
+		88F23119148F0DFC5CB34956 /* commands.m in Sources */ = {isa = PBXBuildFile; fileRef = DB34DA74AFB0BFAC6B0D0176 /* commands.m */; };
+		8CFA8D814A7947694FB4AC78 /* globals.m in Sources */ = {isa = PBXBuildFile; fileRef = 2847D38EBB5052C57D56296C /* globals.m */; };
+		8D77D71DD8FC24341F43E874 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97C91A3C7A23FB99B3499B49 /* UniformTypeIdentifiers.framework */; };
+		913C7B2AA1D1B2E1F0CFF927 /* MediaRemoteAdapterTestClient in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = ADC54063F54A8E76C764CA87 /* MediaRemoteAdapterTestClient */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		94BF6C1F9280B68536C2318F /* stream.m in Sources */ = {isa = PBXBuildFile; fileRef = 438D02DB6B554C10DA039C46 /* stream.m */; };
+		98C28BAEC8A545AAA4648EF5 /* repeat.m in Sources */ = {isa = PBXBuildFile; fileRef = B92647AB7D069D01034A42E3 /* repeat.m */; };
+		A04330728A2221A3BAC611F9 /* keys.m in Sources */ = {isa = PBXBuildFile; fileRef = E1678F8819849A256CA237B1 /* keys.m */; };
+		ABF75A9CA38B0ABF9D6EC065 /* helpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 632F3E06494B5F2B87BC08C4 /* helpers.m */; };
+		B121C9D8AE8F49A48BE63243 /* ParentWatch.m in Sources */ = {isa = PBXBuildFile; fileRef = 0C4259F701BE584614FA0AC7 /* ParentWatch.m */; };
+		B1A941A42B6AAB8DF77F7E62 /* send.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B946856746759A3F64BA4C0 /* send.m */; };
+		B264987642418745365AF72D /* helpers.h in Headers */ = {isa = PBXBuildFile; fileRef = 4621F2734165507EAECDE122 /* helpers.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BD60261F4A99E8E3D2727F52 /* NowPlayingTest.h in Headers */ = {isa = PBXBuildFile; fileRef = 42957C99A0EE15D99CFBD366 /* NowPlayingTest.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BFE9A00C3B1C9926AEE38982 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A79194F55E2FCAB970742F8 /* Foundation.framework */; };
+		C5C89E7827CF3621FCB3368C /* NowPlayingTest.m in Sources */ = {isa = PBXBuildFile; fileRef = 79AE663209DF5D5C05D6B828 /* NowPlayingTest.m */; };
+		CD988DDB0F7EFCE3449123AD /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6F2B476AFFBCE995CFDE246 /* AppKit.framework */; };
+		D49569F331D63D64543D294E /* env.h in Headers */ = {isa = PBXBuildFile; fileRef = EB554C32F3DD89F5E0D2C3F0 /* env.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		D8CD9B016882D337A60E3E41 /* Debounce.h in Headers */ = {isa = PBXBuildFile; fileRef = 63FDF5F4DF43BDBFE105C9FA /* Debounce.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		DA1ABB80AA0AD802B1CF32C1 /* seek.m in Sources */ = {isa = PBXBuildFile; fileRef = 659338F585383B99064BA5A4 /* seek.m */; };
+		EDE5960F4E5A51CE6C68B786 /* globals.h in Headers */ = {isa = PBXBuildFile; fileRef = CE19DEB4DF9E1B267373C9D6 /* globals.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		EFFEA0501DA91CF883D0F7C8 /* libBrovkoCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 45F06AFC85183F36EB70736F /* libBrovkoCore.a */; };
+		F3F93054FD15622C5EA626BB /* mediaremote-adapter.pl in Resources */ = {isa = PBXBuildFile; fileRef = 4E645CB95194100767CE847A /* mediaremote-adapter.pl */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		626A394EF209129C8C64E5B6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 555A48EB5C355C775C4D21D7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DC1F9FAF96774BA2CC17D9C0;
+			remoteInfo = MediaRemoteAdapterTestClient;
+		};
 		70FDE14D69DDE5BFE57F6572 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 555A48EB5C355C775C4D21D7 /* Project object */;
@@ -33,18 +80,89 @@
 			remoteGlobalIDString = 8F28444CCC817C18A70679F7;
 			remoteInfo = Brovko;
 		};
+		F1B4EB0079E7711DCC4E6A1B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 555A48EB5C355C775C4D21D7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5FC0C6F467AA006BE406B216;
+			remoteInfo = MediaRemoteAdapter;
+		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		1D5B8EFC75103981E1303507 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				36409A4CB24B8333FE4F7750 /* MediaRemoteAdapter.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		44A312FF677DEEB432EC9681 /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				913C7B2AA1D1B2E1F0CFF927 /* MediaRemoteAdapterTestClient in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		051D2C9F42D5D38C91399671 /* test.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = test.m; sourceTree = "<group>"; };
+		073EED7D86C4E45FD6D3304C /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		0C4259F701BE584614FA0AC7 /* ParentWatch.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ParentWatch.m; sourceTree = "<group>"; };
+		12FEF12DC07C802281C61973 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
+		1A45624ECC0CE45EC0356EA5 /* env.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = env.m; sourceTree = "<group>"; };
+		1A79194F55E2FCAB970742F8 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		1DD906D58F58075167CAE272 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
 		22199C8850239330C4939558 /* Brovko.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Brovko.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2847D38EBB5052C57D56296C /* globals.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = globals.m; sourceTree = "<group>"; };
+		3FF4C9D62D83C594FFBFB5E3 /* MediaRemote.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaRemote.h; sourceTree = "<group>"; };
+		42957C99A0EE15D99CFBD366 /* NowPlayingTest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NowPlayingTest.h; sourceTree = "<group>"; };
+		438D02DB6B554C10DA039C46 /* stream.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = stream.m; sourceTree = "<group>"; };
 		45F06AFC85183F36EB70736F /* libBrovkoCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libBrovkoCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		4621F2734165507EAECDE122 /* helpers.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = helpers.h; sourceTree = "<group>"; };
+		4E645CB95194100767CE847A /* mediaremote-adapter.pl */ = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = "mediaremote-adapter.pl"; sourceTree = "<group>"; };
+		584B12072655C772A6D2D5FF /* get.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = get.m; sourceTree = "<group>"; };
+		5B448BDA78541212B13572F1 /* MediaPlayer.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MediaPlayer.framework; path = System/Library/Frameworks/MediaPlayer.framework; sourceTree = SDKROOT; };
 		606E6E1D72A0AB4FC292D21C /* Brovko.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Brovko.entitlements; sourceTree = "<group>"; };
+		6152CE92E723E9CAF29EA125 /* MediaRemoteAdapter.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MediaRemoteAdapter.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		632F3E06494B5F2B87BC08C4 /* helpers.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = helpers.m; sourceTree = "<group>"; };
+		63FDF5F4DF43BDBFE105C9FA /* Debounce.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Debounce.h; sourceTree = "<group>"; };
+		659338F585383B99064BA5A4 /* seek.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = seek.m; sourceTree = "<group>"; };
 		73322D6CC1F3C0F2730A8E73 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		77111614A8AE32CCF5AB46B9 /* now_playing.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = now_playing.m; sourceTree = "<group>"; };
+		79AE663209DF5D5C05D6B828 /* NowPlayingTest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NowPlayingTest.m; sourceTree = "<group>"; };
+		7B946856746759A3F64BA4C0 /* send.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = send.m; sourceTree = "<group>"; };
+		82859598C555819A5E27F684 /* commands.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = commands.h; sourceTree = "<group>"; };
+		9015F8D4C0306F99958BA071 /* speed.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = speed.m; sourceTree = "<group>"; };
+		95A927CB1C8F43A2928C1759 /* MediaRemote.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MediaRemote.m; sourceTree = "<group>"; };
+		97C91A3C7A23FB99B3499B49 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		A8853863098464FBA9DB07F4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A8B23BE3823B8BBEE2AF8E78 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		ABF611D17316D134BF6AC00D /* now_playing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = now_playing.h; sourceTree = "<group>"; };
+		ADC54063F54A8E76C764CA87 /* MediaRemoteAdapterTestClient */ = {isa = PBXFileReference; includeInIndex = 0; path = MediaRemoteAdapterTestClient; sourceTree = BUILT_PRODUCTS_DIR; };
+		B4E59EB5767BD03DFEE25F9D /* keys.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = keys.h; sourceTree = "<group>"; };
+		B92647AB7D069D01034A42E3 /* repeat.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = repeat.m; sourceTree = "<group>"; };
+		CB96BD179509CB0BEC065C9F /* MediaRemoteAdapter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaRemoteAdapter.h; sourceTree = "<group>"; };
+		CE19DEB4DF9E1B267373C9D6 /* globals.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = globals.h; sourceTree = "<group>"; };
 		D3E6B20F1DA9B3D1D3AF1FE6 /* Local.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.example.xcconfig; sourceTree = "<group>"; };
+		DB34DA74AFB0BFAC6B0D0176 /* commands.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = commands.m; sourceTree = "<group>"; };
+		DF86AD7AA0D16BA0585D7F76 /* get.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = get.h; sourceTree = "<group>"; };
+		E1678F8819849A256CA237B1 /* keys.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = keys.m; sourceTree = "<group>"; };
 		E453F31B598EA38D0B93D3EE /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		EB554C32F3DD89F5E0D2C3F0 /* env.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = env.h; sourceTree = "<group>"; };
+		EB597F82BDC23BDE422ED7C5 /* shuffle.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = shuffle.m; sourceTree = "<group>"; };
+		F09CDC361A2C9A01BEADAA38 /* Debounce.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Debounce.m; sourceTree = "<group>"; };
 		F1FC172AC045F5729767BF68 /* BrovkoCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BrovkoCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F6F2B476AFFBCE995CFDE246 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -80,11 +198,31 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		95E5A636BF6F900EEADCFDE6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3A3DAFAE7A55E1826ED36290 /* Foundation.framework in Frameworks */,
+				CD988DDB0F7EFCE3449123AD /* AppKit.framework in Frameworks */,
+				46BFDE54D1145F2D8F3300A5 /* ImageIO.framework in Frameworks */,
+				8D77D71DD8FC24341F43E874 /* UniformTypeIdentifiers.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B320BE92679BBD425F0B2CFF /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				EFFEA0501DA91CF883D0F7C8 /* libBrovkoCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD978F04AEAEC16C081019D8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BFE9A00C3B1C9926AEE38982 /* Foundation.framework in Frameworks */,
+				0AAA7866F9BC5E69626E07C3 /* MediaPlayer.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -99,14 +237,117 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		005E0F8538243EA7091A9AB5 /* mediaremote-adapter */ = {
+			isa = PBXGroup;
+			children = (
+				B96D7D7E915CE1BC84929EFD /* bin */,
+				FFAA152AE5F802AC0F36D084 /* include */,
+				ADE770D2716884948C7AE11A /* src */,
+			);
+			path = "mediaremote-adapter";
+			sourceTree = "<group>";
+		};
+		2114862974480CAA5C39F7C6 /* test */ = {
+			isa = PBXGroup;
+			children = (
+				073EED7D86C4E45FD6D3304C /* main.m */,
+				42957C99A0EE15D99CFBD366 /* NowPlayingTest.h */,
+				79AE663209DF5D5C05D6B828 /* NowPlayingTest.m */,
+			);
+			path = test;
+			sourceTree = "<group>";
+		};
+		49F9D208176C09C8975D34CB /* private */ = {
+			isa = PBXGroup;
+			children = (
+				3FF4C9D62D83C594FFBFB5E3 /* MediaRemote.h */,
+				95A927CB1C8F43A2928C1759 /* MediaRemote.m */,
+			);
+			path = private;
+			sourceTree = "<group>";
+		};
 		51543AFBB30AAF12340D3D4D /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				22199C8850239330C4939558 /* Brovko.app */,
 				F1FC172AC045F5729767BF68 /* BrovkoCoreTests.xctest */,
 				45F06AFC85183F36EB70736F /* libBrovkoCore.a */,
+				6152CE92E723E9CAF29EA125 /* MediaRemoteAdapter.framework */,
+				ADC54063F54A8E76C764CA87 /* MediaRemoteAdapterTestClient */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		58D8D85C2C7694CF24E0BA27 /* ThirdParty */ = {
+			isa = PBXGroup;
+			children = (
+				005E0F8538243EA7091A9AB5 /* mediaremote-adapter */,
+			);
+			path = ThirdParty;
+			sourceTree = "<group>";
+		};
+		82900AF83A85C929CDBF1303 /* AdapterWatch */ = {
+			isa = PBXGroup;
+			children = (
+				0C4259F701BE584614FA0AC7 /* ParentWatch.m */,
+			);
+			path = AdapterWatch;
+			sourceTree = "<group>";
+		};
+		844720649411E2839707EE1A /* adapter */ = {
+			isa = PBXGroup;
+			children = (
+				82859598C555819A5E27F684 /* commands.h */,
+				DB34DA74AFB0BFAC6B0D0176 /* commands.m */,
+				EB554C32F3DD89F5E0D2C3F0 /* env.h */,
+				1A45624ECC0CE45EC0356EA5 /* env.m */,
+				DF86AD7AA0D16BA0585D7F76 /* get.h */,
+				584B12072655C772A6D2D5FF /* get.m */,
+				CE19DEB4DF9E1B267373C9D6 /* globals.h */,
+				2847D38EBB5052C57D56296C /* globals.m */,
+				B4E59EB5767BD03DFEE25F9D /* keys.h */,
+				E1678F8819849A256CA237B1 /* keys.m */,
+				ABF611D17316D134BF6AC00D /* now_playing.h */,
+				77111614A8AE32CCF5AB46B9 /* now_playing.m */,
+				B92647AB7D069D01034A42E3 /* repeat.m */,
+				659338F585383B99064BA5A4 /* seek.m */,
+				7B946856746759A3F64BA4C0 /* send.m */,
+				EB597F82BDC23BDE422ED7C5 /* shuffle.m */,
+				9015F8D4C0306F99958BA071 /* speed.m */,
+				438D02DB6B554C10DA039C46 /* stream.m */,
+				051D2C9F42D5D38C91399671 /* test.m */,
+			);
+			path = adapter;
+			sourceTree = "<group>";
+		};
+		8BC7E2A3E6820C690A6660B2 /* utility */ = {
+			isa = PBXGroup;
+			children = (
+				63FDF5F4DF43BDBFE105C9FA /* Debounce.h */,
+				F09CDC361A2C9A01BEADAA38 /* Debounce.m */,
+				4621F2734165507EAECDE122 /* helpers.h */,
+				632F3E06494B5F2B87BC08C4 /* helpers.m */,
+			);
+			path = utility;
+			sourceTree = "<group>";
+		};
+		ADE770D2716884948C7AE11A /* src */ = {
+			isa = PBXGroup;
+			children = (
+				844720649411E2839707EE1A /* adapter */,
+				49F9D208176C09C8975D34CB /* private */,
+				2114862974480CAA5C39F7C6 /* test */,
+				8BC7E2A3E6820C690A6660B2 /* utility */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		B96D7D7E915CE1BC84929EFD /* bin */ = {
+			isa = PBXGroup;
+			children = (
+				4E645CB95194100767CE847A /* mediaremote-adapter.pl */,
+			);
+			path = bin;
 			sourceTree = "<group>";
 		};
 		B991A057AA586268743778E8 /* BrovkoCore */ = {
@@ -116,6 +357,18 @@
 				D5AF8F898330E96B2F715EC3 /* Tests */,
 			);
 			path = BrovkoCore;
+			sourceTree = "<group>";
+		};
+		CE8F72FC7CB9C20CD897BD0B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F6F2B476AFFBCE995CFDE246 /* AppKit.framework */,
+				1A79194F55E2FCAB970742F8 /* Foundation.framework */,
+				1DD906D58F58075167CAE272 /* ImageIO.framework */,
+				5B448BDA78541212B13572F1 /* MediaPlayer.framework */,
+				97C91A3C7A23FB99B3499B49 /* UniformTypeIdentifiers.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		EBFAB85AB650570C59D39BF5 /* Config */ = {
@@ -134,16 +387,67 @@
 		EE74E380CCA4AA60E4DCD66E = {
 			isa = PBXGroup;
 			children = (
+				12FEF12DC07C802281C61973 /* THIRD_PARTY_NOTICES.md */,
+				82900AF83A85C929CDBF1303 /* AdapterWatch */,
 				E8669F0AA7C6F8B5F633B9DF /* Brovko */,
 				B991A057AA586268743778E8 /* BrovkoCore */,
 				EBFAB85AB650570C59D39BF5 /* Config */,
+				58D8D85C2C7694CF24E0BA27 /* ThirdParty */,
+				CE8F72FC7CB9C20CD897BD0B /* Frameworks */,
 				51543AFBB30AAF12340D3D4D /* Products */,
 			);
 			sourceTree = "<group>";
 		};
+		FFAA152AE5F802AC0F36D084 /* include */ = {
+			isa = PBXGroup;
+			children = (
+				CB96BD179509CB0BEC065C9F /* MediaRemoteAdapter.h */,
+			);
+			path = include;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
+/* Begin PBXHeadersBuildPhase section */
+		D4EE8C07A1AA76D48E835E10 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8CD9B016882D337A60E3E41 /* Debounce.h in Headers */,
+				55DCE931A8AEBE1BEF44FAF2 /* MediaRemote.h in Headers */,
+				BD60261F4A99E8E3D2727F52 /* NowPlayingTest.h in Headers */,
+				3D32B1C3F3FFBBA7855CCEBA /* commands.h in Headers */,
+				D49569F331D63D64543D294E /* env.h in Headers */,
+				3EBF1156A9FF361977412478 /* get.h in Headers */,
+				EDE5960F4E5A51CE6C68B786 /* globals.h in Headers */,
+				B264987642418745365AF72D /* helpers.h in Headers */,
+				5059AD8E661723B8CF9B5360 /* keys.h in Headers */,
+				62578FF6D0B218719EE21301 /* now_playing.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
 /* Begin PBXNativeTarget section */
+		5FC0C6F467AA006BE406B216 /* MediaRemoteAdapter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA7A8B1D1F949D9E42265F18 /* Build configuration list for PBXNativeTarget "MediaRemoteAdapter" */;
+			buildPhases = (
+				D4EE8C07A1AA76D48E835E10 /* Headers */,
+				F56916796BB5E8700C0DBBF2 /* Sources */,
+				95E5A636BF6F900EEADCFDE6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MediaRemoteAdapter;
+			packageProductDependencies = (
+			);
+			productName = MediaRemoteAdapter;
+			productReference = 6152CE92E723E9CAF29EA125 /* MediaRemoteAdapter.framework */;
+			productType = "com.apple.product-type.framework";
+		};
 		607B45154B1F08AF328BDCF9 /* BrovkoCoreTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A0B8811C4A6FB9ABD404F5A5 /* Build configuration list for PBXNativeTarget "BrovkoCoreTests" */;
@@ -196,11 +500,15 @@
 				EFA379A713FAC8960E997A1C /* Sources */,
 				F3E3BC3AFB1558D0309F53F4 /* Resources */,
 				B320BE92679BBD425F0B2CFF /* Frameworks */,
+				1D5B8EFC75103981E1303507 /* Embed Frameworks */,
+				44A312FF677DEEB432EC9681 /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				E949C2CF6A3EEB67E95DD473 /* PBXTargetDependency */,
+				4FCE0CD997825E48DBAAAE40 /* PBXTargetDependency */,
+				094138CE4DAF48EA4374797E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				E8669F0AA7C6F8B5F633B9DF /* Brovko */,
@@ -212,6 +520,24 @@
 			productReference = 22199C8850239330C4939558 /* Brovko.app */;
 			productType = "com.apple.product-type.application";
 		};
+		DC1F9FAF96774BA2CC17D9C0 /* MediaRemoteAdapterTestClient */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3730C3A6FE40BF3001468D4F /* Build configuration list for PBXNativeTarget "MediaRemoteAdapterTestClient" */;
+			buildPhases = (
+				B3C2DA9A7775F4924B72FEB7 /* Sources */,
+				BD978F04AEAEC16C081019D8 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MediaRemoteAdapterTestClient;
+			packageProductDependencies = (
+			);
+			productName = MediaRemoteAdapterTestClient;
+			productReference = ADC54063F54A8E76C764CA87 /* MediaRemoteAdapterTestClient */;
+			productType = "com.apple.product-type.tool";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -221,6 +547,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2730;
 				TargetAttributes = {
+					5FC0C6F467AA006BE406B216 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
 					607B45154B1F08AF328BDCF9 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
@@ -230,6 +560,10 @@
 						ProvisioningStyle = Manual;
 					};
 					8F28444CCC817C18A70679F7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					DC1F9FAF96774BA2CC17D9C0 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
 					};
@@ -252,6 +586,8 @@
 				8F28444CCC817C18A70679F7 /* Brovko */,
 				809FF71D676232EF08C1F31F /* BrovkoCore */,
 				607B45154B1F08AF328BDCF9 /* BrovkoCoreTests */,
+				5FC0C6F467AA006BE406B216 /* MediaRemoteAdapter */,
+				DC1F9FAF96774BA2CC17D9C0 /* MediaRemoteAdapterTestClient */,
 			);
 		};
 /* End PBXProject section */
@@ -275,6 +611,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2CEFB56C42A5982461627352 /* THIRD_PARTY_NOTICES.md in Resources */,
+				F3F93054FD15622C5EA626BB /* mediaremote-adapter.pl in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -285,6 +623,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B3C2DA9A7775F4924B72FEB7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C5C89E7827CF3621FCB3368C /* NowPlayingTest.m in Sources */,
+				B121C9D8AE8F49A48BE63243 /* ParentWatch.m in Sources */,
+				5612DE3BC1405D168EFB460D /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -302,9 +650,43 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F56916796BB5E8700C0DBBF2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5260CEB510E02E8F2EE40552 /* Debounce.m in Sources */,
+				3BB502C785DD34FB956A59AC /* MediaRemote.m in Sources */,
+				4A7EB9B899EA0EE9BB51B4CE /* ParentWatch.m in Sources */,
+				88F23119148F0DFC5CB34956 /* commands.m in Sources */,
+				6C3BB3EC04C1CFDAE33B57DF /* env.m in Sources */,
+				27AB95B6A2FE54320399AB60 /* get.m in Sources */,
+				8CFA8D814A7947694FB4AC78 /* globals.m in Sources */,
+				ABF75A9CA38B0ABF9D6EC065 /* helpers.m in Sources */,
+				A04330728A2221A3BAC611F9 /* keys.m in Sources */,
+				5E003C5046E0D17832ACB286 /* now_playing.m in Sources */,
+				98C28BAEC8A545AAA4648EF5 /* repeat.m in Sources */,
+				DA1ABB80AA0AD802B1CF32C1 /* seek.m in Sources */,
+				B1A941A42B6AAB8DF77F7E62 /* send.m in Sources */,
+				1659D30BA107211483372259 /* shuffle.m in Sources */,
+				7D745CBF24F96124B2BAD136 /* speed.m in Sources */,
+				94BF6C1F9280B68536C2318F /* stream.m in Sources */,
+				3B4120BB956682877BB0822C /* test.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		094138CE4DAF48EA4374797E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DC1F9FAF96774BA2CC17D9C0 /* MediaRemoteAdapterTestClient */;
+			targetProxy = 626A394EF209129C8C64E5B6 /* PBXContainerItemProxy */;
+		};
+		4FCE0CD997825E48DBAAAE40 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5FC0C6F467AA006BE406B216 /* MediaRemoteAdapter */;
+			targetProxy = F1B4EB0079E7711DCC4E6A1B /* PBXContainerItemProxy */;
+		};
 		B170BDDD2AF9904A72E22BA2 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 809FF71D676232EF08C1F31F /* BrovkoCore */;
@@ -328,6 +710,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Config/Brovko.entitlements;
+				COPY_PHASE_STRIP = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Brovko;
@@ -364,6 +747,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Config/Brovko.entitlements;
+				COPY_PHASE_STRIP = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Brovko;
@@ -412,12 +796,68 @@
 			};
 			name = Debug;
 		};
+		79E47CCCD725C087CCF25D25 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.MediaRemoteAdapterTestClient;
+				PRODUCT_NAME = MediaRemoteAdapterTestClient;
+				SKIP_INSTALL = YES;
+				WARNING_CFLAGS = "-Wno-gnu-folding-constant";
+			};
+			name = Debug;
+		};
 		99C23307B620E493123E936E /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = A8B23BE3823B8BBEE2AF8E78 /* Release.xcconfig */;
 			buildSettings = {
 			};
 			name = Release;
+		};
+		A6B0D0C95FD942963968E9B1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ThirdParty/mediaremote-adapter/include $(SRCROOT)/ThirdParty/mediaremote-adapter/src";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.MediaRemoteAdapter;
+				PRODUCT_NAME = MediaRemoteAdapter;
+				SKIP_INSTALL = YES;
+				USE_HEADERMAP = NO;
+			};
+			name = Release;
+		};
+		AC4F622A8F5DDE762B859597 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.MediaRemoteAdapterTestClient;
+				PRODUCT_NAME = MediaRemoteAdapterTestClient;
+				SKIP_INSTALL = YES;
+				WARNING_CFLAGS = "-Wno-gnu-folding-constant";
+			};
+			name = Release;
+		};
+		C57DD10A331DD650AD800931 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ThirdParty/mediaremote-adapter/include $(SRCROOT)/ThirdParty/mediaremote-adapter/src";
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.dronchik123124.Brovko.MediaRemoteAdapter;
+				PRODUCT_NAME = MediaRemoteAdapter;
+				SKIP_INSTALL = YES;
+				USE_HEADERMAP = NO;
+			};
+			name = Debug;
 		};
 		E87BA2CF675D405DD7DDDD0A /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -437,6 +877,15 @@
 			buildConfigurations = (
 				56D24632DE7628B92F46EDB7 /* Debug */,
 				99C23307B620E493123E936E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3730C3A6FE40BF3001468D4F /* Build configuration list for PBXNativeTarget "MediaRemoteAdapterTestClient" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79E47CCCD725C087CCF25D25 /* Debug */,
+				AC4F622A8F5DDE762B859597 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -464,6 +913,15 @@
 			buildConfigurations = (
 				5059B4B19C39534B1F894320 /* Debug */,
 				118EAD32E23AC8C472FEF335 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AA7A8B1D1F949D9E42265F18 /* Build configuration list for PBXNativeTarget "MediaRemoteAdapter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C57DD10A331DD650AD800931 /* Debug */,
+				A6B0D0C95FD942963968E9B1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
