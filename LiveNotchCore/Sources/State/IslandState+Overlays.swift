@@ -7,6 +7,7 @@ extension IslandState {
         }
         guard !isConcealed || keepsNews else { return [] }
         if new.isPeek, openness == .open { return [] }
+        if isHushed, new == .peek(.nowPlaying) { return [] }
         // A person who is being waited for matters more than the next song
         if new.isPeek, new != .peek(.agentSessions), attention != .none { return [] }
         let isBusy = overlay.map { $0.isHUD || (new.isAlert && isCall($0)) } ?? false

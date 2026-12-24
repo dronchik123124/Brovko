@@ -13,6 +13,11 @@ public struct IslandState: Equatable, Sendable {
     public internal(set) var isPaused = false
     public internal(set) var isConcealed = false
     var keepsNews = false
+    /// The island puts everything away by itself then, as a swipe to the left does, and only news come out for a moment.
+    public internal(set) var isOverVideo = false
+    /// The person has brought it back over the video.
+    var isRecalled = false
+    var isHushed: Bool { isOverVideo && !isRecalled }
 
     var tucked: Set<ActivityKind> = []
     var chosen: ActivityKind?
@@ -70,7 +75,10 @@ public struct IslandState: Equatable, Sendable {
     /// The activity shown while the island is closed.
     public var visibleActivity: ActivityKind? {
         guard !isPaused, !isConcealed else { return nil }
-        if previewsAgents || attention != .none { return .agentSessions }
+        if previewsAgents { return .agentSessions }
+        // A request calls over a video too, but it does not stay there
+        if isHushed { return attention == .calling ? .agentSessions : nil }
+        if attention != .none { return .agentSessions }
         let candidates = activities.filter { !tucked.contains($0) }
         if let chosen, candidates.contains(chosen) { return chosen }
         return candidates.first
@@ -78,7 +86,7 @@ public struct IslandState: Equatable, Sendable {
 
     /// The activity whose picture is beside the camera. A peek brings its own for a moment.
     public var compactActivity: ActivityKind? {
-        guard attention == .none, case .peek(let kind) = overlay, activities.contains(kind) else { return visibleActivity }
+        guard attention == .none || isHushed, case .peek(let kind) = overlay, activities.contains(kind) else { return visibleActivity }
         return kind
     }
 
@@ -132,6 +140,8 @@ public struct IslandState: Equatable, Sendable {
             hide(paused: paused, concealed: isConcealed, briefly: keepsNews)
         case .concealed(let concealed, let briefly):
             hide(paused: isPaused, concealed: concealed, briefly: briefly)
+        case .video(let isThere):
+            watch(isThere)
         }
     }
 }

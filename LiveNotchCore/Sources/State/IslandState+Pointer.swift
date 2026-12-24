@@ -116,30 +116,34 @@ extension IslandState {
                 return [.haptic(.trigger)] + nextOverlay()
             }
             guard let shown = visibleActivity else { return [] }
-            tucked.insert(shown)
+            if isOverVideo { isRecalled = false } else { tucked.insert(shown) }
             attention = .none
             return [.haptic(.trigger), .cancelTimer(.calmDown)]
 
         case .left, .right:
             let hasMusic = activities.contains(.nowPlaying) || cardPage?.shows(.nowPlaying) == true
-            guard hasMusic else { return slide(direction, rules: rules) }
+            // Over a video the closed island is a drawer even with a player, or nothing could bring it back
+            guard hasMusic, !isOverVideo || openness == .open else { return slide(direction, rules: rules) }
             let skip: IslandEffect.Skip = direction == .left ? .next : .previous
             guard rules.swipes.contains(.skipMedia), rules.skips.contains(skip) else { return [] }
             return [.haptic(.trigger), .skipTrack(skip)]
         }
     }
 
-    /// Without a player the closed island works like a drawer: left puts everything away, right brings it back.
+    /// Without a player or over a video the closed island works like a drawer: left puts everything away, right brings it back.
     private mutating func slide(_ direction: SwipeDirection, rules: IslandRules) -> [IslandEffect] {
         guard openness != .open, rules.swipes.contains(.dismissActivity) else { return [] }
         guard direction == .left else {
             let areSessionsGone = !activities.contains(.agentSessions) && filled.contains(.agentSessions)
-            guard areSessionsGone || activities.contains(where: tucked.contains) else { return [] }
+            let isPutAway = isHushed && !activities.isEmpty
+            guard areSessionsGone || isPutAway || activities.contains(where: tucked.contains) else { return [] }
             tucked = []
+            isRecalled = isOverVideo
             return [.haptic(.trigger)] + (areSessionsGone ? [.recallSessions] : [])
         }
         guard overlay != nil || visibleActivity != nil else { return [] }
-        tucked.formUnion(activities)
+        // What was put away only because of the video is back after it
+        if isOverVideo { isRecalled = false } else { tucked.formUnion(activities) }
         attention = .none
         return [.haptic(.trigger), .cancelTimer(.calmDown)] + (overlay == nil ? [] : nextOverlay())
     }

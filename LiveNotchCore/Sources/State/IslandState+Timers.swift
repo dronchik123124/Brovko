@@ -61,4 +61,12 @@ extension IslandState {
         }
         return effects
     }
+
+    mutating func watch(_ isVideoThere: Bool) -> [IslandEffect] {
+        guard isVideoThere != isOverVideo else { return [] }
+        isOverVideo = isVideoThere
+        isRecalled = false
+        // It only tells the name of the video
+        return isVideoThere ? endPeek(of: .nowPlaying) : []
+    }
 }

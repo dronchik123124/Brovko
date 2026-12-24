@@ -22,6 +22,7 @@ struct RandomStateTests: IslandStateSuite {
             .overlay(Self.volume, seconds: 1.5), .overlay(.peek(.nowPlaying), seconds: 2), .overlay(.alert(.focus), seconds: 5),
             .overlay(.peek(.agentSessions), seconds: 3),
             .preview(.open), .preview(.hover), .concealed(true), .concealed(true, briefly: true), .concealed(false), .paused(true), .paused(false),
+            .video(true), .video(false),
         ]
         for _ in 0..<200 {
             var running: Set<IslandTimer> = []
@@ -48,7 +49,7 @@ struct RandomStateTests: IslandStateSuite {
                 #expect(state.attention == .none || state.activities.contains(.agentSessions))
                 if expandOnHover, state.isRaised, state.isPointerInside { #expect(running.contains(.openOnHover)) }
             }
-            track(send(.paused(false), .concealed(false), .activityEnded(.nowPlaying), .activityEnded(.agentSessions), .pointerExited), in: &running)
+            track(send(.paused(false), .concealed(false), .video(false), .activityEnded(.nowPlaying), .activityEnded(.agentSessions), .pointerExited), in: &running)
             for _ in 0..<10 {
                 guard let next = first(of: running) else { break }
                 running.remove(next)

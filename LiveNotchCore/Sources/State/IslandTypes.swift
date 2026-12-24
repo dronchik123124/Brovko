@@ -147,6 +147,8 @@ public enum IslandEvent: Equatable, Sendable {
     case paused(Bool)
     /// Briefly means that it is over in a moment, and the news wait for that instead of being lost.
     case concealed(Bool, briefly: Bool = false)
+    /// A video fills the screen, or it does not any more.
+    case video(Bool)
 }
 
 public enum IslandEffect: Equatable, Sendable {

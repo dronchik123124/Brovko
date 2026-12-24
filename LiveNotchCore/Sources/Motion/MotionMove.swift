@@ -20,7 +20,7 @@ extension Motion.Move {
             self = .hudOut
         } else if (before == .compact) != (after == .compact) {
             // Whoever swipes, pauses or covers the island expects it to go at once
-            let isSentAway = !new.tucked.isSubset(of: old.tucked) || new.isPaused || new.isConcealed
+            let isSentAway = !new.tucked.isSubset(of: old.tucked) || new.isPaused || new.isConcealed || (new.isHushed && !old.isHushed)
             self = after == .compact ? .hudIn : isSentAway ? .hudOut : .leave
         } else {
             self = new.isRaised ? .hoverIn : .hoverOut
