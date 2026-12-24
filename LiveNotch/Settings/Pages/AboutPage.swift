@@ -3,6 +3,7 @@ import SwiftUI
 
 struct AboutPage: View {
     @Environment(Localizer.self) private var localizer
+    @Environment(IntroductionWindow.self) private var introduction
     @State private var document: DocumentSheet.Document?
 
     var body: some View {
@@ -46,6 +47,8 @@ struct AboutPage: View {
 
     private var help: some View {
         SettingsCard("Help") {
+            LinkRow("Introduction", symbol: "hand.wave.fill") { introduction.show() }
+            RowDivider()
             LinkRow("Guide", symbol: "book.fill", to: Repository.guide(language: localizer.language))
             RowDivider()
             LinkRow("Report a problem", symbol: "ladybug.fill", to: Repository.form(.bug))

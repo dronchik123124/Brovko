@@ -10,6 +10,7 @@ final class DebugRemote {
     private let settings: AppSettings
     private let center: IslandCenter
     private let settingsWindow: SettingsWindow
+    private let introduction: IntroductionWindow
     private let player: FakePlayer?
     private let agents: AgentCenter
     private let battery: BatteryCenter
@@ -22,13 +23,14 @@ final class DebugRemote {
     private var observer: NSObjectProtocol?
 
     init(
-        settings: AppSettings, center: IslandCenter, settingsWindow: SettingsWindow, player: FakePlayer?, agents: AgentCenter,
-        battery: BatteryCenter, devices: DeviceCenter, focus: FocusCenter, calendar: CalendarCenter,
+        settings: AppSettings, center: IslandCenter, settingsWindow: SettingsWindow, introduction: IntroductionWindow, player: FakePlayer?,
+        agents: AgentCenter, battery: BatteryCenter, devices: DeviceCenter, focus: FocusCenter, calendar: CalendarCenter,
         lockScreen: LockScreenCenter, updates: UpdateCenter
     ) {
         self.settings = settings
         self.center = center
         self.settingsWindow = settingsWindow
+        self.introduction = introduction
         self.player = player
         self.agents = agents
         self.battery = battery
@@ -109,6 +111,10 @@ final class DebugRemote {
         case "tap":
             let numbers = words.dropFirst(2).compactMap(Double.init)
             if numbers.count == 2 { DebugMouse.click(word, at: CGPoint(x: numbers[0], y: numbers[1])) }
+        // introduction 2 opens the third page, introduction down swipes there, introduction end leaves the way the last button does
+        case "introduction" where word == "end": introduction.finish()
+        case "introduction" where SwipeDirection(rawValue: word) != nil: SwipeDirection(rawValue: word).map(introduction.swipe)
+        case "introduction": introduction.reveal(Introduction.Page(rawValue: Int(word) ?? 0) ?? .hello)
         // demos lowBattery limit, or demos 3 for the fourth nine of them
         case "demos":
             let page = Int(word).map { Array(Demo.allCases.dropFirst($0 * 9).prefix(9)) }

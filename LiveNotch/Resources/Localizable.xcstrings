@@ -103,6 +103,16 @@
         }
       }
     },
+    "A few things to decide" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ще кілька дрібниць"
+          }
+        }
+      }
+    },
     "A thin light line around the open card, so it stands out on a dark desktop." : {
       "localizations" : {
         "uk" : {
@@ -273,6 +283,16 @@
         }
       }
     },
+    "Back" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад"
+          }
+        }
+      }
+    },
     "Bar style" : {
       "localizations" : {
         "uk" : {
@@ -359,6 +379,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Індикатор яскравості"
+          }
+        }
+      }
+    },
+    "Brings it back when no music plays" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повертає його, коли музика не грає"
           }
         }
       }
@@ -573,6 +603,16 @@
         }
       }
     },
+    "Closes it again" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закриває її"
+          }
+        }
+      }
+    },
     "Color" : {
       "localizations" : {
         "uk" : {
@@ -669,6 +709,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пристрої"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далі"
           }
         }
       }
@@ -903,6 +953,16 @@
         }
       }
     },
+    "Each of them comes out for a moment and goes back. Pick one." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кожне виходить на мить і ховається. Вибери будь-що."
+          }
+        }
+      }
+    },
     "Editing" : {
       "localizations" : {
         "uk" : {
@@ -952,6 +1012,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Назви подій"
+          }
+        }
+      }
+    },
+    "Everything that matters right now" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усе, що важливо саме зараз"
           }
         }
       }
@@ -1012,6 +1082,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Фітнес"
+          }
+        }
+      }
+    },
+    "Five gestures and no buttons" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "П'ять жестів і жодної кнопки"
           }
         }
       }
@@ -1193,12 +1273,32 @@
         }
       }
     },
+    "Headphones, keyboards and mice come and go together with their charge." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Навушники, клавіатури й миші з'являються разом зі своїм зарядом."
+          }
+        }
+      }
+    },
     "Help" : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Довідка"
+          }
+        }
+      }
+    },
+    "Hi! I live in your notch." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Привіт! Я живу у твоєму вирізі."
           }
         }
       }
@@ -1259,6 +1359,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ховати, коли плеєр попереду"
+          }
+        }
+      }
+    },
+    "Hides it until something new happens" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ховає його, доки не станеться щось нове"
           }
         }
       }
@@ -1369,6 +1479,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Індикатори"
+          }
+        }
+      }
+    },
+    "Introduction" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знайомство"
           }
         }
       }
@@ -1666,6 +1786,16 @@
         }
       }
     },
+    "Live Notch takes the volume and brightness keys, and the indicators of macOS stay away. It needs your permission for that." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch бере на себе клавіші гучності та яскравості, а індикатори macOS не з'являються. Для цього потрібен твій дозвіл."
+          }
+        }
+      }
+    },
     "Live Notch takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS. So does the mute key while an app uses the microphone, because it may mute the microphone." : {
       "localizations" : {
         "uk" : {
@@ -1682,6 +1812,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Live Notch перетворює чорний виріз угорі екрана на маленький острівець. Він показує музику, що грає, гучність і яскравість, батарею, найближчу подію та чим зайняті твої сесії Claude Code. А коли сказати нічого, він не заважає."
+          }
+        }
+      }
+    },
+    "Live Notch turns the black gap at the top of the screen into a small island. It tells you what is going on and gets out of the way." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch перетворює чорний виріз угорі екрана на маленький острівець. Він розповідає, що відбувається, і не заважає."
           }
         }
       }
@@ -1722,6 +1862,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вигляд"
+          }
+        }
+      }
+    },
+    "Look for new versions" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шукати нові версії"
+          }
+        }
+      }
+    },
+    "Look how it works" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дивись, як це працює"
           }
         }
       }
@@ -2076,6 +2236,16 @@
         }
       }
     },
+    "Nothing here is final, all of it is in the settings too." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усе це можна будь-коли змінити в налаштуваннях."
+          }
+        }
+      }
+    },
     "Notifications" : {
       "localizations" : {
         "uk" : {
@@ -2102,6 +2272,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Зараз грає"
+          }
+        }
+      }
+    },
+    "Now swipe" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тепер свайпни"
           }
         }
       }
@@ -2232,6 +2412,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Картка відкривається без кліку, коли курсор затримується на вирізі."
+          }
+        }
+      }
+    },
+    "Opens the card. A click does the same." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкриває картку. Клік робить те саме."
           }
         }
       }
@@ -2406,6 +2596,26 @@
         }
       }
     },
+    "Put the pointer on the notch" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наведи курсор на виріз"
+          }
+        }
+      }
+    },
+    "Put the pointer on the notch above and swipe with two fingers." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наведи курсор на виріз угорі й свайпни двома пальцями."
+          }
+        }
+      }
+    },
     "Puts the exact number next to the bar." : {
       "localizations" : {
         "uk" : {
@@ -2482,6 +2692,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Повтор"
+          }
+        }
+      }
+    },
+    "Replace the indicators of macOS" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замінити індикатори macOS"
           }
         }
       }
@@ -2606,6 +2826,16 @@
         }
       }
     },
+    "Show me" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покажи"
+          }
+        }
+      }
+    },
     "Show percentage" : {
       "localizations" : {
         "uk" : {
@@ -2682,6 +2912,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перемішати"
+          }
+        }
+      }
+    },
+    "Skip" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропустити"
           }
         }
       }
@@ -2806,6 +3046,16 @@
         }
       }
     },
+    "Start" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Почати"
+          }
+        }
+      }
+    },
     "Start color" : {
       "localizations" : {
         "uk" : {
@@ -2896,12 +3146,42 @@
         }
       }
     },
+    "Swipe down" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп вниз"
+          }
+        }
+      }
+    },
     "Swipe left on the notch for the next track and right for the one before." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Свайпни по вирізу вліво, щоб увімкнути наступний трек, або вправо, щоб повернути попередній."
+          }
+        }
+      }
+    },
+    "Swipe left or right" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп вліво чи вправо"
+          }
+        }
+      }
+    },
+    "Swipe right" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп вправо"
           }
         }
       }
@@ -2952,6 +3232,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Свайп відкриває і закриває"
+          }
+        }
+      }
+    },
+    "Swipe up" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп вгору"
+          }
+        }
+      }
+    },
+    "Swipe up on the closed island" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайп вгору по закритому острівцю"
           }
         }
       }
@@ -3076,6 +3376,16 @@
         }
       }
     },
+    "That is all. See you up there!" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це все. Побачимося вгорі!"
+          }
+        }
+      }
+    },
     "The answer was too long" : {
       "localizations" : {
         "uk" : {
@@ -3116,6 +3426,16 @@
         }
       }
     },
+    "The charger, the time until it is full and a warning before it runs out." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зарядка, час до повного заряду і попередження, поки батарея не сіла."
+          }
+        }
+      }
+    },
     "The closed island grows for a moment and says which session it is." : {
       "localizations" : {
         "uk" : {
@@ -3132,6 +3452,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Закритий острівець на мить збільшується й показує назву та виконавця."
+          }
+        }
+      }
+    },
+    "The cover and a live wave while something plays. Click it, and the controls come out." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обкладинка й жива хвиля, поки щось грає. Клацни, і з'явиться керування."
           }
         }
       }
@@ -3226,6 +3556,16 @@
         }
       }
     },
+    "The next track or the one before" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наступний трек або попередній"
+          }
+        }
+      }
+    },
     "The notch of your MacBook, finally doing something useful." : {
       "localizations" : {
         "uk" : {
@@ -3242,6 +3582,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сервер не відповідає"
+          }
+        }
+      }
+    },
+    "The settings are behind the icon with two eyes in the menu bar. This introduction waits on their last page." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування чекають за іконкою з двома очима в рядку меню, а це знайомство - на їхній останній сторінці."
           }
         }
       }
@@ -3496,6 +3846,16 @@
         }
       }
     },
+    "Volume and brightness on a thin bar beside the camera." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гучність і яскравість на тонкій смужці біля камери."
+          }
+        }
+      }
+    },
     "Volume indicator" : {
       "localizations" : {
         "uk" : {
@@ -3566,6 +3926,16 @@
         }
       }
     },
+    "Well done" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чудово"
+          }
+        }
+      }
+    },
     "What is new" : {
       "localizations" : {
         "uk" : {
@@ -3592,6 +3962,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Про що сповіщати"
+          }
+        }
+      }
+    },
+    "What your Claude Code sessions are busy with, and which of them waits for you." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чим зайняті твої сесії Claude Code і яка з них чекає на тебе."
           }
         }
       }
@@ -3642,6 +4022,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коли далі вже нікуди, ще одне натискання трохи розтягує острівець. Один перемикач для гучності та яскравості."
+          }
+        }
+      }
+    },
+    "Which Focus has just begun, and when it is over." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Яке зосередження щойно почалося і коли воно закінчилося."
           }
         }
       }
@@ -3746,12 +4136,32 @@
         }
       }
     },
+    "You know them all!" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тепер ти знаєш їх усі!"
+          }
+        }
+      }
+    },
     "Your music, calendar, devices and sessions never leave this Mac." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Твоя музика, календар, пристрої та сесії ніколи не залишають цей Mac."
+          }
+        }
+      }
+    },
+    "Your next event a few minutes before it starts, with a button to join the call." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наступна подія за кілька хвилин до початку, з кнопкою, щоб приєднатися до дзвінка."
           }
         }
       }

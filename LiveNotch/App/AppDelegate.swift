@@ -5,6 +5,7 @@ import LiveNotchCore
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = AppSettings()
     private var settingsWindow: SettingsWindow?
+    private var introduction: IntroductionWindow?
     private var menu: AppMenu?
     private var statusItem: StatusItem?
     private var center: IslandCenter?
@@ -75,9 +76,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.agents = agents
         let updates = UpdateCenter(settings: settings)
         self.updates = updates
+        let otherApp = OtherApp()
+        let introduction = IntroductionWindow(settings: settings, keys: keys, agents: agents, calendar: calendar.model, otherApp: otherApp) { [weak self] in
+            self?.center?.play(.open)
+        }
+        self.introduction = introduction
         let settingsWindow = SettingsWindow(
             settings: settings, demo: demo, keys: keys, music: MusicPageModels(music: music.model, hub: hub, automation: automation),
-            agents: agents, calendar: calendar.model, notices: notices, updates: updates
+            agents: agents, calendar: calendar.model, notices: notices, updates: updates, introduction: introduction, otherApp: otherApp
         )
         let menu = AppMenu(settings: settings, updates: updates) { settingsWindow.show($0) }
         let center = IslandCenter(
@@ -93,8 +99,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let debugPanel = DebugPanel(center: center, keys: keys, demo: demo)
         self.debugPanel = debugPanel
         debugRemote = DebugRemote(
-            settings: settings, center: center, settingsWindow: settingsWindow, player: fakePlayer, agents: agents, battery: battery,
-            devices: devices, focus: focus, calendar: calendar, lockScreen: lockScreen, updates: updates
+            settings: settings, center: center, settingsWindow: settingsWindow, introduction: introduction, player: fakePlayer, agents: agents,
+            battery: battery, devices: devices, focus: focus, calendar: calendar, lockScreen: lockScreen, updates: updates
         )
         menu.extras = [AppMenu.Extra(title: "Debug") { debugPanel.show() }]
         if UserDefaults.standard.bool(forKey: "showDebug") { debugPanel.show() }
@@ -110,6 +116,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         focus.start()
         calendar.start()
         updates.start()
+        if !settings.preferences.isIntroduced { introduction.show() }
         #if DEBUG
         // Not offered to anybody yet: only a copy started with "-lockScreen YES" has it
         if UserDefaults.standard.bool(forKey: "lockScreen") { lockScreen.start() }

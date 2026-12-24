@@ -11,15 +11,15 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private let calendar: CalendarModel
     private let notices: NoticeModel
     private let updates: UpdateCenter
+    private let introduction: IntroductionWindow
+    private let otherApp: OtherApp
     private let route = SettingsRoute()
     private var window: NSWindow?
     private var titleUpdate: ObservedUpdate<String>?
-    private var otherApp: NSRunningApplication?
-    private var appSwitch: NSObjectProtocol?
 
     init(
         settings: AppSettings, demo: NotchDemo, keys: MediaKeys, music: MusicPageModels, agents: AgentCenter, calendar: CalendarModel,
-        notices: NoticeModel, updates: UpdateCenter
+        notices: NoticeModel, updates: UpdateCenter, introduction: IntroductionWindow, otherApp: OtherApp
     ) {
         self.settings = settings
         self.demo = demo
@@ -29,14 +29,8 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         self.calendar = calendar
         self.notices = notices
         self.updates = updates
-        super.init()
-        remember(NSWorkspace.shared.frontmostApplication)
-        appSwitch = NSWorkspace.shared.notificationCenter.addObserver(
-            forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
-        ) { [weak self] note in
-            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
-            MainActor.assumeIsolated { self?.remember(app) }
-        }
+        self.introduction = introduction
+        self.otherApp = otherApp
     }
 
     /// - Parameter page: the page to open. Without it the window comes back as it was left.
@@ -69,23 +63,11 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         return window
     }
 
-    // A background app stays active after its last window goes away, and then the keyboard belongs to nobody
     func windowWillClose(_ notification: Notification) {
         agents.preview(nil)
-        returnToOtherApp()
+        otherApp.comeForward(after: window)
     }
-    func windowDidMiniaturize(_ notification: Notification) { returnToOtherApp() }
-
-    private func returnToOtherApp() {
-        guard NSApp.isActive, let otherApp, !otherApp.isTerminated else { return }
-        NSApp.yieldActivation(to: otherApp)
-        otherApp.activate(from: .current)
-    }
-
-    private func remember(_ app: NSRunningApplication?) {
-        // Helpers such as the login window come to the front too, but nobody types into them afterwards
-        if let app, app != .current, app.activationPolicy == .regular { otherApp = app }
-    }
+    func windowDidMiniaturize(_ notification: Notification) { otherApp.comeForward(after: window) }
 
     private func makeWindow() -> NSWindow {
         let window = PoliteWindow(
@@ -117,6 +99,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
                 .environment(agents.model)
                 .environment(agents.connection)
                 .environment(updates)
+                .environment(introduction)
                 .localized(by: settings.localizer)
         )
         // Otherwise the hidden title bar would be added to the height of the window
