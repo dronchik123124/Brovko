@@ -109,6 +109,11 @@ final class DebugRemote {
         case "tap":
             let numbers = words.dropFirst(2).compactMap(Double.init)
             if numbers.count == 2 { DebugMouse.click(word, at: CGPoint(x: numbers[0], y: numbers[1])) }
+        // demos lowBattery limit, or demos 3 for the fourth nine of them
+        case "demos":
+            let page = Int(word).map { Array(Demo.allCases.dropFirst($0 * 9).prefix(9)) }
+            let demos = page ?? words.dropFirst().compactMap(Demo.init(rawValue:))
+            DebugDemos.show(demos, columns: min(demos.count, 3), settings: settings, agents: agents.model)
         // update 1.2.0 makes one up, update none gets no answer, update alone asks GitHub
         case "update":
             if word.isEmpty { Task { await updates.check() } } else { updates.pretend(newest: AppVersion(word)) }

@@ -1373,6 +1373,16 @@
         }
       }
     },
+    "Keyboard" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клавіатура"
+          }
+        }
+      }
+    },
     "Keyboard brightness" : {
       "localizations" : {
         "uk" : {
@@ -1736,6 +1746,16 @@
         }
       }
     },
+    "Lunch with a friend" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обід із другом"
+          }
+        }
+      }
+    },
     "macOS did not let Live Notch take the keys, so they work as usual and both indicators appear." : {
       "localizations" : {
         "uk" : {
@@ -1862,6 +1882,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Рух"
+          }
+        }
+      }
+    },
+    "Mouse" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Миша"
           }
         }
       }

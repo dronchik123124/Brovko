@@ -104,6 +104,15 @@ public enum SwipeDirection: String, CaseIterable, Sendable {
     case down
     case left
     case right
+
+    public var opposite: SwipeDirection {
+        switch self {
+        case .up: .down
+        case .down: .up
+        case .left: .right
+        case .right: .left
+        }
+    }
 }
 
 public enum IslandTimer: String, CaseIterable, Sendable {
