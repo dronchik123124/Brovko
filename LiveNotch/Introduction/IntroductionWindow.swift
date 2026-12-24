@@ -156,6 +156,8 @@ final class IntroductionWindow: NSObject, NSWindowDelegate, Observable {
         window.isMovableByWindowBackground = true
         window.backgroundColor = .clear
         window.isOpaque = false
+        // The sheets and the explanations over it take the look from here
+        window.appearance = NSAppearance(named: .darkAqua)
         let content = NSHostingView(
             rootView: IntroductionView(introduction: introduction) { [weak self] in self?.finish() } close: { [weak window] in window?.close() }
                 .environment(settings)

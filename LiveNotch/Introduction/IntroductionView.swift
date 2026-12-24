@@ -28,7 +28,6 @@ struct IntroductionView: View {
         }
         .frame(width: Self.size.width, height: Self.size.height)
         .clipped()
-        .environment(\.colorScheme, .dark)
         .ignoresSafeArea()
     }
 
