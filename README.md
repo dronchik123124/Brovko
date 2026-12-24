@@ -1,52 +1,160 @@
-# Brovko
+<div align="center">
 
-English | [Українська](README-ua.md)
+<img src="Art/icon.png" alt="Live Notch icon: a black notch with two eyes" width="128" height="128">
 
-A native macOS app that lives in the MacBook notch.
+# Live Notch
 
-Brovko is at an early stage. The island around the notch already opens, closes and follows your fingers, but it does not show music, volume or anything else from your Mac yet. There is nothing to download, for now you can only build it yourself.
+**English** · [Українська](README-ua.md)
 
-## What works now
+**The notch of your MacBook, finally doing something useful.**
 
-- At rest you see nothing new. Point at the notch and it grows a little, click it and a card opens with the time, the date and a settings button.
-- Swipe down with two fingers on the notch to open the card and up to close it. The shape follows your fingers.
-- Every movement can be interrupted at any moment and goes on from where it is. The Motion page has presets, sliders and a live preview.
-- A display without a notch gets a capsule. It comes out when the pointer touches the middle of the top edge. You can have a notch drawn there instead.
-- Brovko can stay on the main display, the built-in one, the one with the pointer, or on all of them.
-- It hides in fullscreen and in Mission Control. Both can be turned off.
-- Right-click the notch or click the paw in the menu bar for settings, pause and quit. If the menu bar is full, macOS may hide the paw. On macOS 27 look behind the arrow, or just open Brovko again: that shows the settings and ends a pause.
-- English and Ukrainian, with no restart needed.
+Live Notch turns the black gap at the top of the screen into a small island. It shows the music that plays, the volume and the brightness, the battery, your next event and what your Claude Code sessions are busy with. When there is nothing to say, it stays out of the way.
 
-Brovko does not ask for any permissions so far. Typing in another app is never interrupted: the card takes the keyboard only after you click inside it, and Esc gives it back.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Platform: macOS 14 or newer](https://img.shields.io/badge/macOS-14%20or%20newer-black)
+![Built with Swift 6](https://img.shields.io/badge/Swift-6-orange)
+![Apple Silicon and Intel](https://img.shields.io/badge/Apple%20Silicon%20%7C%20Intel-lightgrey)
 
-### Known limits
+[Features](#features) · [Gestures](#gestures) · [Agent Sessions](#agent-sessions) · [Build](#build-from-source) · [Privacy](#privacy) · [Known limits](#known-limits) · [Roadmap](#roadmap)
 
-Some new MacBook Pro models have an island around the camera drawn by macOS itself, and no app can draw over it. On those Brovko is meant to show its capsule below the camera. This has not been tried on such a Mac yet.
+</div>
+
+> [!NOTE]
+> Live Notch is at an early stage. There is no ready download yet, but you can [build it yourself](#build-from-source) in a couple of minutes, without an Apple developer account.
+
+## Why
+
+The notch takes a piece of the menu bar and gives nothing back. Meanwhile the things you want to know for a second, such as which song this is, how loud it is or whether a long task is done, make you switch windows or cover half of the picture with a system indicator.
+
+Live Notch puts them where your eyes already pass. It is a native app written in Swift, its movements behave like real springs, and it never takes the keyboard away while you type.
+
+## Features
+
+| | What you get |
+|---|---|
+| **Music** | The cover and a small wave beside the camera, and the name of each new track for a moment. The card has a slider, the usual buttons, a list of sound outputs and one more button of your choice: favorite, copy a link, shuffle or repeat. |
+| **Agent Sessions** | A pixel character shows what your Claude Code sessions are doing and calls you when one of them needs permission. [More below](#agent-sessions). |
+| **Volume, brightness, keyboard light** | Indicators in the notch, with your own style and colors. They can appear next to the ones from macOS or replace them. |
+| **Battery** | A short notice when power is connected or disconnected, when the battery is low or full, and when Low Power Mode is turned on or off. |
+| **Devices** | Headphones, speakers, keyboards, mice, trackpads and game controllers turn around in the notch when they connect, disconnect or run low. AirPods show the charge of each earbud and the case. |
+| **Calendar** | The next event with a countdown, and a Join button when it has a link to a call. |
+| **Duo** | Music on the left, the next event on the right, in one card. |
+
+And the details:
+
+- **Movement you can catch.** The shape follows your fingers, and any movement can be interrupted halfway. The Motion page has presets, sliders and a live preview.
+- **At home on every desktop.** The island stays in its place when you switch desktops. It hides in fullscreen and in Mission Control, and you can turn off both.
+- **Displays without a notch** get a capsule that comes out when the pointer touches the middle of the top edge. You can have a notch drawn there instead.
+- **One display or all of them:** the main one, the built-in one, the one with the pointer, or every display.
+- **Hidden from recordings.** The island can be left out of screenshots and screen sharing.
+- **English and Ukrainian,** switched without a restart.
+
+## Gestures
+
+Swipes are made with two fingers on the trackpad, over the notch. Any of them can be turned off in the settings.
+
+| Gesture | What it does |
+|---|---|
+| Point at the notch | It grows a little to show that it is there |
+| Click, or swipe down | Opens the card |
+| Swipe down on the open card, or click a dot | Next page of the card |
+| Swipe up on the open card | Closes it |
+| Swipe left or right while music plays | Next or previous track |
+| Swipe up on the closed island | Hides this activity until something new happens in it |
+| Swipe left without music | Hides everything, a swipe right brings it back |
+| Right-click | Settings, pause and quit |
+
+The paw in the menu bar opens the same menu. If the menu bar is full, macOS may hide the paw. On macOS 27 look behind the arrow, or just open Live Notch again: that shows the settings and ends a pause.
+
+## Agent Sessions
+
+Live Notch shows the status of Claude Code sessions, both in the terminal and in the desktop app. The character turns pages while Claude reads, writes with a pencil while it edits and types on a keyboard while a command runs. Up to three small characters stand for subagents.
+
+- When a session needs permission, the island pulses and shows the name of the project.
+- The card lists your sessions with the time each has been working and the step of its plan. Click one to bring its app to the front.
+- A finished session leaves the island after ten seconds and stays in the card for a while. If you were away, it waits until you are back. Both times can be changed.
+- **Preview in the island** plays every state with sample sessions, even before you connect anything.
+
+**To turn it on,** open the Agent Sessions page in the settings and press Connect. You see exactly what will be added to `~/.claude/settings.json` before anything changes, and a copy of the old file is kept in `~/Library/Application Support/LiveNotch/Backups`. Your own hooks stay as they are. If Live Notch cannot read the file, it leaves it alone.
+
+**How it works.** The hooks start a tiny helper, `livenotch-hook`, which passes the event to Live Notch and quits. It never answers Claude Code and gives itself half a second at most. When Live Notch is not running, nothing happens.
+
+**Before you delete Live Notch,** press Disconnect. It takes the hooks and the helper away again.
+
+You can [draw your own character](Art/README.md): it needs a picture and a short description, no code. A preview of Codex is in the list too, but its sessions are not connected yet.
+
+## Permissions
+
+Live Notch works without any permissions. macOS asks for one only when you turn on or press something that needs it:
+
+| Permission | What needs it |
+|---|---|
+| **Control of the volume and brightness keys** | Replacing the indicators from macOS. The settings say where to turn it on in your version of macOS. |
+| **Automation** | The favorite button in Music and a link from a browser, where Live Notch looks for the tab by its title. Also the buttons when it talks to Music and Spotify directly. |
+| **Calendars** | The next event. Live Notch only reads the calendars of this Mac and never changes them. |
+| **System audio recording** | The live wave, which follows the real sound of the player. It is off by default and works from macOS 14.4. While it listens, macOS shows a purple dot. The sound is not saved and goes nowhere. |
 
 ## Build from source
 
-You need a Mac with Xcode. Brovko is meant for macOS 14 or newer, on Apple Silicon and Intel. So far it has only been tried on one Apple Silicon MacBook Pro with macOS 27 and Xcode 27.3.
+You need a Mac with Xcode. Live Notch is meant for macOS 14 or newer, on Apple Silicon and Intel. So far it has been tried on one Apple Silicon MacBook Pro with macOS 27 and Xcode 27.3.
 
-1. Open `Brovko.xcodeproj`.
-2. Choose the Brovko scheme and press Run.
+1. Clone the repository:
 
-The build is signed ad-hoc by default, so no Apple account is needed. To use your own certificate, copy `Config/Local.example.xcconfig` to `Local.xcconfig` in the project root and put the certificate name there. Git ignores that file.
+   ```sh
+   git clone https://github.com/dronchik123124/LiveNotch.git
+   ```
 
-`Brovko.xcodeproj` is generated from `project.yml`. If you change `project.yml`, run `xcodegen generate` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)). If you change a text in the interface, run `scripts/strings.sh`, which brings it into the catalog for translation.
+2. Open `LiveNotch.xcodeproj`.
+3. Choose the LiveNotch scheme and press Run.
+
+The build is signed ad-hoc by default, so no Apple account is needed. macOS may then ask for the permissions again after a new build. To avoid that, copy `Config/Local.example.xcconfig` to `Local.xcconfig` in the project root and put the name of your own certificate there. Git ignores that file.
+
+<details>
+<summary><b>For developers</b></summary>
+
+| Folder | What is inside |
+|---|---|
+| `LiveNotch` | The app: windows, views, settings and everything that listens to macOS |
+| `LiveNotchCore` | The logic without any interface: states, priorities, geometry, springs. All the tests are here |
+| `LiveNotchHook` | The helper of Agent Sessions |
+| `Art`, `Characters`, `Devices` | Drawings of the characters and devices, and what is made from them |
+| `scripts` | Tools that make the pictures and collect the texts for translation |
+
+- `LiveNotch.xcodeproj` is generated from `project.yml`. After a change there run `xcodegen generate` ([XcodeGen](https://github.com/yonaskolb/XcodeGen)).
+- After a change of a text in the interface build the app and run `scripts/strings.sh`. It brings the text into the catalog for translation.
+- `python3 scripts/sprites.py claude` draws a character from the text files in `Art`, and `scripts/devices.swift` draws the devices. See [Art/README.md](Art/README.md).
+- Run the tests with Command-U. Warnings count as errors.
+
+</details>
+
+## Known limits
+
+- **MacBook Pro with an island from Apple.** Some new models have an island around the camera drawn by macOS itself, and no app can draw over it. There Live Notch is meant to show its capsule below the camera. This has not been tried on such a Mac yet.
+- **Music.** macOS has no official way to learn what other apps play, so an update may break it. Live Notch then goes on with Music and Spotify only, and the Now Playing page says so. It has been tried with Spotify and with YouTube in Safari and Chrome, but not yet with the Music app from Apple.
+- **Focus.** The settings have a page for Focus, but macOS does not tell a self-signed app when a Focus turns on. Until there is a build with an Apple certificate, expect nothing from it.
+- **Devices and battery.** macOS has its own warnings for a low battery and for AirPods, and no app can turn them off, so you may see both. Device notices have been tried mostly with made-up devices. On older Macs, where the speaker and the jack are one sound device, wired headphones are not noticed.
+- **Mute key.** While an app records sound, the mute key stays with macOS, because it may mute the microphone.
+- **Agent Sessions.** A session appears with its next event, so after Live Notch starts it may take a moment. A click brings the app to the front, but not the exact tab. A search through files often looks like a command, because that is how Claude Code reports it. You cannot answer a permission request from the island.
 
 ## Roadmap
 
-- Volume, brightness and keyboard backlight indicators
-- Now Playing
-- Agent Sessions: shows the status of your Claude Code sessions
-- Battery, devices, Focus and calendar
+- A ready download and updates
+- Focus notices that work in every build
+- The player on the lock screen
+- Codex in Agent Sessions
 
 ## Privacy
 
-Brovko has no accounts, analytics or telemetry.
+No accounts, no analytics, no telemetry. Live Notch goes online for one thing only: when it talks to Spotify directly, it downloads the cover from Spotify's servers.
+
+For Agent Sessions the helper passes on the kind of event, the name of the project folder, the name of the tool, the step of the plan, the app the session runs in and a few technical marks, such as the number of the process. Claude Code also hands it your prompts, commands and file contents. The helper drops them at once: they are not sent to Live Notch, not saved and not logged. The names stay in memory and are gone when Live Notch quits.
+
+## Contributing
+
+Found a bug or have an idea? [Open an issue](https://github.com/dronchik123124/LiveNotch/issues). For a bug, please add your Mac model, the version of macOS and what you did just before it. If you want to send a larger change, open an issue first, so we can agree on it before you spend your time.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Software and pictures by other people are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Brovko is an independent project, not affiliated with or endorsed by Anthropic or Apple.
+Live Notch is an independent project, not affiliated with or endorsed by Anthropic or Apple.
