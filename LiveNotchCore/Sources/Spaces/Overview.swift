@@ -6,11 +6,16 @@ public struct WindowGlance: Equatable, Sendable {
     public var layer: Int
     /// Counted from the top left corner of the main display, as in the list itself.
     public var frame: CGRect
+    /// The number of the process it belongs to.
+    public var app: Int32
+    public var alpha: Double
 
-    public init(owner: String, layer: Int, frame: CGRect) {
+    public init(owner: String, layer: Int, frame: CGRect, app: Int32 = 0, alpha: Double = 1) {
         self.owner = owner
         self.layer = layer
         self.frame = frame
+        self.app = app
+        self.alpha = alpha
     }
 }
 
