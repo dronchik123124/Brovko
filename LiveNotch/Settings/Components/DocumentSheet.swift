@@ -12,7 +12,7 @@ struct DocumentSheet: View {
         var title: LocalizedStringResource {
             switch self {
             case .license: "License"
-            case .notices: "Work of other people"
+            case .notices: "Work by other people"
             }
         }
 

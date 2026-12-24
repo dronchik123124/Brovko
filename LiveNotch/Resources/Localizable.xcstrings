@@ -1876,16 +1876,6 @@
         }
       }
     },
-    "Look how it works" : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дивись, як це працює"
-          }
-        }
-      }
-    },
     "Looking on the web" : {
       "localizations" : {
         "uk" : {
@@ -2681,7 +2671,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У системних налаштуваннях увімкнено зменшення руху, тому острівець змінюється швидко й плавно, без пружних рухів."
+            "value" : "У Системних параметрах увімкнено зменшення руху, тому острівець змінюється швидко й плавно, без пружних рухів."
           }
         }
       }
@@ -2762,6 +2752,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Виконує команду"
+          }
+        }
+      }
+    },
+    "See how it works" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дивись, як це працює"
           }
         }
       }
@@ -3456,12 +3456,12 @@
         }
       }
     },
-    "The cover and a live wave while something plays. Click it, and the controls come out." : {
+    "The cover and a small wave while something plays. Click it, and the controls come out." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обкладинка й жива хвиля, поки щось грає. Клацни, і з'явиться керування."
+            "value" : "Обкладинка й маленька хвиля, поки щось грає. Клацни, і з'явиться керування."
           }
         }
       }
@@ -4086,7 +4086,7 @@
         }
       }
     },
-    "Work of other people" : {
+    "Work by other people" : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
@@ -4131,7 +4131,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У тебе остання версія. Перевірено %@."
+            "value" : "У тебе найновіша версія. Перевірено %@."
           }
         }
       }

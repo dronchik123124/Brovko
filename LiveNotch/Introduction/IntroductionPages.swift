@@ -114,7 +114,7 @@ private extension Tour {
 
     var text: LocalizedStringResource {
         switch self {
-        case .music: "The cover and a live wave while something plays. Click it, and the controls come out."
+        case .music: "The cover and a small wave while something plays. Click it, and the controls come out."
         case .volume: "Volume and brightness on a thin bar beside the camera."
         case .battery: "The charger, the time until it is full and a warning before it runs out."
         case .devices: "Headphones, keyboards and mice come and go together with their charge."
@@ -164,7 +164,7 @@ struct GesturesPage: View {
             Image(systemName: isPraise ? "sparkles" : introduction.isPointerOnNotch ? "hand.draw.fill" : "arrow.up")
                 .symbolEffect(.bounce, value: introduction.misses)
                 .contentTransition(.symbolEffect(.replace))
-            LText(isPraise ? "Well done" : !introduction.isYourTurn ? "Look how it works" : introduction.isPointerOnNotch ? "Now swipe" : "Put the pointer on the notch")
+            LText(isPraise ? "Well done" : !introduction.isYourTurn ? "See how it works" : introduction.isPointerOnNotch ? "Now swipe" : "Put the pointer on the notch")
                 .contentTransition(.opacity)
         }
         .font(.system(size: 13, weight: .semibold))

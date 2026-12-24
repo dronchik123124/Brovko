@@ -90,7 +90,7 @@ struct AboutPage: View {
             RowDivider()
             LinkRow("License", symbol: "doc.text.fill") { document = .license }
             RowDivider()
-            LinkRow("Work of other people", symbol: "person.2.fill") { document = .notices }
+            LinkRow("Work by other people", symbol: "person.2.fill") { document = .notices }
         }
     }
 
