@@ -84,12 +84,18 @@ public struct Motion: Equatable, Sendable {
         case close
         case hudIn
         case hudOut
+        /// An activity goes away by itself. Nobody has pulled the island, so it needs more time to be noticed.
+        case leave
         case bar
         case push
         /// The shape chases the fingers during a swipe.
         case follow
         /// A button inside the card goes down and comes back up.
         case press
+        /// The cover of the next track comes from the back of the old one.
+        case coverTurn
+        /// The model of a device comes round from its back.
+        case deviceTurn
         case contentIn
         case contentOut
     }
@@ -107,14 +113,28 @@ public struct Motion: Equatable, Sendable {
     /// The content waits for the shape to make room, and leaves before the shape closes over it.
     public var contentDelay: Double { reduceMotion ? 0 : 0.06 / tunings.open.speed }
     public var closeDelay: Double { reduceMotion ? 0 : 0.04 / tunings.open.speed }
+    /// Before it leaves, the island swells a little, as if somebody had pulled it.
+    public var leaveDelay: Double { reduceMotion ? 0 : 0.1 / tunings.hud.speed }
+    public var leaveVelocity: Double { reduceMotion ? 0 : 90 * tunings.hud.speed }
+    /// So small that the pictures beside the camera end up under it.
+    public var leavingContentScale: Double { reduceMotion ? 1 : 0.66 }
     public var hiddenContentBlur: Double { reduceMotion ? 0 : 8 }
     public var hiddenContentScale: Double { reduceMotion ? 1 : 0.92 }
     public var pressedScale: Double { reduceMotion ? 1 : 0.88 }
     public var pressedOpacity: Double { reduceMotion ? 0.6 : 1 }
+    /// One picture or text gives way to another in the same place.
+    public static let fade = 0.25
+    /// How strongly a turning cover narrows towards the back. From 0, flat, to 1.
+    public static let coverDepth = 0.45
+    /// A device starts to turn when its notice is no longer blurred, or half of the turn would be lost.
+    public static let turnDelay = 0.09
 
     /// How far a key press at the limit can stretch the island, and how hard one press pushes.
     public static let pushLimit = 16.0
     public var pushVelocity: Double { reduceMotion ? 0 : 230 * tunings.edge.speed }
+
+    /// How hard the island swells when it calls the person.
+    public var pulseVelocity: Double { reduceMotion ? 0 : 150 * tunings.edge.speed }
 
     static let pullLimit = 72.0
 
@@ -130,10 +150,13 @@ public struct Motion: Equatable, Sendable {
         case .close: curve(0.38, tunings.open, bounce: 0.55)
         case .hudIn: curve(0.35, tunings.hud)
         case .hudOut: curve(0.36, tunings.hud, bounce: 0.5)
+        case .leave: curve(0.62, tunings.hud, bounce: 0.6)
         case .bar: SpringCurve(duration: 0.30 / tunings.hud.speed, bounce: 0.10)
         case .push: curve(0.40, tunings.edge)
         case .follow: SpringCurve(duration: 0.14, bounce: 0)
         case .press: SpringCurve(duration: 0.25, bounce: 0.3)
+        case .coverTurn: SpringCurve(duration: 0.55, bounce: 0.18)
+        case .deviceTurn: SpringCurve(duration: 1.6, bounce: 0)
         case .contentIn: SpringCurve(duration: 0.32 / tunings.open.speed, bounce: 0)
         case .contentOut: SpringCurve(duration: 0.17 / tunings.open.speed, bounce: 0)
         }
