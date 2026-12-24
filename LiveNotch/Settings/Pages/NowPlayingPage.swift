@@ -16,11 +16,12 @@ struct NowPlayingPage: View {
         @Bindable var settings = settings
 
         SettingsCard {
-            ToggleRow("Now Playing", note: "Shows music and videos from any app that macOS knows about.", isOn: $settings.preferences.music.isOn)
+            ToggleRow("Now Playing", note: "Shows music and videos from any app that macOS knows about.", demo: .nowPlaying, isOn: $settings.preferences.music.isOn)
             if settings.preferences.music.isOn {
                 RowDivider()
                 SliderRow(
-                    "Stay after a pause", value: $settings.preferences.music.idleDuration, in: MusicSettings.idleRange, step: 1, dots: 7,
+                    "Stay after a pause", note: "How long a paused track stays beside the camera before the island lets it go.", demo: .afterPause,
+                    value: $settings.preferences.music.idleDuration, in: MusicSettings.idleRange, step: 1, dots: 7,
                     text: "\(Int(settings.preferences.music.idleDuration)) s"
                 )
             }
@@ -52,20 +53,23 @@ struct NowPlayingPage: View {
             RowDivider()
             LiveWaveRows(isOn: music.hearsSound)
             RowDivider()
-            ToggleRow("Wave on the closed island", isOn: music.showsCompactWave)
+            ToggleRow(
+                "Wave on the closed island", note: "Small bars that move with the music on the other side of the camera.",
+                demo: .wave, isOn: music.showsCompactWave
+            )
             RowDivider()
-            ToggleRow("Turn the cover over", note: "When the track changes, its cover turns over like a card.", isOn: music.turnsCover)
+            ToggleRow("Turn the cover over", note: "When the track changes, its cover turns over like a card.", demo: .coverTurn, isOn: music.turnsCover)
             RowDivider()
             ToggleRow(
                 "Hide while the player is in front",
                 note: "For a browser this means any of its windows, not only the tab that plays.",
-                isOn: music.hidesBehindPlayer
+                demo: .behindPlayer, isOn: music.hidesBehindPlayer
             )
             RowDivider()
             ToggleRow(
                 "Hide extras in titles",
                 note: "Leaves out words such as Official Video or Remastered that sites and players add to the name.",
-                isOn: music.cleansTitles
+                demo: .cleanTitles, isOn: music.cleansTitles
             )
         }
     }
@@ -95,7 +99,7 @@ struct NowPlayingPage: View {
 
     private func newTrack(_ music: Binding<MusicSettings>) -> some View {
         SettingsCard("New track") {
-            ToggleRow("Show its name", note: "The closed island grows for a moment and shows the title and the artist.", isOn: music.peeks)
+            ToggleRow("Show its name", note: "The closed island grows for a moment and shows the title and the artist.", demo: .newTrack, isOn: music.peeks)
             if music.wrappedValue.peeks {
                 RowDivider()
                 SliderRow(

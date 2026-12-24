@@ -1293,6 +1293,36 @@
         }
       }
     },
+    "How long a paused track stays beside the camera before the island lets it go." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скільки трек на паузі лишається біля камери, перш ніж острівець його відпустить."
+          }
+        }
+      }
+    },
+    "How long before the beginning an event comes into the island." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "За скільки до початку подія з'являється в острівці."
+          }
+        }
+      }
+    },
+    "How long it stays there once it has begun, in case you are late." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скільки вона там лишається після початку, на випадок, якщо ти спізнюєшся."
+          }
+        }
+      }
+    },
     "Idle" : {
       "localizations" : {
         "uk" : {
@@ -2286,6 +2316,16 @@
         }
       }
     },
+    "Plug the charger in to see the charge and the time until it is full. Unplug it to see how long the battery will last." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під'єднай зарядку, щоб побачити заряд і час до повного. Від'єднай, щоб дізнатися, на скільки вистачить батареї."
+          }
+        }
+      }
+    },
     "Position in the track" : {
       "localizations" : {
         "uk" : {
@@ -2362,6 +2402,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поштовх на межі"
+          }
+        }
+      }
+    },
+    "Puts the exact number next to the bar." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додає до смужки точне число."
           }
         }
       }
@@ -2616,6 +2666,16 @@
         }
       }
     },
+    "Shows which Focus has just begun." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показує, яке зосередження щойно почалося."
+          }
+        }
+      }
+    },
     "Shuffle" : {
       "localizations" : {
         "uk" : {
@@ -2632,6 +2692,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сон"
+          }
+        }
+      }
+    },
+    "Small bars that move with the music on the other side of the camera." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Маленькі смужки по інший бік камери, які рухаються під музику."
           }
         }
       }
@@ -2826,6 +2896,16 @@
         }
       }
     },
+    "Swipe left on the notch for the next track and right for the one before." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свайпни по вирізу вліво, щоб увімкнути наступний трек, або вправо, щоб повернути попередній."
+          }
+        }
+      }
+    },
     "Swipe right on the notch to bring the island back. Alerts and finished sessions still come out for a moment." : {
       "localizations" : {
         "uk" : {
@@ -2916,6 +2996,86 @@
         }
       }
     },
+    "Tells once more in the minute it begins." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нагадує ще раз тієї хвилини, коли подія починається."
+          }
+        }
+      }
+    },
+    "Tells that a session could not go on, and why if Claude Code says it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомляє, що сесія не змогла продовжити, і чому, якщо Claude Code це каже."
+          }
+        }
+      }
+    },
+    "Tells that Claude is done and the answer waits for you." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомляє, що Claude закінчив і відповідь чекає на тебе."
+          }
+        }
+      }
+    },
+    "Tells that the device is gone: turned off, too far away or connected to something else." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомляє, що пристрою вже немає: його вимкнено, він задалеко або під'єднався до чогось іншого."
+          }
+        }
+      }
+    },
+    "Tells that the device needs a charger before it falls silent." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомляє, що пристрій час зарядити, поки він не замовк."
+          }
+        }
+      }
+    },
+    "Tells that the Focus is over and notifications come through again." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомляє, що зосередження закінчилося і сповіщення знову приходять."
+          }
+        }
+      }
+    },
+    "Tells when macOS begins to save energy and when it stops." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомляє, коли macOS починає заощаджувати енергію і коли перестає."
+          }
+        }
+      }
+    },
+    "Tells when the battery is full and the cable can go." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомляє, коли батарея повна і кабель можна від'єднати."
+          }
+        }
+      }
+    },
     "The answer was too long" : {
       "localizations" : {
         "uk" : {
@@ -2986,6 +3146,46 @@
         }
       }
     },
+    "The island goes away while an app fills the whole screen and comes back as soon as you leave it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець ховається, поки програма займає весь екран, і повертається, щойно ти з неї виходиш."
+          }
+        }
+      }
+    },
+    "The island grows for a moment and says what begins soon and in how many minutes." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець на мить росте і каже, що скоро почнеться і за скільки хвилин."
+          }
+        }
+      }
+    },
+    "The island shows the device, its name and its charge." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець показує пристрій, його назву і заряд."
+          }
+        }
+      }
+    },
+    "The island steps aside while you look over your windows and desktops." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Острівець відступає, поки ти переглядаєш свої вікна й робочі столи."
+          }
+        }
+      }
+    },
     "The island tells for a moment about headphones and about everything that connects over Bluetooth: speakers, keyboards, mice, trackpads and game controllers." : {
       "localizations" : {
         "uk" : {
@@ -3052,6 +3252,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не вдалося змінити налаштування Claude Code. Вони лишилися такими, як були."
+          }
+        }
+      }
+    },
+    "The trackpad answers with a light tap when the pointer reaches the notch and when a swipe counts." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Трекпад легенько відгукується, коли курсор доходить до вирізу і коли свайп спрацьовує."
           }
         }
       }
@@ -3386,6 +3596,16 @@
         }
       }
     },
+    "When the brightness changes, a thin bar beside the camera shows how much of it there is." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли змінюється яскравість, тонка смужка біля камери показує її рівень."
+          }
+        }
+      }
+    },
     "When the open card has more than one page, swipe down for the next one. The dots at its edge do the same." : {
       "localizations" : {
         "uk" : {
@@ -3402,6 +3622,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Коли змінюється трек, обкладинка перегортається, як картка."
+          }
+        }
+      }
+    },
+    "When the volume changes, a thin bar beside the camera shows how loud it is." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коли змінюється гучність, тонка смужка біля камери показує її рівень."
           }
         }
       }
@@ -3432,6 +3662,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Поки грає музика, закритий острівець показує режим замість маленької хвилі."
+          }
+        }
+      }
+    },
+    "With the pointer on the notch, swipe down with two fingers to open the card and up to close it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наведи курсор на виріз і свайпни двома пальцями вниз, щоб відкрити картку, або вгору, щоб закрити."
           }
         }
       }

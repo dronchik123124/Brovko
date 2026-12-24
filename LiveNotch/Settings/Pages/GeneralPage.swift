@@ -27,28 +27,35 @@ struct GeneralPage: View {
                 .foregroundStyle(.secondary)
             }
             RowDivider()
-            ToggleRow("Hide in fullscreen", isOn: $settings.preferences.hideInFullscreen)
+            ToggleRow(
+                "Hide in fullscreen",
+                note: "The island goes away while an app fills the whole screen and comes back as soon as you leave it.",
+                demo: .fullscreen, isOn: $settings.preferences.hideInFullscreen
+            )
             RowDivider()
             if !settings.preferences.hideInFullscreen {
                 ToggleRow(
                     "Hide in fullscreen video",
                     note: "Swipe right on the notch to bring the island back. Alerts and finished sessions still come out for a moment.",
-                    isOn: $settings.preferences.hideInVideo
+                    demo: .video, isOn: $settings.preferences.hideInVideo
                 )
                 RowDivider()
             }
-            ToggleRow("Hide in Mission Control", isOn: $settings.preferences.hideInMissionControl)
+            ToggleRow(
+                "Hide in Mission Control", note: "The island steps aside while you look over your windows and desktops.",
+                demo: .missionControl, isOn: $settings.preferences.hideInMissionControl
+            )
             RowDivider()
             ToggleRow(
                 "Hide from screen capture",
                 note: "Keeps the island out of screenshots and recordings. Some apps and macOS versions may ignore this, so do not rely on it to hide private things.",
-                isOn: $settings.preferences.hideFromScreenCapture
+                demo: .screenCapture, isOn: $settings.preferences.hideFromScreenCapture
             )
             RowDivider()
             ToggleRow(
                 "Force simulated notch",
                 note: "Draws a notch on displays that do not have one. Without it, those displays get a floating capsule that comes out when you touch the middle of the top edge.",
-                isOn: $settings.preferences.forceDrawnNotch
+                demo: .drawnNotch, isOn: $settings.preferences.forceDrawnNotch
             )
             RowDivider()
             SettingsRow("Display on") {
@@ -77,20 +84,24 @@ struct GeneralPage: View {
             ToggleRow(
                 "Contrast outline",
                 note: "A thin light line around the open card, so it stands out on a dark desktop.",
-                isOn: $settings.preferences.contrastOutline
+                demo: .outline, isOn: $settings.preferences.contrastOutline
             )
             RowDivider()
-            ToggleRow("Haptic feedback", isOn: $settings.preferences.hapticFeedback)
+            ToggleRow(
+                "Haptic feedback", note: "The trackpad answers with a light tap when the pointer reaches the notch and when a swipe counts.",
+                demo: .haptics, isOn: $settings.preferences.hapticFeedback
+            )
             RowDivider()
             ToggleRow(
                 "Expand on hover",
                 note: "Opens the card when the pointer rests on the notch, without a click.",
-                isOn: $settings.preferences.expandOnHover
+                demo: .hoverOpen, isOn: $settings.preferences.expandOnHover
             )
             RowDivider()
             SettingsRow(
                 "Idle activity",
-                note: "What the card shows when nothing goes on, and its last page when something does. Duo puts music and the calendar side by side. With nothing to show you see the date and the time."
+                note: "What the card shows when nothing goes on, and its last page when something does. Duo puts music and the calendar side by side. With nothing to show you see the date and the time.",
+                demo: .idle
             ) {
                 OptionPicker("Idle activity", selection: $settings.preferences.idle) { idle in
                     switch idle {
@@ -108,24 +119,30 @@ struct GeneralPage: View {
             ToggleRow(
                 "Natural movement",
                 note: "The island follows your fingers: swipe down to open. Turn it off to reverse the direction.",
-                isOn: $settings.preferences.naturalSwipes
+                demo: .naturalSwipes, isOn: $settings.preferences.naturalSwipes
             )
             RowDivider()
-            ToggleRow("Swipe to toggle open", isOn: $settings.preferences.swipeToToggle)
+            ToggleRow(
+                "Swipe to toggle open", note: "With the pointer on the notch, swipe down with two fingers to open the card and up to close it.",
+                demo: .swipeOpen, isOn: $settings.preferences.swipeToToggle
+            )
             RowDivider()
             ToggleRow(
                 "Swipe to cycle activity",
                 note: "When the open card has more than one page, swipe down for the next one. The dots at its edge do the same.",
-                isOn: $settings.preferences.swipeToCycle
+                demo: .swipePages, isOn: $settings.preferences.swipeToCycle
             )
             RowDivider()
             ToggleRow(
                 "Swipe to dismiss activity",
                 note: "Swipe up on the closed island to tuck an activity away until something new happens in it. When there is no music, swipe left to tuck everything away and right to bring it back.",
-                isOn: $settings.preferences.swipeToDismiss
+                demo: .swipeAway, isOn: $settings.preferences.swipeToDismiss
             )
             RowDivider()
-            ToggleRow("Swipe to skip media", isOn: $settings.preferences.swipeToSkip)
+            ToggleRow(
+                "Swipe to skip media", note: "Swipe left on the notch for the next track and right for the one before.",
+                demo: .swipeTracks, isOn: $settings.preferences.swipeToSkip
+            )
         }
 
         SettingsCard("Tuning") {

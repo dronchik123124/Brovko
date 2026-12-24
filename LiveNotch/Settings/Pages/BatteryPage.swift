@@ -10,7 +10,7 @@ struct BatteryPage: View {
         SettingsCard {
             ToggleRow(
                 "Battery notices", note: "The island tells for a moment when something happens to the battery of this Mac.",
-                isOn: $settings.preferences.battery.isOn
+                demo: .power, isOn: $settings.preferences.battery.isOn
             )
             if PowerSources.battery == nil {
                 RowDivider()
@@ -25,16 +25,20 @@ struct BatteryPage: View {
 
     private func events(_ battery: Binding<BatterySettings>) -> some View {
         SettingsCard("What to tell") {
-            ToggleRow("Power connected or disconnected", isOn: battery.tellsPower)
+            ToggleRow(
+                "Power connected or disconnected",
+                note: "Plug the charger in to see the charge and the time until it is full. Unplug it to see how long the battery will last.",
+                demo: .power, isOn: battery.tellsPower
+            )
             RowDivider()
-            ToggleRow("Fully charged", isOn: battery.tellsCharged)
+            ToggleRow("Fully charged", note: "Tells when the battery is full and the cable can go.", demo: .charged, isOn: battery.tellsCharged)
             RowDivider()
-            ToggleRow("Low Power Mode", isOn: battery.tellsLowPower)
+            ToggleRow("Low Power Mode", note: "Tells when macOS begins to save energy and when it stops.", demo: .lowPower, isOn: battery.tellsLowPower)
             RowDivider()
             ToggleRow(
                 "Low battery",
                 note: "Live Notch warns at this level and once more at 5%. macOS has its own warning at 10%, and no app can turn it off.",
-                isOn: battery.tellsLow
+                demo: .lowBattery, isOn: battery.tellsLow
             )
             if battery.wrappedValue.tellsLow {
                 WarningRows(level: battery.lowLevel, range: BatterySettings.lowRange, dots: 9, hasSound: battery.soundsLow)
@@ -53,7 +57,7 @@ struct ConnectivityPage: View {
             ToggleRow(
                 "Device notices",
                 note: "The island tells for a moment about headphones and about everything that connects over Bluetooth: speakers, keyboards, mice, trackpads and game controllers.",
-                isOn: $settings.preferences.devices.isOn
+                demo: .deviceConnected, isOn: $settings.preferences.devices.isOn
             )
         }
         if settings.preferences.devices.isOn {
@@ -67,11 +71,14 @@ struct ConnectivityPage: View {
 
     private func events(_ devices: Binding<DeviceSettings>) -> some View {
         SettingsCard("What to tell") {
-            ToggleRow("Connected", isOn: devices.tellsConnected)
+            ToggleRow("Connected", note: "The island shows the device, its name and its charge.", demo: .deviceConnected, isOn: devices.tellsConnected)
             RowDivider()
-            ToggleRow("Disconnected", isOn: devices.tellsDisconnected)
+            ToggleRow(
+                "Disconnected", note: "Tells that the device is gone: turned off, too far away or connected to something else.",
+                demo: .deviceDisconnected, isOn: devices.tellsDisconnected
+            )
             RowDivider()
-            ToggleRow("Low battery", isOn: devices.tellsLow)
+            ToggleRow("Low battery", note: "Tells that the device needs a charger before it falls silent.", demo: .deviceLow, isOn: devices.tellsLow)
             if devices.wrappedValue.tellsLow {
                 WarningRows(level: devices.lowLevel, range: DeviceSettings.lowRange, dots: 10, hasSound: devices.soundsLow)
             }

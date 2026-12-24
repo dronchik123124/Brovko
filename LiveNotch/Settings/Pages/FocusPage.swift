@@ -15,7 +15,7 @@ struct FocusPage: View {
         SettingsCard {
             ToggleRow(
                 "Focus notices", note: "The island tells for a moment when a Focus turns on or off.",
-                isOn: $settings.preferences.focus.isOn
+                demo: .focusOn, isOn: $settings.preferences.focus.isOn
             )
         }
         if settings.preferences.focus.isOn {
@@ -40,11 +40,11 @@ struct FocusPage: View {
 
     private func events(_ focus: Binding<FocusSettings>) -> some View {
         SettingsCard("What to tell") {
-            ToggleRow("Turned on", isOn: focus.tellsOn)
+            ToggleRow("Turned on", note: "Shows which Focus has just begun.", demo: .focusOn, isOn: focus.tellsOn)
             RowDivider()
-            ToggleRow("Turned off", isOn: focus.tellsOff)
+            ToggleRow("Turned off", note: "Tells that the Focus is over and notifications come through again.", demo: .focusOff, isOn: focus.tellsOff)
             RowDivider()
-            ToggleRow("Mode name", note: "Turn it off when other people can see your screen.", isOn: focus.showsName)
+            ToggleRow("Mode name", note: "Turn it off when other people can see your screen.", demo: .focusName, isOn: focus.showsName)
             RowDivider()
             ToggleRow("Sound when Sleep turns on", isOn: Binding(
                 get: { focus.wrappedValue.soundsSleep },
@@ -70,7 +70,7 @@ struct FocusPage: View {
                 isOn: focus.allowsAgents
             )
             RowDivider()
-            ToggleRow("Mode icon instead of the wave", note: "While music plays, the closed island shows the Focus in place of the small wave.", isOn: focus.replacesWave)
+            ToggleRow("Mode icon instead of the wave", note: "While music plays, the closed island shows the Focus in place of the small wave.", demo: .focusWave, isOn: focus.replacesWave)
         }
     }
 }

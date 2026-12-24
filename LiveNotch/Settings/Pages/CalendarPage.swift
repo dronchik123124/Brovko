@@ -12,7 +12,7 @@ struct CalendarPage: View {
         SettingsCard {
             ToggleRow(
                 "Calendar", note: "The next event comes into the island before it starts. Live Notch only reads the calendars of this Mac, nothing leaves it.",
-                isOn: Binding(
+                demo: .calendar, isOn: Binding(
                     get: { settings.preferences.calendar.isOn },
                     set: { isOn in
                         settings.preferences.calendar.isOn = isOn
@@ -42,24 +42,27 @@ struct CalendarPage: View {
     private func time(_ calendar: Binding<CalendarSettings>) -> some View {
         SettingsCard("In the island") {
             SliderRow(
-                "Before the start", value: calendar.lead, in: CalendarSettings.leadRange, step: 5, dots: 12,
+                "Before the start", note: "How long before the beginning an event comes into the island.", demo: .eventSoon, value: calendar.lead, in: CalendarSettings.leadRange, step: 5, dots: 12,
                 text: "\(Int(calendar.wrappedValue.lead)) min"
             )
             RowDivider()
             SliderRow(
-                "After the start", value: calendar.stay, in: CalendarSettings.stayRange, step: 5, dots: 12,
+                "After the start", note: "How long it stays there once it has begun, in case you are late.", demo: .eventStart, value: calendar.stay, in: CalendarSettings.stayRange, step: 5, dots: 12,
                 text: "\(Int(calendar.wrappedValue.stay)) min"
             )
             RowDivider()
-            ToggleRow("Event names", note: "Turn them off when other people can see your screen.", isOn: calendar.showsTitles)
+            ToggleRow("Event names", note: "Turn them off when other people can see your screen.", demo: .eventNames, isOn: calendar.showsTitles)
         }
     }
 
     private func events(_ calendar: Binding<CalendarSettings>) -> some View {
         SettingsCard("What to tell") {
-            ToggleRow("An event is coming", isOn: calendar.tellsSoon)
+            ToggleRow(
+                "An event is coming", note: "The island grows for a moment and says what begins soon and in how many minutes.",
+                demo: .eventSoon, isOn: calendar.tellsSoon
+            )
             RowDivider()
-            ToggleRow("An event starts", isOn: calendar.tellsStart)
+            ToggleRow("An event starts", note: "Tells once more in the minute it begins.", demo: .eventStart, isOn: calendar.tellsStart)
         }
     }
 

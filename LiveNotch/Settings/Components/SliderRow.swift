@@ -1,9 +1,11 @@
+import LiveNotchCore
 import SwiftUI
 
 /// A slider with its value in a capsule and dots for the main steps.
 struct SliderRow: View {
     private let title: LocalizedStringResource
     private let note: LocalizedStringResource?
+    private let demo: Demo?
     @Binding private var value: Double
     private let range: ClosedRange<Double>
     private let step: Double
@@ -14,6 +16,7 @@ struct SliderRow: View {
     init(
         _ title: LocalizedStringResource,
         note: LocalizedStringResource? = nil,
+        demo: Demo? = nil,
         value: Binding<Double>,
         in range: ClosedRange<Double>,
         step: Double,
@@ -23,6 +26,7 @@ struct SliderRow: View {
     ) {
         self.title = title
         self.note = note
+        self.demo = demo
         _value = value
         self.range = range
         self.step = step
@@ -35,7 +39,7 @@ struct SliderRow: View {
         VStack(spacing: 8) {
             HStack(spacing: 6) {
                 LText(title)
-                if let note { InfoButton(note) }
+                if let note { InfoButton(title, note: note, demo: demo) }
                 Spacer()
                 LText(text)
                     .monospacedDigit()

@@ -6,6 +6,7 @@ struct IndicatorCards: View {
     @Environment(NotchDemo.self) private var notch
     @Environment(AppSettings.self) private var app
     private let title: LocalizedStringResource
+    private let note: LocalizedStringResource
     private let replacing: LocalizedStringResource
     private let kind: HUD.Kind
     private let lendsLook: Bool
@@ -14,31 +15,34 @@ struct IndicatorCards: View {
     /// - Parameter replacing: explains what happens with the keys when the system indicator is replaced.
     /// - Parameter lendsLook: another indicator that is on looks the same, so the look matters even when this one is off.
     init(
-        _ title: LocalizedStringResource, replacing: LocalizedStringResource, kind: HUD.Kind, lendsLook: Bool = false,
+        _ title: LocalizedStringResource, note: LocalizedStringResource, replacing: LocalizedStringResource, kind: HUD.Kind, lendsLook: Bool = false,
         settings: Binding<IndicatorSettings>
     ) {
         self.title = title
+        self.note = note
         self.replacing = replacing
         self.kind = kind
         self.lendsLook = lendsLook
         _settings = settings
     }
 
+    private var isVolume: Bool { kind == .volume }
+
     var body: some View {
         @Bindable var app = app
 
         SettingsCard {
-            ToggleRow(title, isOn: $settings.isOn)
+            ToggleRow(title, note: note, demo: isVolume ? .volume : .brightness, isOn: $settings.isOn)
             if settings.isOn {
                 RowDivider()
-                ToggleRow("Replace the system indicator", note: replacing, isOn: $settings.replacesSystem)
+                ToggleRow("Replace the system indicator", note: replacing, demo: isVolume ? .volumeKeys : .brightnessKeys, isOn: $settings.replacesSystem)
                 if settings.replacesSystem {
                     KeyAccessRow()
                     RowDivider()
                     ToggleRow(
                         "Push at the limit",
                         note: "When there is nowhere left to go, another press stretches the island a little. One switch for volume and brightness.",
-                        isOn: $app.preferences.pushesAtTheLimit
+                        demo: .limit, isOn: $app.preferences.pushesAtTheLimit
                     )
                 }
             }
@@ -51,7 +55,10 @@ struct IndicatorCards: View {
                     text: "\(settings.duration, specifier: "%.1f") s"
                 )
                 RowDivider()
-                ToggleRow("Show percentage", isOn: $settings.showsPercent)
+                ToggleRow(
+                    "Show percentage", note: "Puts the exact number next to the bar.",
+                    demo: isVolume ? .volumePercent : .brightnessPercent, isOn: $settings.showsPercent
+                )
             }
             .onChange(of: settings.showsPercent, demonstrate)
 

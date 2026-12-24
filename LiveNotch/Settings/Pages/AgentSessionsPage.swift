@@ -14,7 +14,7 @@ struct AgentSessionsPage: View {
             ToggleRow(
                 "Agent Sessions",
                 note: "Shows the status of your Claude Code sessions: what they do, and when one of them waits for you.",
-                isOn: $settings.preferences.agents.isOn
+                demo: .sessions, isOn: $settings.preferences.agents.isOn
             )
         }
         .task { connection.check() }
@@ -30,11 +30,14 @@ struct AgentSessionsPage: View {
 
     private func news(_ agents: Binding<AgentSettings>) -> some View {
         SettingsCard("News under the island") {
-            ToggleRow("Needs your permission", note: "The closed island grows for a moment and says which session it is.", isOn: agents.peeksRequests)
+            ToggleRow("Needs your permission", note: "The closed island grows for a moment and says which session it is.", demo: .sessionAsks, isOn: agents.peeksRequests)
             RowDivider()
-            ToggleRow("Finished", isOn: agents.peeksResults)
+            ToggleRow("Finished", note: "Tells that Claude is done and the answer waits for you.", demo: .sessionDone, isOn: agents.peeksResults)
             RowDivider()
-            ToggleRow("Stopped by an error", isOn: agents.peeksFailures)
+            ToggleRow(
+                "Stopped by an error", note: "Tells that a session could not go on, and why if Claude Code says it.",
+                demo: .sessionFails, isOn: agents.peeksFailures
+            )
             RowDivider()
             ToggleRow("Sound when a session waits for you", isOn: Binding(
                 get: { agents.wrappedValue.soundsRequests },
@@ -51,21 +54,21 @@ struct AgentSessionsPage: View {
             SliderRow(
                 "Show the result",
                 note: "Then the session waits for you for 30 seconds, sleeps for 30 more, and the island hides. If you are away from the Mac, the result waits for you.",
-                value: settings.idleDuration, in: AgentSettings.idleRange, step: 1, dots: 8,
+                demo: .sessionLeaves, value: settings.idleDuration, in: AgentSettings.idleRange, step: 1, dots: 8,
                 text: "\(Int(settings.wrappedValue.idleDuration)) s"
             )
             RowDivider()
             SliderRow(
                 "Stay in the card", note: "After the island has hidden, click the notch to find the session in the card, or swipe right on the notch to bring the small island back.",
-                value: settings.stay, in: AgentSettings.stayRange, step: 1, dots: 7,
+                demo: .sessionReturns, value: settings.stay, in: AgentSettings.stayRange, step: 1, dots: 7,
                 text: "\(Int(settings.wrappedValue.stay)) min"
             )
             RowDivider()
-            ToggleRow("Project names", note: "Turn them off when other people can see your screen.", isOn: settings.showsProjects)
+            ToggleRow("Project names", note: "Turn them off when other people can see your screen.", demo: .projectNames, isOn: settings.showsProjects)
             RowDivider()
-            ToggleRow("Mini characters", note: "One for each subagent, three at most.", isOn: settings.showsPuppies)
+            ToggleRow("Mini characters", note: "One for each subagent, three at most.", demo: .helpers, isOn: settings.showsPuppies)
             RowDivider()
-            ToggleRow("Step of the plan", note: "The card says which step of its plan Claude is on, such as 2 of 3. Without a plan there is nothing to show.", isOn: settings.showsStep)
+            ToggleRow("Step of the plan", note: "The card says which step of its plan Claude is on, such as 2 of 3. Without a plan there is nothing to show.", demo: .plan, isOn: settings.showsStep)
             RowDivider()
             characters(settings.character)
         }

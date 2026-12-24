@@ -1,3 +1,4 @@
+import LiveNotchCore
 import SwiftUI
 
 /// A titled group of rows with thin lines between them.
@@ -41,11 +42,13 @@ struct RowDivider: View {
 struct SettingsRow<Control: View>: View {
     private let title: LocalizedStringResource
     private let note: LocalizedStringResource?
+    private let demo: Demo?
     private let control: Control
 
-    init(_ title: LocalizedStringResource, note: LocalizedStringResource? = nil, @ViewBuilder control: () -> Control) {
+    init(_ title: LocalizedStringResource, note: LocalizedStringResource? = nil, demo: Demo? = nil, @ViewBuilder control: () -> Control) {
         self.title = title
         self.note = note
+        self.demo = demo
         self.control = control()
     }
 
@@ -53,7 +56,7 @@ struct SettingsRow<Control: View>: View {
         HStack(spacing: 6) {
             LText(title)
                 .fixedSize(horizontal: false, vertical: true)
-            if let note { InfoButton(note) }
+            if let note { InfoButton(title, note: note, demo: demo) }
             Spacer(minLength: 12)
             control
         }
@@ -67,48 +70,21 @@ struct ToggleRow: View {
     @Environment(Localizer.self) private var localizer
     private let title: LocalizedStringResource
     private let note: LocalizedStringResource?
+    private let demo: Demo?
     @Binding private var isOn: Bool
 
-    init(_ title: LocalizedStringResource, note: LocalizedStringResource? = nil, isOn: Binding<Bool>) {
+    init(_ title: LocalizedStringResource, note: LocalizedStringResource? = nil, demo: Demo? = nil, isOn: Binding<Bool>) {
         self.title = title
         self.note = note
+        self.demo = demo
         _isOn = isOn
     }
 
     var body: some View {
-        SettingsRow(title, note: note) {
+        SettingsRow(title, note: note, demo: demo) {
             Toggle(isOn: $isOn) { Text(verbatim: localizer(title)) }
                 .toggleStyle(.switch)
                 .labelsHidden()
-        }
-    }
-}
-
-struct InfoButton: View {
-    @Environment(Localizer.self) private var localizer
-    @State private var isShown = false
-    private let note: LocalizedStringResource
-
-    init(_ note: LocalizedStringResource) {
-        self.note = note
-    }
-
-    var body: some View {
-        Button {
-            isShown.toggle()
-        } label: {
-            Image(systemName: "info.circle.fill")
-                .foregroundStyle(.tertiary)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(Text(verbatim: localizer(note)))
-        .popover(isPresented: $isShown, arrowEdge: .top) {
-            LText(note)
-                .font(.system(size: 12))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(width: 230, alignment: .leading)
-                .padding(12)
-                .localized(by: localizer)
         }
     }
 }
