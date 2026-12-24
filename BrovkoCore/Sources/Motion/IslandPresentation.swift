@@ -8,11 +8,13 @@ public struct ContentLook: Equatable, Sendable {
 
     public static let hidden = ContentLook(opacity: 0, blur: 0, scale: 1)
 
-    init(visibility: Double, motion: Motion) {
+    /// - Parameter gather: how much of the way under the camera it goes while it fades, from 0 to 1.
+    init(visibility: Double, motion: Motion, gather: Double = 0) {
         let shown = min(max(visibility, 0), 1)
         opacity = shown
         blur = motion.hiddenContentBlur * (1 - shown)
-        scale = motion.hiddenContentScale + (1 - motion.hiddenContentScale) * shown
+        let hidden = motion.hiddenContentScale + (motion.leavingContentScale - motion.hiddenContentScale) * gather
+        scale = hidden + (1 - hidden) * shown
     }
 
     private init(opacity: Double, blur: Double, scale: Double) {
@@ -31,6 +33,8 @@ public struct IslandFrame: Equatable, Sendable {
     public var card: ContentLook
     /// The indicator under the open card.
     public var row: ContentLook
+    /// What a peek says under the compact content.
+    public var line: ContentLook
     /// Filled part of the indicator bar, from 0 to 1. A bouncy spring may go a little past the ends.
     public var level: Double
     /// How far the last press at a limit has stretched the island: below zero to the left, above to the right.
@@ -40,7 +44,8 @@ public struct IslandFrame: Equatable, Sendable {
 /// The moving island. It owns one spring per number, so any new move starts from what is on screen.
 public struct IslandPresentation: Equatable, Sendable {
     public private(set) var layout: IslandLayout
-    public private(set) var motion: Motion
+    /// Counts from the next move or push on, also when the shape stays the same.
+    public var motion: Motion
 
     private var left: SpringValue
     private var right: SpringValue
@@ -50,9 +55,11 @@ public struct IslandPresentation: Equatable, Sendable {
     private var bottomRadius: SpringValue
     private var lift: SpringValue
     private var compact: SpringValue
+    private var gather = SpringValue(0)
     private var overlay: SpringValue
     private var card: SpringValue
     private var row: SpringValue
+    private var line: SpringValue
     private var level = SpringValue(0)
     private var pushLeft = SpringValue(0)
     private var pushRight = SpringValue(0)
@@ -63,7 +70,7 @@ public struct IslandPresentation: Equatable, Sendable {
         \.left, \.right, \.top, \.bottom, \.topRadius, \.bottomRadius, \.lift,
     ]
     private static let rest: [WritableKeyPath<IslandPresentation, SpringValue> & Sendable] = [
-        \.compact, \.overlay, \.card, \.row, \.pushLeft, \.pushRight, \.level,
+        \.compact, \.gather, \.overlay, \.card, \.row, \.line, \.pushLeft, \.pushRight, \.level,
     ]
 
     public init(layout: IslandLayout, motion: Motion = Motion()) {
@@ -81,6 +88,7 @@ public struct IslandPresentation: Equatable, Sendable {
         overlay = SpringValue(layout.content == .overlay ? 1 : 0)
         card = SpringValue(layout.content == .card ? 1 : 0)
         row = SpringValue(layout.row == nil ? 0 : 1)
+        line = SpringValue(layout.line == nil ? 0 : 1)
     }
 
     public var frame: IslandFrame {
@@ -96,10 +104,11 @@ public struct IslandPresentation: Equatable, Sendable {
         return IslandFrame(
             contour: contour,
             lift: min(max(lift.value, 0), 1),
-            compact: ContentLook(visibility: compact.value, motion: motion),
+            compact: ContentLook(visibility: compact.value, motion: motion, gather: min(max(gather.value, 0), 1)),
             overlay: ContentLook(visibility: overlay.value, motion: motion),
             card: ContentLook(visibility: card.value, motion: motion),
             row: ContentLook(visibility: row.value, motion: motion),
+            line: ContentLook(visibility: line.value, motion: motion),
             level: level.value,
             stretch: pushRight.value - pushLeft.value
         )
@@ -114,11 +123,17 @@ public struct IslandPresentation: Equatable, Sendable {
         self.motion = motion
         layout = next
         isPulled = false
-        aim(at: next, with: motion.spring(for: move), after: hidesContent && move == .close ? motion.closeDelay : 0)
-        show(\.compact, next.content == .compact)
+        if move == .leave {
+            leave(to: next)
+        } else {
+            aim(at: next, with: motion.spring(for: move), after: hidesContent && move == .close ? motion.closeDelay : 0)
+            gather.animate(to: 0, with: motion.spring(for: .contentIn))
+            show(\.compact, next.content == .compact)
+        }
         show(\.overlay, next.content == .overlay)
         show(\.card, next.content == .card)
         show(\.row, next.row != nil)
+        show(\.line, next.line != nil)
     }
 
     /// The shape does not jump to the fingers. Its target follows them and a quick spring closes the distance.
@@ -159,6 +174,14 @@ public struct IslandPresentation: Equatable, Sendable {
         self[keyPath: side].push(velocity: motion.pushVelocity * (1 - stretched) * (1 - stretched))
     }
 
+    /// Both sides swell at once, so the island stays in the middle.
+    public mutating func pulse() {
+        for side in [\IslandPresentation.pushLeft, \.pushRight] {
+            self[keyPath: side].animate(to: 0, with: motion.spring(for: .push))
+            self[keyPath: side].push(velocity: motion.pulseVelocity)
+        }
+    }
+
     public mutating func advance(by time: Double) {
         for value in Self.shape + Self.rest { self[keyPath: value].advance(by: time) }
         guard !isMoving else { return }
@@ -168,6 +191,19 @@ public struct IslandPresentation: Equatable, Sendable {
     /// Ends every movement at once. A hidden window gets no frames, so nothing would ever finish by itself.
     public mutating func finish() {
         for value in Self.shape + Self.rest { self[keyPath: value].snap(to: self[keyPath: value].destination) }
+    }
+
+    /// The pictures go under the camera together with the sides of the island.
+    private mutating func leave(to next: IslandLayout) {
+        let spring = motion.spring(for: .leave)
+        aim(at: next, with: spring, after: motion.leaveDelay)
+        for side in [\IslandPresentation.pushLeft, \.pushRight] {
+            self[keyPath: side].animate(to: 0, with: motion.spring(for: .push))
+            self[keyPath: side].push(velocity: motion.leaveVelocity)
+        }
+        // While they are fully visible their hidden size does not matter, so nothing jumps
+        if compact.value > 0.99 { gather = SpringValue(1) } else { gather.animate(to: 1, with: spring) }
+        compact.animate(to: 0, with: SpringCurve(duration: spring.duration, bounce: 0), after: motion.leaveDelay)
     }
 
     private mutating func aim(at next: IslandLayout, with spring: SpringCurve, after delay: Double = 0) {

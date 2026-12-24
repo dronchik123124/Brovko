@@ -5,6 +5,32 @@ public enum ActivityKind: String, CaseIterable, Codable, Sendable {
     case calendar
 }
 
+/// What the open card shows.
+public enum CardPage: Hashable, Sendable {
+    /// The date and the time, when there is nothing else.
+    case clock
+    case activity(ActivityKind)
+    /// Music on the left, the calendar on the right.
+    case duo
+
+    public func shows(_ kind: ActivityKind) -> Bool {
+        switch self {
+        case .clock: false
+        case .activity(let shown): shown == kind
+        case .duo: kind == .nowPlaying || kind == .calendar
+        }
+    }
+}
+
+/// What the card shows when nothing goes on. While something does, it is the last page.
+public enum IdleActivity: String, CaseIterable, Codable, Sendable {
+    case mostRecent
+    case nothing
+    case playing
+    case calendar
+    case duo
+}
+
 public enum AlertKind: String, CaseIterable, Codable, Sendable {
     case battery
     case device
@@ -45,7 +71,8 @@ public struct HUD: Equatable, Sendable {
 public enum Overlay: Equatable, Sendable {
     case hud(HUD)
     case alert(AlertKind)
-    case peek
+    /// The closed island grows and tells the news of one activity.
+    case peek(ActivityKind)
 }
 
 public enum Openness: Equatable, Sendable {
@@ -85,6 +112,7 @@ public enum IslandTimer: String, CaseIterable, Sendable {
     case openOnHover
     case overlay
     case calmDown
+    case pulse
     case endPreview
 }
 
@@ -105,6 +133,11 @@ public enum IslandEvent: Equatable, Sendable {
     /// Something worth showing happened, for example a new track. Not every small update.
     case activityChanged(ActivityKind)
     case activityEnded(ActivityKind)
+    /// Whether the card would have something to show even without the activity: a paused track, the next event.
+    case contentChanged(ActivityKind, isThere: Bool)
+    case pagePicked(CardPage)
+    case agentRows(Int)
+    case agentPreview(AgentPreview.Display?)
     case attentionRequested
     case attentionResolved
     case overlay(Overlay, seconds: Double)
@@ -112,7 +145,8 @@ public enum IslandEvent: Equatable, Sendable {
     case timerFired(IslandTimer)
     case preview(Preview)
     case paused(Bool)
-    case concealed(Bool)
+    /// Briefly means that it is over in a moment, and the news wait for that instead of being lost.
+    case concealed(Bool, briefly: Bool = false)
 }
 
 public enum IslandEffect: Equatable, Sendable {
@@ -121,7 +155,7 @@ public enum IslandEffect: Equatable, Sendable {
         case trigger
     }
 
-    public enum Skip: Sendable {
+    public enum Skip: CaseIterable, Sendable {
         case next
         case previous
     }
@@ -132,7 +166,11 @@ public enum IslandEffect: Equatable, Sendable {
     case takeKeyboard
     case releaseKeyboard
     case push(HUD.Limit)
+    /// The whole island swells for a moment to call the person.
+    case pulse
     case skipTrack(Skip)
+    /// The person wants to see the sessions that have left the island but not the card.
+    case recallSessions
 }
 
 /// The settings that change how the island behaves, and its pauses.
@@ -145,7 +183,10 @@ public struct IslandRules: Equatable, Sendable {
     }
 
     public var expandOnHover = false
+    public var idle = IdleActivity.mostRecent
     public var swipes = Set(Swipe.allCases)
+    /// Where the player that plays now can go. A live stream has no next track.
+    public var skips = Set(IslandEffect.Skip.allCases)
 
     public var hoverCloseDelay = 0.06
     public var cardCloseDelay = 0.3
@@ -153,6 +194,7 @@ public struct IslandRules: Equatable, Sendable {
     public var reopenWindow = 0.35
     public var openOnHoverDelay = 0.18
     public var attentionPulse = 4.0
+    public var pulsePause = 1.0
     public var previewDuration = 1.4
 
     public init() {}

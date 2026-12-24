@@ -107,6 +107,54 @@ struct SwipeRecognizerTests {
         #expect(send(.cancelled) == .released)
     }
 
+    @Test func aListKeepsATouchOnlyWhenItHasSomewhereToScroll() {
+        // As in an event: a movement down is positive and shows what is above
+        let atTheTop = { (dy: Double) in dy < 0 }, atTheEnd = { (dy: Double) in dy > 0 }
+        var touches = [TouchRouter](repeating: TouchRouter(hasList: true), count: 4)
+        #expect(touches[0].move(dx: 0, dy: -8, canScroll: atTheTop) == .list)
+        #expect(touches[1].move(dx: 0, dy: 8, canScroll: atTheTop) == .island)
+        #expect(touches[2].move(dx: 0, dy: -8, canScroll: atTheEnd) == .island)
+        #expect(touches[3].move(dx: 0, dy: 8, canScroll: atTheEnd) == .list)
+    }
+
+    @Test func aTouchToTheSideIsNeverForTheList() {
+        var touch = TouchRouter(hasList: true)
+        #expect(touch.move(dx: 9, dy: 2) { _ in true } == .island)
+    }
+
+    @Test func aCrookedStartDoesNotDecideYet() {
+        var touch = TouchRouter(hasList: true)
+        #expect(touch.move(dx: 0, dy: 0) { _ in true } == nil)
+        #expect(touch.move(dx: 2, dy: 0) { _ in true } == nil)
+        #expect(touch.move(dx: 1, dy: -3) { _ in true } == nil)
+        #expect(touch.move(dx: 0, dy: -4) { $0 < 0 } == .list)
+    }
+
+    /// A list that comes to its end does not close the card, and the rest of a swipe does not scroll the list.
+    @Test func theOwnerStaysTillTheNextTouch() {
+        var scroll = TouchRouter(hasList: true), swipe = TouchRouter(hasList: true)
+        #expect(scroll.move(dx: 0, dy: -8) { _ in true } == .list)
+        #expect(swipe.move(dx: 0, dy: -8) { _ in false } == .island)
+        for _ in 0..<20 {
+            #expect(scroll.move(dx: 0, dy: -30) { _ in false } == .list)
+            #expect(swipe.move(dx: 0, dy: 30) { _ in true } == .island)
+        }
+    }
+
+    /// A swipe may bring a page with a list right under the pointer, and the fingers are still on their way.
+    @Test func aTouchThatStartedWithoutAListIsNotForTheNextOne() {
+        var touch = TouchRouter(hasList: false)
+        for _ in 0..<20 { #expect(touch.move(dx: 0, dy: -4) { _ in true } == .island) }
+    }
+
+    @Test func fingersThatHardlyMovedLeaveEverythingToTheList() {
+        var touch = TouchRouter(hasList: true)
+        #expect(touch.move(dx: 0, dy: 2) { _ in false } == nil)
+        #expect(touch.move(dx: 0, dy: 0, isLast: true) { _ in false } == .list)
+        // So does the momentum after them
+        #expect(touch.move(dx: 0, dy: 40) { _ in false } == .list)
+    }
+
     @Test func rubberBandResistsMoreAndMore() {
         let steps = stride(from: 0.0, through: 400, by: 20).map { rubberBand($0, limit: 60) }
         let gains = zip(steps, steps.dropFirst()).map { $1 - $0 }

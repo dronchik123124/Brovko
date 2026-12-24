@@ -39,7 +39,7 @@ final class DebugRemote {
         case "end": ActivityKind(rawValue: word).map { center.send(.activityEnded($0)) }
         case "click": center.send(.clicked)
         case "close": center.send(.clickedOutside)
-        case "peek": center.send(.overlay(.peek, seconds: number ?? 2))
+        case "peek": center.send(.overlay(.peek(.nowPlaying), seconds: number ?? 2))
         case "swipe": SwipeDirection(rawValue: word).map { center.send(.swiped($0)) }
         case "ask": center.send(.attentionRequested)
         case "answer": center.send(.attentionResolved)

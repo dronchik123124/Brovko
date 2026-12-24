@@ -5,11 +5,11 @@ extension Motion.Move {
         let after = new.phase
         let overlays: Set<IslandPhase> = [.hud, .peek]
 
-        let hadIndicator = old.overlay?.isHUD == true
-        let hasIndicator = new.overlay?.isHUD == true
+        let hadRow = old.overlay.map { !$0.isPeek } == true
+        let hasRow = new.overlay.map { !$0.isPeek } == true
 
-        if before == .expanded, after == .expanded, hadIndicator != hasIndicator {
-            self = hasIndicator ? .hudIn : .hudOut
+        if before == .expanded, after == .expanded, hadRow != hasRow {
+            self = hasRow ? .hudIn : .hudOut
         } else if after == .expanded {
             self = .open
         } else if before == .expanded {
@@ -19,7 +19,9 @@ extension Motion.Move {
         } else if overlays.contains(before) {
             self = .hudOut
         } else if (before == .compact) != (after == .compact) {
-            self = after == .compact ? .hudIn : .hudOut
+            // Whoever swipes, pauses or covers the island expects it to go at once
+            let isSentAway = !new.tucked.isSubset(of: old.tucked) || new.isPaused || new.isConcealed
+            self = after == .compact ? .hudIn : isSentAway ? .hudOut : .leave
         } else {
             self = new.isRaised ? .hoverIn : .hoverOut
         }

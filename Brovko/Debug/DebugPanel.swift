@@ -68,7 +68,7 @@ private struct DebugView: View {
                     row(kind.rawValue, [("Start", .activityStarted(kind)), ("Change", .activityChanged(kind)), ("End", .activityEnded(kind))])
                 }
                 row("Permission", [("Ask", .attentionRequested), ("Answer", .attentionResolved)])
-                row("Short", [("Peek", .overlay(.peek, seconds: 3)), ("Notice", .overlay(.alert(.device), seconds: 3))])
+                row("Short", [("Peek", .overlay(.peek(.nowPlaying), seconds: 3)), ("Notice", .overlay(.alert(.device), seconds: 3))])
             }
             Section {
                 ForEach(HUD.Kind.allCases, id: \.self) { kind in

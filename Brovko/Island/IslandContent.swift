@@ -29,7 +29,7 @@ final class IslandContent {
         case .overlay: overlay = state.overlay
         case .card:
             isCardShown = true
-            cardActivity = state.cardActivity
+            cardActivity = if case .activity(let kind) = state.cardPage { kind } else { nil }
             if case .hud(let hud) = state.overlay { row = hud }
         }
     }

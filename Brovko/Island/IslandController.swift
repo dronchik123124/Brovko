@@ -183,7 +183,10 @@ final class IslandController {
         case .push(let limit):
             presentation.push(limit)
             startMoving()
-        case .skipTrack, .startTimer, .cancelTimer:
+        case .pulse:
+            presentation.pulse()
+            startMoving()
+        case .skipTrack, .recallSessions, .startTimer, .cancelTimer:
             break
         }
     }

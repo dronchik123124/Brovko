@@ -15,14 +15,19 @@ public struct IslandLayout: Equatable, Sendable {
     public var lift: CGFloat
     /// Where the content lies. It ignores the hover bump, so nothing inside shifts when the pointer comes.
     public var contentFrame: CGRect
-    /// Where an indicator goes while the card is open.
+    /// Where an indicator or a notice goes while the card is open.
     public var row: CGRect?
+    /// Where a peek writes its line. It lies under the compact content, which stays where it is.
+    public var line: CGRect?
     /// The part of a closed island that has to stay empty, because the camera is there.
     public var camera: CGSize
 
     static let hudWing: CGFloat = 78
     static let peekHeight: CGFloat = 28
     static let peekWidth: CGFloat = 270
+    /// Earbuds need room for a name and three numbers in one line under a card.
+    static let noticeWidth: CGFloat = 320
+    static let deviceWidth: CGFloat = 296
     static let capsuleMiddle: CGFloat = 46
     static let cardRadius: CGFloat = 30
     static let rowHeight: CGFloat = 38
@@ -59,14 +64,19 @@ public struct IslandLayout: Equatable, Sendable {
             bottomRadius = 14
             content = .overlay
         case .peek:
-            width = max(middle + 2 * maximumWing, Self.peekWidth)
+            let wanted = switch state.overlay {
+            case .alert(.device): Self.deviceWidth
+            case .alert: Self.noticeWidth
+            default: Self.peekWidth
+            }
+            width = max(middle + 2 * maximumWing, wanted)
             height += Self.peekHeight
             topRadius = 8
             bottomRadius = 20
-            content = .overlay
+            content = state.overlay?.isPeek != true ? .overlay : state.compactActivity == nil ? .none : .compact
         case .expanded:
-            let card = Self.cardSize(for: state.cardActivity)
-            width = card.width
+            let card = Self.cardSize(for: state.cardPage ?? .clock, agentRows: state.agentRows)
+            width = state.overlay?.isAlert == true ? max(card.width, Self.noticeWidth) : card.width
             height = card.height + (isCapsule ? 0 : rest.height)
             topRadius = 12
             bottomRadius = Self.cardRadius
@@ -77,8 +87,12 @@ public struct IslandLayout: Equatable, Sendable {
         camera = CGSize(width: middle, height: rest.height)
         let cameraHeight = content == .card && !isCapsule ? rest.height : 0
         contentFrame = CGRect(x: -width / 2, y: geometry.gap + cameraHeight, width: width, height: height - cameraHeight)
+        if state.phase == .peek, state.overlay?.isPeek == true {
+            line = CGRect(x: -width / 2, y: geometry.gap + rest.height, width: width, height: Self.peekHeight)
+            contentFrame = CGRect(x: -middle / 2 - maximumWing, y: geometry.gap, width: middle + 2 * maximumWing, height: rest.height)
+        }
 
-        if content == .card, state.overlay?.isHUD == true {
+        if content == .card, state.overlay?.isHUD == true || state.overlay?.isAlert == true {
             row = CGRect(x: -width / 2, y: contentFrame.maxY, width: width, height: Self.rowHeight)
             height += Self.rowHeight
         }
@@ -110,13 +124,26 @@ public struct IslandLayout: Equatable, Sendable {
         )
     }
 
+    static let largestCard = CGSize(width: 480, height: 150)
+
+    /// Where the pages of the card lie. It is the same for all of them, so nothing jumps when they turn.
+    public var pagesFrame: CGRect {
+        CGRect(origin: CGPoint(x: -Self.largestCard.width / 2, y: contentFrame.minY), size: Self.largestCard)
+    }
+
     /// Size of the card below the camera, so the content never has to know about the notch.
-    public static func cardSize(for activity: ActivityKind?) -> CGSize {
-        switch activity {
-        case nil: CGSize(width: 340, height: 92)
-        case .nowPlaying: CGSize(width: 380, height: 150)
-        case .agentSessions: CGSize(width: 380, height: 150)
-        case .calendar: CGSize(width: 360, height: 116)
+    public static func cardSize(for page: CardPage, agentRows: Int = 1) -> CGSize {
+        switch page {
+        case .clock: CGSize(width: 340, height: 92)
+        case .activity(.nowPlaying): CGSize(width: 380, height: 150)
+        case .activity(.agentSessions):
+            switch agentRows {
+            case ...1: CGSize(width: 296, height: 68)
+            case 2: CGSize(width: 332, height: 96)
+            default: CGSize(width: 360, height: 134)
+            }
+        case .activity(.calendar): CGSize(width: 360, height: 116)
+        case .duo: CGSize(width: 480, height: 124)
         }
     }
 

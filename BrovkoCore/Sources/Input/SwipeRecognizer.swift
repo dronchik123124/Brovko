@@ -137,6 +137,41 @@ public struct SwipeRecognizer: Sendable {
     }
 }
 
+/// Decides whose a touch is: a list under it keeps it when it has somewhere to scroll, the rest are swipes.
+///
+/// The answer holds until the next touch, the momentum included. A list that comes to its end does not close
+/// the card, and the rest of a swipe does not scroll a list, not even one that has only just appeared.
+public struct TouchRouter: Sendable {
+    public enum Owner: Sendable {
+        case list
+        case island
+    }
+
+    private var owner: Owner?
+    private var x = 0.0
+    private var y = 0.0
+
+    public init(hasList: Bool) {
+        owner = hasList ? nil : .island
+    }
+
+    /// - Parameters:
+    ///   - isLast: the fingers are up again.
+    ///   - canScroll: gets the movement down, so above zero it is about what lies above.
+    /// - Returns: nothing until the direction is clear.
+    public mutating func move(dx: Double, dy: Double, isLast: Bool = false, canScroll: (Double) -> Bool) -> Owner? {
+        guard owner == nil else { return owner }
+        x += dx
+        y += dy
+        if max(abs(x), abs(y)) >= SwipeRecognizer.axisLock {
+            owner = abs(y) >= abs(x) && canScroll(y) ? .list : .island
+        } else if isLast {
+            owner = .list
+        }
+        return owner
+    }
+}
+
 /// The further you pull, the less it gives, and it never goes past the limit.
 public func rubberBand(_ distance: Double, limit: Double) -> Double {
     guard limit > 0 else { return 0 }

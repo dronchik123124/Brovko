@@ -13,7 +13,7 @@ extension IslandState {
             }
             if openness == .closed {
                 if canReopen {
-                    return effects + open()
+                    return effects + open(rules)
                 }
                 openness = .hovered
                 effects.append(.haptic(.bump))
@@ -38,23 +38,43 @@ extension IslandState {
                 holdsKeyboard = true
                 return [.takeKeyboard]
             }
-            return open()
+            return open(rules)
+
+        case .clickedOutside where agentPreview == .card && isPreview:
+            // Clicking another sample in Settings should not close the card between poses.
+            return []
 
         case .clickedOutside, .escapePressed:
             guard openness == .open else { return [] }
             return close()
+
+        case .pagePicked(let page):
+            guard openness == .open, cardPages(rules).contains(page) else { return [] }
+            _ = turn(to: page)
+            return []
 
         default:
             return []
         }
     }
 
-    mutating func open() -> [IslandEffect] {
-        openedActivity = visibleActivity ?? activities.first
+    /// What the person has turned to also stays in the closed island, if it goes on.
+    private mutating func turn(to page: CardPage) -> Bool {
+        guard page != openedPage else { return false }
+        openedPage = page
+        if case .activity(let kind) = page, activities.contains(kind) {
+            chosen = kind
+            tucked.remove(kind)
+        }
+        return true
+    }
+
+    mutating func open(_ rules: IslandRules) -> [IslandEffect] {
+        openedPage = visibleActivity.map(CardPage.activity) ?? cardPages(rules).first ?? .clock
         openness = .open
         canReopen = false
-        if overlay == .peek { overlay = nil }
-        return [.cancelTimer(.openOnHover), .cancelTimer(.reopen)] + (overlay == nil ? [.cancelTimer(.overlay)] : [])
+        // The card tells more than the news did, and an alert that waited behind them goes on under it
+        return [.cancelTimer(.openOnHover), .cancelTimer(.reopen)] + (overlay?.isPeek == true ? nextOverlay() : [])
     }
 
     mutating func close() -> [IslandEffect] {
@@ -68,7 +88,7 @@ extension IslandState {
             effects.append(.releaseKeyboard)
         }
         openness = .closed
-        openedActivity = nil
+        openedPage = .clock
         return effects
     }
 
@@ -78,17 +98,13 @@ extension IslandState {
         case .down:
             if openness != .open {
                 guard rules.swipes.contains(.toggleOpen) else { return [] }
-                return [.haptic(.trigger)] + open()
+                return [.haptic(.trigger)] + open(rules)
             }
-            guard rules.swipes.contains(.cycleActivity), !activities.isEmpty else { return [] }
-            // The idle page comes before the first activity
-            let index = openedActivity.flatMap { activities.firstIndex(of: $0) } ?? -1
-            let next = activities[(index + 1) % activities.count]
-            guard next != openedActivity else { return [] }
-            openedActivity = next
-            chosen = next
-            tucked.remove(next)
-            return [.haptic(.trigger)]
+            let pages = cardPages(rules)
+            guard rules.swipes.contains(.cycleActivity), !pages.isEmpty else { return [] }
+            // The clock comes before the first page
+            let index = pages.firstIndex(of: openedPage) ?? -1
+            return turn(to: pages[(index + 1) % pages.count]) ? [.haptic(.trigger)] : []
 
         case .up:
             if openness == .open {
@@ -105,8 +121,26 @@ extension IslandState {
             return [.haptic(.trigger), .cancelTimer(.calmDown)]
 
         case .left, .right:
-            guard rules.swipes.contains(.skipMedia), activities.contains(.nowPlaying) else { return [] }
-            return [.haptic(.trigger), .skipTrack(direction == .left ? .next : .previous)]
+            let hasMusic = activities.contains(.nowPlaying) || cardPage?.shows(.nowPlaying) == true
+            guard hasMusic else { return slide(direction, rules: rules) }
+            let skip: IslandEffect.Skip = direction == .left ? .next : .previous
+            guard rules.swipes.contains(.skipMedia), rules.skips.contains(skip) else { return [] }
+            return [.haptic(.trigger), .skipTrack(skip)]
         }
+    }
+
+    /// Without a player the closed island works like a drawer: left puts everything away, right brings it back.
+    private mutating func slide(_ direction: SwipeDirection, rules: IslandRules) -> [IslandEffect] {
+        guard openness != .open, rules.swipes.contains(.dismissActivity) else { return [] }
+        guard direction == .left else {
+            let areSessionsGone = !activities.contains(.agentSessions) && filled.contains(.agentSessions)
+            guard areSessionsGone || activities.contains(where: tucked.contains) else { return [] }
+            tucked = []
+            return [.haptic(.trigger)] + (areSessionsGone ? [.recallSessions] : [])
+        }
+        guard overlay != nil || visibleActivity != nil else { return [] }
+        tucked.formUnion(activities)
+        attention = .none
+        return [.haptic(.trigger), .cancelTimer(.calmDown)] + (overlay == nil ? [] : nextOverlay())
     }
 }

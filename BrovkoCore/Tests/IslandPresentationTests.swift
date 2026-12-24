@@ -110,7 +110,7 @@ struct IslandPresentationTests {
         var random = SeededRandom(seed: 5)
         let motion = Motion(MotionSettings(preset: preset))
         let places: [(IslandLayout, Motion.Move)] = [
-            (Self.closed, .close), (Self.open, .open), (Self.volume, .hudIn), (Self.playing, .hudOut),
+            (Self.closed, .close), (Self.open, .open), (Self.volume, .hudIn), (Self.playing, .hudOut), (Self.closed, .leave),
         ]
         var island = IslandPresentation(layout: Self.closed)
         var speeds: [CGFloat] = []
@@ -172,6 +172,21 @@ struct IslandPresentationTests {
         island.release()
         run(&island, seconds: 3)
         #expect(island.frame.contour == Self.closed.contour)
+    }
+
+    /// Reduce Motion may come while the closed island calls, and no change of the shape is needed for it.
+    @Test func reducedMotionCalmsTheVeryNextPulse() {
+        var island = IslandPresentation(layout: Self.playing)
+        island.pulse()
+        run(&island, seconds: 0.05)
+        #expect(island.frame.contour.width > Self.playing.contour.width + 5)
+        run(&island, seconds: 3)
+
+        island.motion = Motion(reduceMotion: true)
+        island.pulse()
+        island.push(.upper)
+        run(&island, seconds: 0.05)
+        #expect(island.frame.contour == Self.playing.contour)
     }
 
     private func run(_ island: inout IslandPresentation, seconds: Double) {

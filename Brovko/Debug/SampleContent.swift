@@ -49,7 +49,7 @@ struct SampleNotice: View {
     var body: some View {
         VStack(spacing: 0) {
             Color.clear.frame(height: content.camera.height)
-            Text(verbatim: overlay == .peek ? "Sample track - Sample artist" : "Sample notice")
+            Text(verbatim: overlay == .peek(.nowPlaying) ? "Sample track - Sample artist" : "Sample notice")
                 .font(.system(size: 12, weight: .semibold))
                 .frame(maxHeight: .infinity)
                 .padding(.bottom, 5)

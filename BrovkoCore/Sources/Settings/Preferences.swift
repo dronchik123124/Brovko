@@ -37,11 +37,13 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var contrastOutline = true
     public var hapticFeedback = true
     public var expandOnHover = false
+    public var idle = IdleActivity.mostRecent
 
     public var naturalSwipes = true
     public var swipeToToggle = true
     public var swipeToCycle = true
     public var swipeToDismiss = true
+    public var swipeToSkip = true
 
     public var tuning = NotchTuning()
     public var maximumWing = 40.0
@@ -53,6 +55,13 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var keyboardLight = true
     public var pushesAtTheLimit = true
 
+    public var music = MusicSettings()
+    public var agents = AgentSettings()
+    public var battery = BatterySettings()
+    public var devices = DeviceSettings()
+    public var focus = FocusSettings()
+    public var calendar = CalendarSettings()
+
     public static let wingRange: ClosedRange<Double> = 30...60
 
     public init() {}
@@ -60,10 +69,12 @@ public struct Preferences: Codable, Equatable, Sendable {
     public var rules: IslandRules {
         var rules = IslandRules()
         rules.expandOnHover = expandOnHover
-        rules.swipes = [.skipMedia]
+        rules.idle = idle
+        rules.swipes = []
         if swipeToToggle { rules.swipes.insert(.toggleOpen) }
         if swipeToCycle { rules.swipes.insert(.cycleActivity) }
         if swipeToDismiss { rules.swipes.insert(.dismissActivity) }
+        if swipeToSkip { rules.swipes.insert(.skipMedia) }
         return rules
     }
 
@@ -126,6 +137,12 @@ public struct Preferences: Codable, Equatable, Sendable {
         maximumWing = maximumWing.clamped(to: Self.wingRange)
         volume.clamp()
         brightness.clamp()
+        music.clamp()
+        agents.clamp()
+        battery.clamp()
+        devices.clamp()
+        focus.clamp()
+        calendar.clamp()
         for tuning in [\MotionTunings.hover, \.open, \.hud, \.edge] {
             motion.custom[keyPath: tuning].speed = motion.custom[keyPath: tuning].speed.clamped(to: MotionTuning.speedRange)
             motion.custom[keyPath: tuning].bounce = motion.custom[keyPath: tuning].bounce.clamped(to: MotionTuning.bounceRange)

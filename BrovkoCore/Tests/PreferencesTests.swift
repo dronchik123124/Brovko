@@ -3,6 +3,15 @@ import Testing
 @testable import BrovkoCore
 
 struct PreferencesTests {
+    @Test func newInstallsUseClaudeAndSavedCharactersStaySelected() {
+        #expect(Preferences().agents.character == "claude")
+        for name in ["brovko", "custom"] {
+            var settings = Preferences()
+            settings.agents.character = name
+            #expect(Preferences.decoded(from: settings.encoded()).agents.character == name)
+        }
+    }
+
     @Test func survivesSaving() {
         var preferences = Preferences()
         preferences.language = .ukrainian
@@ -37,6 +46,15 @@ struct PreferencesTests {
         #expect(Preferences.decoded(from: data) == expected)
     }
 
+    @Test(arguments: [#"{"devices": {"duration": 5}}"#, #"{"devices": {"duration": 5, "style": "hologram"}}"#])
+    func devicesAreModelsUntilThePersonChoosesSymbols(text: String) {
+        var preferences = Preferences.decoded(from: Data(text.utf8))
+        #expect(preferences.devices.style == .model)
+        #expect(preferences.devices.duration == 5)
+        preferences.devices.style = .symbol
+        #expect(Preferences.decoded(from: preferences.encoded()).devices.style == .symbol)
+    }
+
     @Test func indicatorsKeepWithinTheirRanges() {
         var broken = Preferences()
         broken.volume.duration = 600
@@ -53,6 +71,7 @@ struct PreferencesTests {
     }
 
     @Test func nothingIsTakenFromTheSystemUntilThePersonAsks() {
+        #expect(!Preferences().music.hearsSound)
         #expect(!Preferences().volume.replacesSystem)
         #expect(!Preferences().brightness.replacesSystem)
     }
@@ -60,11 +79,23 @@ struct PreferencesTests {
     @Test func numbersOutOfRangeComeBackIntoIt() {
         var broken = Preferences()
         broken.maximumWing = 5000
+        broken.music.idleDuration = 0
+        broken.music.peekDuration = 90
+        broken.agents.stay = 0
+        broken.agents.idleDuration = 0
+        broken.battery.lowLevel = 400
+        broken.devices.duration = 0
         broken.tuning = NotchTuning(width: -900, height: 900)
         broken.motion = MotionSettings(preset: .custom)
         broken.motion.custom.open = MotionTuning(speed: 0, bounce: 7)
         let preferences = Preferences.decoded(from: broken.encoded())
         #expect(preferences.maximumWing == Preferences.wingRange.upperBound)
+        #expect(preferences.music.idleDuration == MusicSettings.idleRange.lowerBound)
+        #expect(preferences.music.peekDuration == MusicSettings.peekRange.upperBound)
+        #expect(preferences.agents.stay == AgentSettings.stayRange.lowerBound)
+        #expect(preferences.agents.idleDuration == AgentSettings.idleRange.lowerBound)
+        #expect(preferences.battery.lowLevel == BatterySettings.lowRange.upperBound)
+        #expect(preferences.devices.duration == DeviceSettings.durationRange.lowerBound)
         #expect(preferences.tuning == NotchTuning(width: -20, height: 20))
         #expect(preferences.motion.custom.open == MotionTuning(speed: 0.5, bounce: 0.6))
         #expect(preferences.motion.custom.hover == MotionPreset.standard.tunings.hover)
@@ -91,7 +122,12 @@ struct PreferencesTests {
     @Test func swipeSwitchesBecomeRules() {
         var preferences = Preferences()
         #expect(preferences.rules.swipes == Set(IslandRules.Swipe.allCases))
+        #expect(preferences.rules.idle == .mostRecent)
+        preferences.idle = .duo
+        #expect(preferences.rules.idle == .duo)
         preferences.swipeToCycle = false
         #expect(!preferences.rules.swipes.contains(.cycleActivity))
+        preferences.swipeToSkip = false
+        #expect(preferences.rules.swipes == [.toggleOpen, .dismissActivity])
     }
 }

@@ -15,6 +15,11 @@ public struct BarColor: Codable, Equatable, Sendable {
         self.blue = blue
     }
 
+    /// - Parameter gray: 0 for black and 1 for white.
+    func mixed(with gray: Double, by share: Double) -> BarColor {
+        BarColor(red: red + (gray - red) * share, green: green + (gray - green) * share, blue: blue + (gray - blue) * share)
+    }
+
     mutating func clamp() {
         red = red.clamped(to: 0...1)
         green = green.clamped(to: 0...1)
@@ -32,6 +37,11 @@ public struct BarColors: Codable, Equatable, Sendable {
         self.single = single
         self.start = start
         self.end = end
+    }
+
+    /// Every colour comes from one, the way the slider of a track takes them from its cover.
+    public init(around color: BarColor) {
+        self.init(single: color, start: color.mixed(with: 0, by: 0.35), end: color.mixed(with: 1, by: 0.35))
     }
 
     static let volume = BarColors(
