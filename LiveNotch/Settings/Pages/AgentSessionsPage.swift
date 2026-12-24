@@ -123,7 +123,7 @@ private struct ConnectionCard: View {
             if !isOn {
                 StatusRow(text: "Claude Code still reports to Live Notch, but nothing is shown while this is off.") { disconnect }
             } else if let preview = connection.preview {
-                agreement(preview)
+                ConnectionAgreement(preview: preview)
             } else {
                 status
             }
@@ -174,8 +174,14 @@ private struct ConnectionCard: View {
             }
         }
     }
+}
 
-    private func agreement(_ preview: String) -> some View {
+/// Shows what exactly will be written into the settings of Claude Code, before anything is.
+struct ConnectionAgreement: View {
+    @Environment(HookConnection.self) private var connection
+    let preview: String
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             LText("This will be added to ~/.claude/settings.json. The rest of the file stays as it is, and a copy of it is kept.")
                 .font(.system(size: 12))

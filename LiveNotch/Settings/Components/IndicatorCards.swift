@@ -73,7 +73,7 @@ struct IndicatorCards: View {
 }
 
 /// Tells what is missing before the keys can be taken, or nothing at all when everything works.
-private struct KeyAccessRow: View {
+struct KeyAccessRow: View {
     @Environment(MediaKeys.self) private var keys
 
     var body: some View {

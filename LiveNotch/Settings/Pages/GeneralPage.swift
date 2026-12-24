@@ -3,29 +3,12 @@ import SwiftUI
 
 struct GeneralPage: View {
     @Environment(AppSettings.self) private var settings
-    @State private var launchesAtLogin = LoginItem.isOn
-    @State private var waitsForApproval = LoginItem.needsApproval
 
     var body: some View {
         @Bindable var settings = settings
 
         SettingsCard {
-            ToggleRow("Launch at login", isOn: $launchesAtLogin)
-                .onChange(of: launchesAtLogin) { _, isOn in
-                    guard isOn != LoginItem.isOn else { return }
-                    LoginItem.turn(on: isOn)
-                    readLoginItem()
-                }
-                // System Settings can change it as well
-                .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-                    readLoginItem()
-                }
-            if waitsForApproval {
-                SettingsRow("macOS is waiting for your approval") {
-                    Button(action: LoginItem.openSystemSettings) { LText("Open") }
-                }
-                .foregroundStyle(.secondary)
-            }
+            LoginRow()
             RowDivider()
             ToggleRow(
                 "Hide in fullscreen",
@@ -173,10 +156,6 @@ struct GeneralPage: View {
         }
     }
 
-    private func readLoginItem() {
-        launchesAtLogin = LoginItem.isOn
-        waitsForApproval = LoginItem.needsApproval
-    }
 }
 
 /// A menu whose options follow the language of the app and not the one of the system.

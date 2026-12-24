@@ -9,27 +9,7 @@ struct CalendarPage: View {
     var body: some View {
         @Bindable var settings = settings
 
-        SettingsCard {
-            ToggleRow(
-                "Calendar", note: "The next event comes into the island before it starts. Live Notch only reads the calendars of this Mac, nothing leaves it.",
-                demo: .calendar, isOn: Binding(
-                    get: { settings.preferences.calendar.isOn },
-                    set: { isOn in
-                        settings.preferences.calendar.isOn = isOn
-                        if isOn, calendar.access == .notAsked { calendar.grant() }
-                    }
-                )
-            )
-            if settings.preferences.calendar.isOn, calendar.access != .allowed {
-                RowDivider()
-                StatusRow(text: "Live Notch may not see your events yet. macOS calls this full access to calendars.", isTrouble: true) {
-                    Button(action: calendar.grant) { LText("Grant") }
-                }
-            }
-        }
-        .onAppear(perform: calendar.check)
-        // The person comes back from System Settings
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in calendar.check() }
+        SettingsCard { CalendarSwitch() }
 
         if settings.preferences.calendar.isOn {
             time($settings.preferences.calendar)
