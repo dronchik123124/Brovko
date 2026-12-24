@@ -44,11 +44,12 @@ jobs:
       # Perl loads the media adapter, and without it there is no music.
       - name: Load the media adapter of a downloaded copy
         run: |
-          sudo spctl --global-enable || true
-          spctl --status || true
+          sudo spctl --global-enable
           hdiutil attach -quiet -nobrowse -mountpoint /tmp/image dist/*.dmg
           ditto "/tmp/image/Live Notch.app" "/tmp/copy/Live Notch.app"
           hdiutil detach -quiet /tmp/image
           xattr -rw com.apple.quarantine "0083;$(printf %x "$(date +%s)");Safari;$(uuidgen)" "/tmp/copy/Live Notch.app"
+          # Gatekeeper has to refuse the app itself, or the rest says nothing
+          if spctl --assess "/tmp/copy/Live Notch.app"; then exit 1; fi
           cd "/tmp/copy/Live Notch.app/Contents"
           /usr/bin/perl Resources/mediaremote-adapter.pl "$PWD/Frameworks/MediaRemoteAdapter.framework" "$PWD/MacOS/MediaRemoteAdapterTestClient" get
