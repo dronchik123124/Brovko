@@ -117,6 +117,16 @@
         }
       }
     },
+    "Asleep" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спить"
+          }
+        }
+      }
+    },
     "Bar style" : {
       "localizations" : {
         "uk" : {
@@ -286,6 +296,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вбудований екран"
+          }
+        }
+      }
+    },
+    "Bye" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бувай"
           }
         }
       }
@@ -480,6 +500,26 @@
         }
       }
     },
+    "Done" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        }
+      }
+    },
+    "Done, background tasks go on" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово, фонові завдання тривають"
+          }
+        }
+      }
+    },
     "Draws a notch on displays that do not have one. Without it, those displays get a floating capsule that comes out when you touch the middle of the top edge." : {
       "localizations" : {
         "uk" : {
@@ -506,6 +546,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тривалість"
+          }
+        }
+      }
+    },
+    "Editing" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Редагує"
           }
         }
       }
@@ -660,6 +710,16 @@
         }
       }
     },
+    "Has a question for you" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Має до тебе запитання"
+          }
+        }
+      }
+    },
     "Hide from screen capture" : {
       "localizations" : {
         "uk" : {
@@ -800,6 +860,16 @@
         }
       }
     },
+    "Looking on the web" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шукає в інтернеті"
+          }
+        }
+      }
+    },
     "Low battery" : {
       "localizations" : {
         "uk" : {
@@ -916,6 +986,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Природний напрямок"
+          }
+        }
+      }
+    },
+    "Needs you to sign in again" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібно увійти ще раз"
+          }
+        }
+      }
+    },
+    "Needs your permission" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потрібен твій дозвіл"
           }
         }
       }
@@ -1090,6 +1180,26 @@
         }
       }
     },
+    "Reading" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читає"
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чекає на завдання"
+          }
+        }
+      }
+    },
     "Reduce Motion is on in System Settings, so the island uses short fades and no bounce." : {
       "localizations" : {
         "uk" : {
@@ -1126,6 +1236,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Відновити Brovko"
+          }
+        }
+      }
+    },
+    "Running a command" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виконує команду"
           }
         }
       }
@@ -1210,6 +1330,26 @@
         }
       }
     },
+    "Stopped" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинено"
+          }
+        }
+      }
+    },
+    "Stopped by an error" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинено через помилку"
+          }
+        }
+      }
+    },
     "Swipe to cycle activity" : {
       "localizations" : {
         "uk" : {
@@ -1270,12 +1410,62 @@
         }
       }
     },
+    "The answer was too long" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповідь була задовга"
+          }
+        }
+      }
+    },
     "The island follows your fingers: swipe down to open. Turn it off to reverse the direction." : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Острівець рухається за пальцями: свайп вниз відкриває. Вимкни, щоб змінити напрямок."
+          }
+        }
+      }
+    },
+    "The server does not answer" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер не відповідає"
+          }
+        }
+      }
+    },
+    "The usage limit is reached" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вичерпано ліміт використання"
+          }
+        }
+      }
+    },
+    "There is a problem with the account" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проблема з обліковим записом"
+          }
+        }
+      }
+    },
+    "Thinking" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Думає"
           }
         }
       }
@@ -1330,6 +1520,26 @@
         }
       }
     },
+    "Waits for you" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чекає на тебе"
+          }
+        }
+      }
+    },
+    "Waits for your answer" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чекає на твою відповідь"
+          }
+        }
+      }
+    },
     "When the card is open and there is more than one activity, swipe down for the next one." : {
       "localizations" : {
         "uk" : {
@@ -1366,6 +1576,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Робота"
+          }
+        }
+      }
+    },
+    "Working" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Працює"
           }
         }
       }
