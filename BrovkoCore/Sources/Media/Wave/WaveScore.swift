@@ -78,7 +78,8 @@ public enum WaveScore {
             for step in 0..<(2 * count) {
                 let place = step % count
                 level = max(hits[bar][place], drums[place] * voice.drum, level * voice.release, 0.08)
-                row[place] = min(level, 1)
+                // The bars are only 16 points high, so the quiet notes get a bit more than their share
+                row[place] = pow(min(level, 1), 0.65)
             }
             return row + [row[0]]
         }

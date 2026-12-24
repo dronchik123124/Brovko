@@ -3,6 +3,8 @@ public enum CoverColor {
     private static let hues = 24
     /// Below this a cover counts as black and white.
     private static let faint = 0.12
+    /// For a cover without a color of its own, and for no cover at all.
+    public static let plain = BarColor(red: 0.92, green: 0.92, blue: 0.94)
 
     /// - Parameter pixels: a small copy of the cover, red, green, blue and one more byte for every pixel.
     public static func pick(from pixels: [UInt8]) -> BarColor {
@@ -23,7 +25,7 @@ public enum CoverColor {
         let scores = (0..<hues).map { weight[$0] + (weight[($0 + 1) % hues] + weight[($0 + hues - 1) % hues]) / 2 }
         let total = weight.reduce(0, +), count = Double(max(pixels.count / 4, 1))
         guard total / count > faint * faint, let best = scores.indices.max(by: { scores[$0] < scores[$1] }), weight[best] > 0 else {
-            return BarColor(red: 0.92, green: 0.92, blue: 0.94)
+            return plain
         }
         return brighten(sums[best] / weight[best])
     }

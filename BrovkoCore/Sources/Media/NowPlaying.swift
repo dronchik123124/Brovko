@@ -50,6 +50,8 @@ public struct NowPlaying: Equatable, Sendable {
 
     /// The app a person knows, which for Safari is not the process that plays.
     public var app: String
+    /// The process that plays, if it is known.
+    public var process: Int32?
     public var title: String
     public var artist = ""
     public var album = ""

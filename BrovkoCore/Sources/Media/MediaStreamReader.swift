@@ -6,6 +6,8 @@ import Foundation
 /// Every value is read on its own: the format is not documented, and one strange value should not cost the whole line.
 public struct MediaStreamReader: Sendable {
     public private(set) var nowPlaying: NowPlaying?
+    /// Before the first line nothing is known, which is not the same as nothing playing.
+    public private(set) var hasRead = false
 
     private var texts: [String: String] = [:]
     private var numbers: [String: Double] = [:]
@@ -28,6 +30,7 @@ public struct MediaStreamReader: Sendable {
         for (key, value) in payload { set(key, value) }
         follow(payload, since: old, at: time)
         nowPlaying = assembled
+        hasRead = true
         return true
     }
 
@@ -69,6 +72,7 @@ public struct MediaStreamReader: Sendable {
         guard let title = texts["title"], !title.isEmpty else { return nil }
         let app = texts["parentApplicationBundleIdentifier"] ?? texts["bundleIdentifier"] ?? ""
         var now = NowPlaying(app: app, title: title)
+        now.process = numbers["processIdentifier"].flatMap(Int32.init(exactly:))
         now.artist = texts["artist"] ?? ""
         now.album = texts["album"] ?? ""
         now.duration = numbers["durationMicros"].flatMap { $0 > 0 ? $0 / 1_000_000 : nil }
