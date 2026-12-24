@@ -47,6 +47,13 @@ targets:
         codeSign: true
         copy:
           destination: executables
+      # Claude Code starts it, after the app has put it where it does not move
+      - target: BrovkoHook
+        link: false
+        embed: true
+        codeSign: true
+        copy:
+          destination: executables
     settings:
       PRODUCT_NAME: Brovko
       PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.Brovko
@@ -109,6 +116,21 @@ targets:
       CLANG_ENABLE_MODULES: NO
       # The only warning in the sources: a constant used as the size of an array
       WARNING_CFLAGS: -Wno-gnu-folding-constant
+  # Tells the app what happens in a Claude Code session
+  BrovkoHook:
+    type: tool
+    platform: macOS
+    sources:
+      - path: BrovkoHook
+        type: syncedFolder
+    dependencies:
+      - target: BrovkoCore
+    settings:
+      PRODUCT_NAME: brovko-hook
+      PRODUCT_MODULE_NAME: BrovkoHook
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.dronchik123124.Brovko.hook
+      SKIP_INSTALL: YES
+      SWIFT_EMIT_LOC_STRINGS: NO
   BrovkoCore:
     type: library.static
     platform: macOS
