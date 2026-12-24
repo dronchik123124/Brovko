@@ -17,12 +17,9 @@ Live Notch turns the black gap at the top of the screen into a small island. It 
 
 <img src="Art/screenshots/en/demo.gif" alt="A track plays in the closed island, the card opens, the volume changes, and a session asks for permission" width="760">
 
-[What it shows](#what-it-shows) · [Install](#install) · [Gestures](#gestures) · [Agent Sessions](#agent-sessions) · [Privacy](#privacy) · [Known limits](#known-limits) · [Build](#build-from-source)
+**[Download](https://github.com/dronchik123124/LiveNotch/releases/latest)** · [What it shows](#what-it-shows) · [Install](#install) · [Gestures](#gestures) · [Agent Sessions](#agent-sessions) · [Privacy](#privacy) · [Known limits](#known-limits) · [Build](#build-from-source)
 
 </div>
-
-> [!NOTE]
-> The first download is being prepared and will appear on the [Releases](https://github.com/dronchik123124/LiveNotch/releases) page. Until then you can [build Live Notch yourself](#build-from-source) in a couple of minutes, without an Apple developer account.
 
 ## Why
 

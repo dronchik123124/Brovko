@@ -2,7 +2,7 @@
 
 Every version that can be downloaded, the newest first. The numbers follow [semantic versioning](https://semver.org).
 
-## 1.0.0
+## 1.0.0 - 2026-12-24
 
 The first release.
 
