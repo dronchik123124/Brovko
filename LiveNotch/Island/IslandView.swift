@@ -48,10 +48,36 @@ final class IslandView: NSView {
         for layer in [shape, outline, clip] { layer.position = CGPoint(x: bounds.midX, y: 0) }
     }
 
+    convenience init(
+        content: IslandContent, music: MusicModel, agents: AgentModel, calendar: CalendarModel, notices: NoticeModel, localizer: Localizer
+    ) {
+        self.init(
+            compact: CompactContent().environment(content).environment(music).environment(agents).environment(calendar).environment(notices)
+                .localized(by: localizer),
+            overlay: OverlayContent().environment(content).environment(notices).localized(by: localizer),
+            card: CardContent().environment(content).environment(music).environment(agents).environment(calendar).localized(by: localizer),
+            row: RowContent().environment(content).environment(notices).localized(by: localizer),
+            line: LineContent().environment(content).environment(music).environment(agents).localized(by: localizer)
+        )
+    }
+
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
 
     override var isFlipped: Bool { true }
+
+    /// Puts the content of a layout where it belongs, before the shape begins to move there.
+    func place(_ layout: IslandLayout) {
+        func onScreen(_ rect: CGRect) -> CGRect { rect.offsetBy(dx: bounds.midX, dy: 0) }
+        switch layout.content {
+        case .none: break
+        case .compact: compact.place(at: onScreen(layout.contentFrame))
+        case .overlay: overlay.place(at: onScreen(layout.contentFrame))
+        case .card: card.place(at: onScreen(layout.pagesFrame))
+        }
+        if let row = layout.row { self.row.place(at: onScreen(row)) }
+        if let line = layout.line { self.line.place(at: onScreen(line)) }
+    }
 
     func draw(_ frame: IslandFrame, hasOutline: Bool) {
         CATransaction.begin()

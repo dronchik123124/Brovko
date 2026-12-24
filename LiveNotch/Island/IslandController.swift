@@ -51,14 +51,7 @@ final class IslandController {
         let layout = IslandLayout(state: state, geometry: geometry, maximumWing: style.maximumWing)
         presentation = IslandPresentation(layout: layout, motion: style.motion)
         panel = IslandPanel(frame: geometry.windowFrame(canvas: IslandLayout.canvas), space: space, isTransient: isTransient)
-        view = IslandView(
-            compact: CompactContent().environment(content).environment(music).environment(agents).environment(calendar).environment(notices)
-                .localized(by: localizer),
-            overlay: OverlayContent().environment(content).environment(notices).localized(by: localizer),
-            card: CardContent().environment(content).environment(music).environment(agents).environment(calendar).localized(by: localizer),
-            row: RowContent().environment(content).environment(notices).localized(by: localizer),
-            line: LineContent().environment(content).environment(music).environment(agents).localized(by: localizer)
-        )
+        view = IslandView(content: content, music: music, agents: agents, calendar: calendar, notices: notices, localizer: localizer)
         // The window may reach over the top edge of the screen, the view always starts at the edge
         let root = NSView()
         root.addSubview(view)
@@ -97,7 +90,7 @@ final class IslandController {
 
         // It may start in the middle of a song
         content.show(state, in: layout, rules: style.rules)
-        place(layout)
+        view.place(layout)
         view.draw(presentation.frame, hasOutline: style.hasOutline)
         panel.orderFrontRegardless()
         watchForPointer()
@@ -156,23 +149,10 @@ final class IslandController {
     }
 
     private func move(to layout: IslandLayout, as move: Motion.Move) {
-        place(layout)
+        view.place(layout)
         presentation.move(to: layout, as: move, motion: style.motion)
         watchForPointer()
         startMoving()
-    }
-
-    private func place(_ layout: IslandLayout) {
-        let middle = view.bounds.midX
-        let frame = layout.contentFrame.offsetBy(dx: middle, dy: 0)
-        switch layout.content {
-        case .none: break
-        case .compact: view.compact.place(at: frame)
-        case .overlay: view.overlay.place(at: frame)
-        case .card: view.card.place(at: layout.pagesFrame.offsetBy(dx: middle, dy: 0))
-        }
-        if let row = layout.row { view.row.place(at: row.offsetBy(dx: middle, dy: 0)) }
-        if let line = layout.line { view.line.place(at: line.offsetBy(dx: middle, dy: 0)) }
     }
 
     /// The second click of a double click belongs to the first one. It may land on a card that has only just
