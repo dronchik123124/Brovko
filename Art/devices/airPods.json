@@ -1,0 +1,20 @@
+{
+  "author": "helaersmorgane",
+  "license": "CC BY 4.0",
+  "source": "https://sketchfab.com/3d-models/airpods-73fc04bcbe504cda8af68caf0d4c727b",
+  "pitch": 0.1,
+  "yaw": 2.97,
+  "zoom": 0.85,
+  "shift": [0, 0.05],
+  "paints": ["STEEL", "NET", "WHITE", "GRAY", "BLACK", "STEEL", "NET", "WHITE", "GRAY", "BLACK"],
+  "parts": [
+    {
+      "names": ["Circle.002", "Plane.004", "Plane.005", "Plane.006", "Plane.007", "Sphere.006", "Sphere.007", "Sphere.008", "Sphere.009"],
+      "at": [-1.25, 0], "turn": 49
+    },
+    {
+      "names": ["Circle.001", "Plane", "Plane.001", "Plane.002", "Plane.003", "Sphere", "Sphere.001", "Sphere.004", "Sphere.005"],
+      "at": [1.25, 0], "turn": 44
+    }
+  ]
+}

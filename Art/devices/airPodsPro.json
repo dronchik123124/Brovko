@@ -1,0 +1,14 @@
+{
+  "author": "Lars Gonikman",
+  "license": "CC BY 4.0",
+  "source": "https://sketchfab.com/3d-models/airpods-pro-e0ae8199a19b4f8c9cb7ff05e5f94030",
+  "pitch": 0.1,
+  "yaw": 2.97,
+  "zoom": 0.86,
+  "shift": [0, 0.04],
+  "paints": ["WHITE", "NET", "BLACK", "TIP", "STEEL"],
+  "parts": [
+    {"names": ["airpod pro r_1"], "at": [-1.27, 0], "turn": -46},
+    {"names": ["airpod pro l_2"], "at": [1.27, 0], "turn": 0}
+  ]
+}

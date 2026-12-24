@@ -43,3 +43,6 @@ xcuserdata/
 .DS_Store
 .vscode/
 .idea/
+
+# Models of other people, only their pictures are ours to show. See Art/README.md
+*.glb

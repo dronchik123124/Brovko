@@ -26,6 +26,10 @@ targets:
         buildPhase: resources
       - path: THIRD_PARTY_NOTICES.md
         buildPhase: resources
+      # Views of the devices for the notices, made by scripts/devices.swift
+      - path: Devices
+        type: folder
+        buildPhase: resources
     dependencies:
       - target: BrovkoCore
       # Not linked: perl loads it, the app itself has no use for it
