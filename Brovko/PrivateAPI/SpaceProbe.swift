@@ -2,36 +2,48 @@ import ColorSync
 import CoreGraphics
 import Foundation
 
-/// Tells whether a display currently shows a fullscreen Space. There is no public way to learn this
-/// from the background, so the answer comes from SkyLight. Without it the island simply stays visible.
+/// Tells what a Space is, and whether a display currently shows a fullscreen one. There is no public way to learn
+/// this from the background, so the answer comes from SkyLight. Without it the island simply stays visible.
 @MainActor
 struct SpaceProbe {
     private typealias Connection = @convention(c) () -> Int32
     private typealias CurrentSpace = @convention(c) (Int32, CFString) -> UInt64
-    private typealias SpaceType = @convention(c) (Int32, UInt64) -> Int32
+    private typealias SpaceNumber = @convention(c) (Int32, UInt64) -> Int32
+    private typealias SpaceName = @convention(c) (Int32, UInt64) -> Unmanaged<CFString>?
 
     private static let fullscreen: Int32 = 4
 
     private let connection: Int32
     private let currentSpace: CurrentSpace
-    private let spaceType: SpaceType
+    private let spaceType: SpaceNumber
+    private let spaceLevel: SpaceNumber?
+    private let spaceName: SpaceName?
 
     init?() {
         guard
             let library = PrivateLibrary("SkyLight"),
             let connection = library.function("SLSMainConnectionID", as: Connection.self),
             let currentSpace = library.function("SLSManagedDisplayGetCurrentSpace", as: CurrentSpace.self),
-            let spaceType = library.function("SLSSpaceGetType", as: SpaceType.self)
+            let spaceType = library.function("SLSSpaceGetType", as: SpaceNumber.self)
         else { return nil }
         self.connection = connection()
         self.currentSpace = currentSpace
         self.spaceType = spaceType
+        spaceLevel = library.function("SLSSpaceGetAbsoluteLevel", as: SpaceNumber.self)
+        spaceName = library.function("SLSSpaceCopyName", as: SpaceName.self)
     }
+
+    func kind(of space: UInt64) -> Int32 { spaceType(connection, space) }
+
+    /// Zero, as for a usual desktop, when this macOS does not tell.
+    func level(of space: UInt64) -> Int32 { spaceLevel?(connection, space) ?? 0 }
+
+    func name(of space: UInt64) -> String { spaceName?(connection, space)?.takeRetainedValue() as String? ?? "" }
 
     func isFullscreen(display: CGDirectDisplayID) -> Bool {
         guard let uuid = CGDisplayCreateUUIDFromDisplayID(display)?.takeRetainedValue(),
               let name = CFUUIDCreateString(nil, uuid) else { return false }
         let space = currentSpace(connection, name)
-        return space != 0 && spaceType(connection, space) == Self.fullscreen
+        return space != 0 && kind(of: space) == Self.fullscreen
     }
 }
