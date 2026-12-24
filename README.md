@@ -65,7 +65,7 @@ Swipes are made with two fingers on the trackpad, over the notch. Any of them ca
 | Swipe right over a fullscreen video | Brings the island back, a swipe left hides it again |
 | Right-click | Settings, pause and quit |
 
-The paw in the menu bar opens the same menu. If the menu bar is full, macOS may hide the paw. On macOS 27 look behind the arrow, or just open Live Notch again: that shows the settings and ends a pause.
+The small notch with eyes in the menu bar opens the same menu. If the menu bar is full, macOS may hide it. On macOS 27 look behind the arrow, or just open Live Notch again: that shows the settings and ends a pause.
 
 ## Agent Sessions
 

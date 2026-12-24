@@ -9,7 +9,7 @@ final class StatusItem: NSObject, NSMenuDelegate {
     init(menu: AppMenu, settings: AppSettings) {
         self.menu = menu
         super.init()
-        item.button?.image = NSImage(systemSymbolName: "pawprint.fill", accessibilityDescription: "Live Notch")
+        item.button?.image = NotchIcon.image()
         let list = NSMenu()
         list.delegate = self
         item.menu = list

@@ -49,7 +49,8 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         }
     }
 
-    var symbol: String {
+    /// Nothing for the page that has our own picture.
+    var symbol: String? {
         switch self {
         case .general: "gearshape.fill"
         case .motion: "circle.bottomrighthalf.pattern.checkered"
@@ -60,7 +61,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .sound: "speaker.wave.2.fill"
         case .nowPlaying: "music.note"
         case .calendar: "calendar"
-        case .agentSessions: "pawprint.fill"
+        case .agentSessions: nil
         case .lockScreen: "lock.fill"
         case .about: "info"
         }
@@ -93,10 +94,18 @@ struct PageIcon: View {
             .fill(page.tint.gradient)
             .frame(width: size, height: size)
             .overlay {
-                Image(systemName: page.symbol)
+                picture
                     .font(.system(size: size * 0.52, weight: .semibold))
                     .foregroundStyle(.white)
             }
             .accessibilityHidden(true)
+    }
+
+    @ViewBuilder private var picture: some View {
+        if let symbol = page.symbol {
+            Image(systemName: symbol)
+        } else {
+            Image(nsImage: NotchIcon.image()).resizable().frame(width: size * 0.68, height: size * 0.68)
+        }
     }
 }
