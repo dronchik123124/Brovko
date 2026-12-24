@@ -1,0 +1,448 @@
+= head
+.......kkkkk..kkk.......
+......khhhhhkkhhhkk.....
+.....khhbbbbhhbbbbhk....
+.....kbbbbbbbbbbbbbk....
+...kkhbbbbbbbbbbbbbkk...
+..khbbbbbbbbbbbbbbblhk..
+.klbbbbbbkkkkkkkkkkbbsk.
+.kbbbbbbknnnnnnnnnnkblk.
+.kbbbbsknnnnnnnnnnnnkbsk
+.kbbblsknnnnnnnnnnnnklsk
+.kllbbsknnnnnnnnnnnnklsk
+..ksllsknnnnnnnnnnnnklk.
+..kllblkknnnnnnnnnnklsk.
+...kslbbkkkkkkkkkkklsk..
+....ksllbbbbbbbblllsk...
+.....kksssssssslsskk....
+......kkkkkkkkkkkkk.....
+
+= chest
+kbbbbbbbbk
+kbwbbbbbbl
+kbbwbwwwbl
+kbwbbbbbsl
+klbssssblk
+
+= left
+.klb
+klbs
+kbbs
+kllk
+.kk.
+
+= right
+lk..
+kbk.
+ksbk
+kllk
+.kk.
+
+= boots
+kbsk..kbsk
+klsk..klsk
+
+= prompt
+a.......
+.a......
+..a.....
+.a......
+a....aaa
+
+= chevron
+a..
+.a.
+..a
+.a.
+a..
+
+= eyes
+aa....aa
+aa....aa
+aa....aa
+
+= shut
+aaa...aaa
+
+= happy
+.a....a.
+a.a..a.a
+
+= surprise
+.aa....aa.
+a..a..a..a
+a..a..a..a
+.aa....aa.
+
+= hearts
+r.r..r.r
+rrr..rrr
+.r....r.
+
+= squint
+a.....a.
+.a...a..
+a.....a.
+
+= hand
+.kk.
+khbk
+kblk
+.ks.
+
+= up
+.kk.
+khbk
+kbbk
+kllk
+.ksk
+..kk
+
+= upRight
+.kk.
+kbhk
+kbbk
+kllk
+ksk.
+kk..
+
+= out
+.kkk.
+khbbk
+kblsk
+.kkk.
+
+= step
+kllk..klsk
+.kk...kbbk
+......kllk
+
+= stepR
+kslk..kllk
+kbbk...kk.
+kllk......
+
+= dash
+..kk.....kk..
+.khbk...kblk.
+kblk.....kblk
+.kk.......kk.
+
+= dashR
+..kk.....kk..
+.klbk...kbhk.
+klbk.....klbk
+.kk.......kk.
+
+= jump
+klsk..klsk
+kkk....kkk
+
+= point
+a
+
+= beam
+aaaaa
+
+= spark
+.y.
+yfy
+.y.
+
+= flare
+..y..
+..w..
+ywfwy
+..w..
+..y..
+
+= question
+.yyy.
+y...y
+...yy
+..y..
+.....
+..y..
+
+= mark
+yy
+yy
+yy
+yy
+..
+yy
+
+= alert
+rr
+rr
+rr
+rr
+..
+rr
+
+= flash
+y.
+.y
+
+= flashR
+.y
+y.
+
+= cursor
+mmm
+
+= empty
+.
+
+= book
+ffwww.....wwwff
+hhhwww...wwwhhh
+nndddwwwrrrddnn
+nnnnndwddnnnnnn
+nnnnndndnnnnnnn
+nnnnndndnnnnnnn
+nnnnndndnnnnnnn
+dddddnndndddddd
+
+= pageRight
+...f
+..fw
+.fww
+fwww
+fwww
+fwww
+.fww
+
+= page
+ff
+ff
+fw
+fw
+fw
+fw
+fw
+fw
+
+= pageLeft
+f...
+wf..
+wwf.
+wwwf
+wwwf
+wwwf
+wwf.
+
+= foot
+.kkk.
+khbbk
+kbbsk
+.kkk.
+
+= laptop
+..hhhhhhhhhhh
+..ddddddddddn
+.dnnnnnnnnnnk
+.dnnnnnnnnnnk
+.dnnnnnnnnnnk
+dnnnnnnnnnnk.
+dnnnnnnnnnnk.
+kkkkkkkkkkkk.
+
+= pointer
+a..
+.a.
+..a
+.a.
+a..
+
+= base
+hhhhhhhhhhhhhhhhhh
+ddddddddddddddddd.
+
+= key
+ff
+
+= typing
+kkk.
+hbbk
+bblk
+ssk.
+
+= wind
+hhhh
+
+= wind2
+bb
+
+= dust
+hh
+h.
+
+= lens
+..wwww..
+.whaahw.
+whffaahw
+waaaaabw
+waaaaabw
+whbaabhw
+.whbbhw.
+..wwwwhd
+......dhh
+.......dhh
+........dd
+
+= grid
+..aaaa..
+.abbbba.
+abbmmbba
+ambbbmma
+abmmmbba
+abbbbmma
+.abbbba.
+..aaaa..
+
+= gear
+...vv...
+.v.vv.v.
+.vvvvvv.
+vvvnnvvv
+vvvnnvvv
+.vvvvvv.
+.v.vv.v.
+...vv...
+
+= gearB
+..v..v..
+..vvvv..
+vvvvvvvv
+.vvnnvv.
+.vvnnvv.
+vvvvvvvv
+..vvvv..
+..v..v..
+
+= sand
+yyyyy
+.whw.
+..w..
+.w.w.
+yyyyy
+
+= sandB
+yyyyy
+.w.w.
+..w..
+.whw.
+yyyyy
+
+= heart
+rr.rr
+rprpr
+rrrrr
+.rrr.
+..r..
+
+= cup
+.wwwww..
+.nnnnnww
+.naann.w
+.nnaan.w
+.naannww
+.nnnnn..
+..ddd...
+
+= steam
+..h
+.h.
+.h.
+..h
+
+= bubble
+.ww.
+w..w
+.ww.
+
+= error
+r.r..r.r
+.r....r.
+r.r..r.r
+
+= band
+rrnnnrrrnnn
+
+= short
+rrrnnn
+
+= pause
+oo..oo
+oo..oo
+oo..oo
+oo..oo
+
+= stop
+..rrr..
+.rrrrr.
+rrrrrrr
+rwwwwwr
+rrrrrrr
+.rrrrr.
+..rrr..
+
+= nap
+.......kkkkk....
+.....kkhhhhhkk..
+....khhbbbbbbbk.
+...khbbbbkkkklk.
+...kbbbbknnnnkkk
+..khbbbknnnnnnkk
+.khbbbbknnnannkk
+khbbbbknnnnannkk
+kbbbbbknaaaannkk
+kbbbbknnnnnnnnkk
+kllbbknnnnnnnnk.
+ksllbknnnnannnk.
+.ksllknnnnannk..
+.ksslknaaaannk..
+..kkssknnnnnk...
+....kkksskkk....
+
+= blanket
+..kkk...
+.khhhkk.
+khbbbblk
+kbbhbbbk
+kbhbbhbk
+kbbbhblk
+klllllsk
+kksskkk.
+
+= z
+aaa
+.a.
+aaa
+
+= bigZ
+aaaa
+..a.
+.a..
+aaaa
+
+= mini
+...hh.hh..
+..bbbbbbb.
+.bbbbbbbbh
+bbbnnnnnnb
+bbnnannans
+blnnannans
+.llnnnnns.
+..ssssss..
+..blwwlb..
+...s..s...
+
+= miniBlink
+nnnnnnn
+nannnan
+
+= paw
+b
+l

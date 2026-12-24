@@ -1,0 +1,190 @@
+= enter 10
+times 1
+then sit
+body 5 21 | legs 5 31 | arm 2 26 | arm 19 26 | eyes 7 23
+body 5 17 | legs 5 27 | arm 2 22 | arm 19 22 | eyes 7 19
+body 5 12 | legs 5 22 | arm 2 17 | arm 19 17 | eyes 7 14
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 7 9
+body 5 5 | legs 5 15 | arm 2 9 | arm 19 9 | eyes 7 7
+body 5 4 | legs 5 14 | arm 2 6 | arm 19 6 | happy 6 6
+body 5 5 | legs 5 15 | arm 2 7 | arm 19 7 | eyes 7 7
+body 5 7 | legs 5 17 | arm 2 10 | arm 19 10 | eyes 7 9
+body 5 8 | legs 5 18 | arm 2 13 | arm 19 13 | eyes 7 10
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 7 9
+
+= sit 5
+play 0 0 0 0 0 0 0 1 0 2 2 0 0 0 3 3 0 1 0 0
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 7 9
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | blink 7 10
+body 5 7 | stepL 5 17 | arm 2 12 | arm 19 11 | eyes 6 9
+body 5 7 | stepR 5 17 | arm 2 11 | arm 19 12 | eyes 8 9
+
+= think 6
+play 0 0 0 1 2 3 2 3 2 2 1 4 5 6 7 6 6 6 5 0
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 6 8
+body 5 7 | legs 5 17 | arm 2 9 | arm 19 11 | eyes 6 8
+body 5 7 | legs 5 17 | arm 19 11 | eyes 6 8 | scratch 0 6
+body 5 7 | legs 5 17 | arm 19 11 | eyes 6 8 | scratch 0 5
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | blink 7 9
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 10 | eyes 8 8 | spark 16 3
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 9 | eyes 8 8 | bulb 13 1
+body 5 6 | legs 5 16 | arm 2 9 | arm 19 8 | happy 6 8 | bulb 13 0 | rays 13 0
+
+= sniff 7
+play 0 0 1 1 2 2 1 0 1 2 2 3 4 5 0 0
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 13 | specs 4 8 | book 4 14
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 13 | specs 5 8 | book 4 14
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 13 | specs 6 8 | book 4 14
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 13 | specs 6 8 | book 4 14 | leafR 11 12
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 13 | specs 5 8 | book 4 14 | leaf 10 12
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 13 | specs 4 8 | book 4 14 | leafL 7 12
+
+= dig 7
+play 0 1 2 3 4 4 5 6 7 8 8 8
+body 5 7 | legs 5 17 | arm 2 13 | eyes 6 10 | page 5 14 | pencil 6 8 | tap 10 11
+body 5 7 | legs 5 17 | arm 2 13 | eyes 6 10 | page 5 14 | ink 6 15 | pencil 8 8 | tap 12 11
+body 5 7 | legs 5 17 | arm 2 13 | eyes 8 10 | page 5 14 | ink 6 15 | ink 8 15 | pencil 10 8 | tap 14 11
+body 5 7 | legs 5 17 | arm 2 13 | eyes 8 10 | page 5 14 | ink 6 15 | ink 8 15 | ink 10 15 | pencil 12 8 | tap 16 11
+body 5 7 | legs 5 17 | arm 2 13 | eyes 8 10 | page 5 14 | ink 6 15 | ink 8 15 | ink 10 15 | ink 12 15 | pencil 14 8 | tap 18 11
+body 5 7 | legs 5 17 | arm 2 13 | eyes 6 10 | page 5 14 | line 6 15 | pencil 6 10 | tap 10 13
+body 5 7 | legs 5 17 | arm 2 13 | eyes 6 10 | page 5 14 | line 6 15 | ink 6 17 | pencil 8 10 | tap 12 13
+body 5 7 | legs 5 17 | arm 2 13 | eyes 8 10 | page 5 14 | line 6 15 | ink 6 17 | ink 8 17 | pencil 10 10 | tap 14 13
+body 5 7 | legs 5 17 | arm 2 13 | eyes 8 10 | page 5 14 | line 6 15 | ink 6 17 | ink 8 17 | ink 10 17 | pencil 12 10 | tap 16 13
+
+= run 9
+play 0 1 0 1 2 3 4 4 3 2
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 6 10 | keys 4 15 | tap 6 11 | tap 15 13 | key 16 16 | chevron 6 1 | ink 11 5
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 6 10 | keys 4 15 | tap 6 13 | tap 15 11 | key 7 16 | chevron 6 1 | ink 11 5
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 7 10 | keys 4 15 | tap 6 11 | tap 15 13 | key 16 16 | chevron 6 1 | ink 11 5
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 8 10 | keys 4 15 | tap 6 12 | tap 15 12 | key 7 16 | return 12 1
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 8 10 | keys 4 15 | tap 6 13 | tap 15 11 | key 7 16 | return 12 1
+
+= look 5
+play 0 0 1 2 3 4 4 5 6 7 0
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 12 | eyes 8 10 | globe 5 13 | lens 13 8
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 12 | eyes 8 10 | globe 5 13 | lens 12 9
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 12 | eyes 7 10 | globe 5 13 | lens 10 10
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 12 | eyes 6 10 | globe 5 13 | lens 8 11
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 12 | eyes 6 10 | globe 5 13 | lens 6 11
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 12 | eyes 6 10 | globe 5 13 | lens 6 10
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 12 | eyes 6 10 | globe 5 13 | lens 8 9
+body 5 7 | legs 5 17 | arm 2 13 | arm 19 12 | eyes 7 10 | globe 5 13 | lens 10 8
+
+= work 7
+play 0 0 1 2 3 4 5 6 0 0
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 9 | hat 4 1 | wand 16 7
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 10 | eyes 8 9 | hat 4 1 | wand 16 6
+body 5 6 | legs 5 16 | arm 2 10 | arm 19 8 | eyes 8 8 | hat 4 0 | wand 16 4 | spark 21 3
+body 5 6 | legs 5 16 | arm 2 10 | arm 19 8 | eyes 8 8 | hat 4 0 | wand 16 4 | glint 20 1
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 10 | eyes 8 9 | hat 4 1 | wand 16 6 | star 18 0
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 9 | hat 4 1 | wand 16 7 | glint 19 1
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 9 | hat 4 1 | wand 16 7 | spark 20 2
+
+= ask 9
+times 4
+then wait
+body 5 8 | legs 5 18 | arm 2 13 | arm 19 12 | eyes 7 10 | flag 17 6
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 11 | eyes 7 9 | flag 17 5
+body 5 6 | legs 5 16 | arm 2 10 | arm 19 9 | eyes 7 8 | flag 17 3
+body 5 4 | legs 5 14 | arm 2 6 | arm 19 6 | happy 6 6 | flag 17 0
+body 5 4 | legs 5 14 | arm 2 6 | arm 19 7 | happy 6 6 | flagFold 17 1
+body 5 5 | legs 5 15 | arm 2 8 | arm 19 9 | happy 6 7 | flagFold 17 3
+body 5 7 | legs 5 17 | arm 2 10 | arm 19 10 | eyes 7 9 | flagFold 17 4
+body 5 8 | legs 5 18 | arm 2 12 | arm 19 11 | eyes 7 10 | flagFold 17 5
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 7 9 | flagFold 17 5
+
+= wait 4
+play 0 0 1 1 2 2 3 3 0 0 4 4 0 0 0 0
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 12 | eyes 7 9 | clock 15 13 | hand 18 16
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 12 | eyes 8 10 | clock 15 13 | hand 18 16
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 12 | eyes 8 10 | clock 15 13 | hand 17 16
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 12 | eyes 8 10 | clock 15 13 | hand 18 15
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 12 | eyes 6 9 | clock 15 13 | hand 18 16
+
+= done 10
+times 3
+then ball
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | shades 5 8 | blue 2 0 | gold 22 15
+body 5 8 | legs 5 18 | arm 2 12 | arm 19 12 | shades 5 9 | blue 3 2 | gold 21 17
+body 5 7 | legs 5 17 | arm 2 10 | arm 19 10 | shades 5 8 | blue 2 4 | gold 22 19 | red 4 0
+body 5 5 | legs 5 15 | arm 2 7 | arm 19 7 | shades 5 6 | blue 3 6 | red 5 2
+body 5 4 | legs 5 14 | arm 2 5 | arm 19 5 | shades 5 5 | blue 2 8 | red 4 4
+body 5 4 | legs 5 14 | arm 2 5 | arm 19 5 | shades 5 5 | blue 3 10 | gold 21 1
+body 5 5 | legs 5 15 | arm 2 7 | arm 19 7 | shades 5 6 | blue 2 12 | gold 22 3
+body 5 7 | legs 5 17 | arm 2 10 | arm 19 10 | shades 5 8 | blue 3 14 | red 16 0 | gold 21 5
+body 5 8 | legs 5 18 | arm 2 13 | arm 19 13 | shades 5 9 | blue 2 16 | red 15 2 | gold 22 7
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | shades 5 8 | blue 3 18 | red 16 4 | gold 21 9
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | shades 5 8 | blue 2 20 | gold 10 1 | gold 22 11
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | shades 5 8 | gold 9 3 | gold 21 13
+
+= ball 10
+body 5 7 | legs 5 17 | arm 2 10 | arm 19 11 | eyes 6 8 | cube 2 9 | dice 19 9
+body 5 7 | legs 5 17 | arm 2 10 | arm 19 11 | eyes 6 8 | cube 2 6 | dice 17 10
+body 5 7 | legs 5 17 | arm 2 10 | arm 19 11 | eyes 6 8 | cube 4 3 | dice 14 12
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 6 8 | cube 7 1 | dice 11 13
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 8 | cube 11 0 | dice 8 13
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 8 | cube 15 1 | dice 5 12
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 10 | eyes 8 8 | cube 18 3 | dice 3 11
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 10 | eyes 8 8 | cube 19 6 | dice 2 10
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 10 | eyes 8 8 | cube 19 9 | dice 2 9
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 8 | cube 17 10 | dice 2 6
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 8 | cube 14 12 | dice 4 3
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 8 | cube 11 13 | dice 7 1
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 8 8 | cube 8 13 | dice 11 0
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 6 8 | cube 5 12 | dice 15 1
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 6 8 | cube 3 11 | dice 18 3
+body 5 7 | legs 5 17 | arm 2 11 | arm 19 11 | eyes 6 8 | cube 2 10 | dice 19 6
+
+= fail 6
+play 0 1 0 1 2 3 4 5 6 7 7 7 7 7 7 7
+body 4 7 | legs 4 17 | arm 1 12 | arm 18 12 | squint 5 9
+body 6 7 | legs 6 17 | arm 3 12 | arm 20 12 | squint 7 9
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | shut 6 9 | ash 14 5
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | shut 6 9 | puff 12 4
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 7 9 | smoke 11 2
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 7 9 | puff 10 1
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | blink 7 9 | ash 9 0
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 7 9
+
+= halt 7
+times 1
+then sit
+play 0 1 2 3 3 3 3 3 3 4 3 3 3 3
+body 6 7 | legs 6 17 | arm 3 12 | arm 20 12 | squint 7 9 | sign 7 15
+body 4 7 | legs 4 17 | arm 1 12 | arm 18 12 | squint 5 9 | sign 7 13
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 7 9 | sign 7 12
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | eyes 7 9 | sign 7 13
+body 5 7 | legs 5 17 | arm 2 12 | arm 19 12 | blink 7 9 | sign 7 13
+
+= sleep 3
+play 0 0 1 2 3 4 5 5
+body 5 9 | legs 5 19 | arm 2 14 | arm 19 14 | shut 6 12 | cap 5 5 | pom 15 7
+body 5 9 | legs 5 19 | arm 2 14 | arm 19 14 | shut 6 12 | cap 5 5 | pom 15 7 | zz 19 7
+body 5 8 | legs 5 18 | arm 2 13 | arm 19 13 | shut 6 11 | cap 5 4 | pom 15 6 | zz 20 5
+body 5 8 | legs 5 18 | arm 2 13 | arm 19 13 | shut 6 11 | cap 5 4 | pom 15 6 | z 20 2
+body 5 8 | legs 5 18 | arm 2 13 | arm 19 13 | shut 6 11 | cap 5 4 | pom 15 6 | z 19 0
+body 5 9 | legs 5 19 | arm 2 14 | arm 19 14 | shut 6 12 | cap 5 5 | pom 15 7
+
+= leave 10
+times 1
+then gone
+play 0 1 1 2 1 1 2 1 1 3 4 5 6 7 8
+body 5 7 | legs 5 17 | arm 2 11 | happy 6 9 | lift 19 7
+body 5 6 | legs 5 16 | arm 2 10 | happy 6 8 | wave 18 7
+body 5 7 | legs 5 17 | arm 2 11 | happy 6 9 | lift 19 7
+body 5 8 | legs 5 18 | arm 2 12 | happy 6 10 | wave 18 9
+body 5 9 | legs 5 19 | arm 2 13 | happy 6 11 | wave 18 10
+body 5 11 | legs 5 21 | arm 2 15 | happy 6 13 | lift 19 11
+body 5 14 | legs 5 24 | arm 2 18 | happy 6 16 | wave 18 15
+body 5 17 | legs 5 27 | arm 2 21 | happy 6 19 | wave 18 18
+body 5 21 | legs 5 31 | arm 2 25 | happy 6 23 | lift 19 21
+
+= gone 1
+empty 0 0
+
+= puppy 6 12
+play 0 0 1 2 3 2 0 0 0 0
+mini 2 3 | miniArm 1 6 | miniArm 10 6
+mini 2 4 | miniArm 1 7 | miniArm 10 7 | miniBlink 2 5 | miniBlink 2 6
+mini 2 2 | miniArm 1 4 | miniArm 10 4
+mini 2 1 | miniArm 1 3 | miniArm 10 3

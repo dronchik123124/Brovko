@@ -1,0 +1,375 @@
+= body
+oooooooooooooo
+oooooooooooooo
+oooooooooooooo
+oooooooooooooo
+oooooooooooooo
+oooooooooooooo
+oooooooooooooo
+oooooooooooooo
+oooooooooooooo
+oooooooooooooo
+
+= arm
+ooo
+ooo
+ooo
+ooo
+
+= legs
+oo.oo....oo.oo
+oo.oo....oo.oo
+oo.oo....oo.oo
+
+= stepL
+oo.oo....oo.oo
+oo.oo....oo.oo
+...oo....oo...
+
+= stepR
+oo.oo....oo.oo
+oo.oo....oo.oo
+oo..........oo
+
+= eyes
+kk......kk
+kk......kk
+
+= blink
+kk......kk
+
+= happy
+.kk......kk.
+k..k....k..k
+
+= shut
+kkk.....kkk
+
+= squint
+k.........k
+.k.......k.
+k.........k
+
+= wave
+..ooo
+..ooo
+..ooo
+ooooo
+oooo.
+
+= lift
+ooo
+ooo
+ooo
+ooo
+ooo
+
+= scratch
+ooo..
+ooo..
+oooo.
+.ooo.
+..ooo
+..ooo
+..ooo
+
+= glint
+.w.
+wyw
+.w.
+
+= spark
+y
+
+= bulb
+..yyy..
+.ywwyy.
+.ywwyy.
+.yyyyy.
+..aya..
+..sss..
+
+= rays
+...y...
+y.....y
+.......
+.......
+y.....y
+
+= specs
+kkkkkk..kkkkkk
+kwoookkkkwoook
+kokkok..kokkok
+kokkok..kokkok
+.kkkk....kkkk.
+
+= book
+nnnnnnn.nnnnnnn
+nwwwwwwnwwwwwwn
+nwuuwwwnwuuuwwn
+nwwwwwwnwwwwwwn
+nwuuuwwnwwuwwwn
+nwwwwwwnwwwwwwn
+uuuuuuunuuuuuuu
+
+= leafR
+...w
+..sw
+.sww
+swww
+swww
+swww
+.sww
+
+= leaf
+ws
+ws
+ws
+ws
+ws
+ws
+ws
+ws
+
+= leafL
+w...
+ws..
+wws.
+wwws
+wwws
+wwws
+wws.
+
+= page
+wwwwwwwwwwww
+wwwwwwwwwwww
+wwwwwwwwwwww
+wwwwwwwwwwww
+wwwwwwwwwwww
+ssssssssssss
+
+= ink
+uu
+
+= cursor
+ggg
+
+= line
+uuuuuuuu
+
+= pencil
+......rr
+.....wrr
+....yyw.
+...yya..
+..yya...
+.yya....
+.pa.....
+k.......
+
+= keys
+.ssssssssssssss.
+nlwlwlwlwlwlwlln
+nlwlwlwlwlwlwlln
+nllllwwwwwwlllln
+.nnnnnnnnnnnnnn.
+
+= tap
+ddd
+ooo
+ppp
+
+= key
+g
+
+= return
+....g
+....g
+.g..g
+ggggg
+.g...
+
+= chevron
+gg.
+.gg
+..g
+.gg
+gg.
+
+= globe
+.bbbbbb.
+bbttttbb
+bgggttub
+bbgguubb
+bbuggggb
+bbuuggbb
+ubbuggbu
+.uuuuu.
+
+= lens
+..wwww..
+.wbbbbw.
+wbwwbbbw
+wbwbbbbw
+wbbbbbbw
+wbbbbbbw
+.wbbbbw.
+..wwwwll
+......lll
+.......lll
+........ll
+
+= hat
+........uubb..
+......uuuubb..
+.....uuuuu....
+....uuuuuuu...
+...uuuyyuuuu..
+..nnnyynnnnn.
+bbbbbbbbbbbbbb
+
+= wand
+.....y.
+....ywy
+.....y.
+....w..
+...v...
+..w....
+.v.....
+w......
+
+= star
+..y..
+..w..
+ywwwy
+..w..
+..y..
+
+= flag
+wrrrrrr
+wryyyyy
+wrrrrr.
+wrrrrrr
+w......
+w......
+w......
+w......
+w......
+w......
+
+= flagFold
+wrrrr.
+wryyyr
+wrrrrr
+w.rrr.
+w.....
+w.....
+w.....
+w.....
+w.....
+w.....
+
+= clock
+..yyy..
+.ywwwy.
+ywwkwwy
+ywwkwwy
+ywwwwwy
+.ywwwy.
+..yyy..
+
+= hand
+kk
+
+= shades
+kkkkkkkkkkkkkk
+kwkkkk..kwkkkk
+kkwkkk..kkwkkk
+.kkkk....kkkk.
+
+= red
+rr
+rr
+
+= blue
+bb
+bb
+
+= gold
+yy
+yy
+
+= cube
+wbb
+bbu
+buu
+
+= dice
+wyy
+yya
+yaa
+
+= smoke
+.sss
+sssl
+.ll.
+
+= puff
+.ll.
+llll
+
+= ash
+l
+
+= sign
+..rrrrrr..
+.rrrrrrrr.
+rrrrrrrrrr
+rrwwwwwwrr
+rrwwwwwwrr
+rrrrrrrrrr
+.rrrrrrrr.
+..rrrrrr..
+
+= cap
+...uuuuuuu..
+..uuuubbbbu.
+.uubbuuuuuub
+uuuuuuuuuubb
+wwwwwwwwwwww
+
+= pom
+.ww.
+wwww
+wwww
+.ww.
+
+= z
+bbbb
+..b.
+.b..
+bbbb
+
+= zz
+bbb
+.b.
+bbb
+
+= mini
+oooooooo
+okooooko
+okooooko
+oooooooo
+oooooooo
+o.o..o.o
+o.o..o.o
+
+= miniArm
+o
+o
+
+= miniBlink
+oooooooo
+
+= empty
+.

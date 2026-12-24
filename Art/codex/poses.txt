@@ -1,0 +1,180 @@
+= enter 10
+times 1
+then sit
+play 0 1 2 3 4 5 6 7 6 7 6 8 9
+point 12 21
+beam 9 21
+boots 8 36 | chest 8 31 | left 4 31 | right 18 31 | head 0 14 | shut 9 25
+boots 8 29 | chest 8 24 | left 4 24 | right 18 24 | head 0 7 | shut 9 18
+boots 8 24 | chest 8 19 | left 4 19 | right 18 19 | head 0 2 | eyes 9 11
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | surprise 8 8
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | happy 9 9 | up 2 13
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | happy 9 9 | out 1 15
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | eyes 9 9
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | prompt 9 8
+
+= sit 6
+play 0 0 0 0 0 0 1 1 1 1 0 0 0 0 2 3 4 4 4 3 5 5 3 2 0 0
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | prompt 9 8
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | chevron 9 8
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | shut 9 11
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | eyes 9 9
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head -1 0 | eyes 7 9
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | eyes 10 9
+
+= think 6
+play 0 0 1 2 3 3 3 4 4 4 3 3 2 5 6 7 6 7 0
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | eyes 8 9
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | shut 9 11 | hand 6 15
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | shut 9 11 | hand 7 14 | point 20 4
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | shut 9 11 | hand 7 15 | question 19 0
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | eyes 10 8 | hand 7 14 | question 19 0
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | surprise 8 8 | spark 20 1
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | happy 9 9 | flare 19 0
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | happy 9 9 | spark 20 1
+
+= sniff 8
+play 0 0 1 1 2 2 0 0 1 2 2 3 4 5 6 0
+chest 8 17 | head 0 0 | eyes 8 10 | book 5 15 | hand 3 17 | hand 18 17 | foot 4 20 | foot 16 20
+chest 8 17 | head 0 0 | eyes 9 10 | book 5 15 | hand 3 17 | hand 18 17 | foot 4 20 | foot 16 20
+chest 8 17 | head 0 0 | eyes 10 10 | book 5 15 | hand 3 17 | hand 18 17 | foot 4 20 | foot 16 20
+chest 8 17 | head 0 0 | eyes 10 10 | book 5 15 | hand 3 17 | hand 18 17 | foot 4 20 | foot 16 20 | pageRight 12 14
+chest 8 17 | head 0 0 | eyes 9 10 | book 5 15 | hand 3 17 | hand 18 17 | foot 4 20 | foot 16 20 | page 11 14
+chest 8 17 | head 0 0 | eyes 8 10 | book 5 15 | hand 3 17 | hand 18 17 | foot 4 20 | foot 16 20 | pageLeft 8 14
+chest 8 17 | head 0 0 | shut 8 11 | book 5 15 | hand 3 17 | hand 18 17 | foot 4 20 | foot 16 20
+
+= dig 9
+play 0 1 2 3 0 1 2 3 4 0 1 2 3 5 5 0
+chest 7 17 | head -1 0 | eyes 8 10 | foot 3 20 | base 4 22 | typing 5 16 | key 6 21 | laptop 11 15 | pointer 16 17
+chest 7 17 | head -1 0 | eyes 8 10 | foot 3 20 | base 4 22 | typing 5 18 | key 6 21 | laptop 11 15 | pointer 16 17
+chest 7 17 | head -1 0 | eyes 8 10 | foot 3 20 | base 4 22 | typing 7 16 | key 8 21 | laptop 11 15 | pointer 16 17 | cursor 19 21
+chest 7 17 | head -1 0 | eyes 8 10 | foot 3 20 | base 4 22 | typing 7 18 | key 8 21 | laptop 11 15 | pointer 16 17 | cursor 19 21
+chest 7 17 | head -1 0 | shut 8 11 | foot 3 20 | base 4 22 | typing 5 17 | key 6 21 | laptop 11 15 | pointer 16 17
+chest 7 17 | head -1 0 | happy 8 9 | foot 3 20 | base 4 22 | typing 6 16 | key 7 21 | laptop 11 15 | pointer 16 17 | cursor 19 21
+
+= run 11
+step 8 21 | chest 8 16 | head 0 0 | prompt 9 8 | out 3 15 | hand 18 16 | wind 2 6 | wind2 0 11 | dust 3 22
+dash 7 20 | chest 8 15 | head -1 0 | prompt 8 8 | out 2 14 | hand 17 15 | wind 0 7 | wind2 1 11 | dust 2 22
+stepR 8 21 | chest 8 16 | head -1 0 | prompt 8 8 | out 5 15 | hand 18 16 | wind2 0 8 | wind2 2 11 | dust 1 22
+boots 8 22 | chest 8 17 | head 0 0 | prompt 9 8 | out 7 16 | hand 17 17 | wind2 0 6 | wind2 0 11 | dust 3 22
+stepR 8 21 | chest 8 16 | head 0 0 | prompt 9 8 | out 5 15 | hand 17 16 | wind 2 7 | wind2 1 11 | dust 2 22
+dashR 7 20 | chest 8 15 | head -1 0 | prompt 8 8 | out 4 14 | hand 19 15 | wind 0 8 | wind2 2 11 | dust 1 22
+step 8 21 | chest 8 16 | head -1 0 | prompt 8 8 | out 3 15 | hand 19 16 | wind2 0 6 | wind2 0 11 | dust 3 22
+boots 8 22 | chest 8 17 | head 0 0 | prompt 9 8 | out 5 16 | hand 18 17 | wind2 0 7 | wind2 1 11 | dust 2 22
+
+= look 6
+play 0 0 1 2 3 4 5 5 6 7 8 9 0
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 9 10 | grid 8 15 | lens 14 8 | hand 20 15
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 9 10 | grid 8 15 | lens 13 9 | hand 20 16
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 9 10 | grid 8 15 | lens 12 10 | hand 19 17
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 8 10 | grid 8 15 | lens 10 11 | hand 17 18
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 8 10 | grid 8 15 | lens 8 12 | hand 15 19
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 7 10 | grid 8 15 | lens 6 12 | hand 13 19
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 7 10 | grid 8 15 | lens 5 11 | hand 12 18
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 7 10 | grid 8 15 | lens 6 10 | hand 13 17
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 8 10 | grid 8 15 | lens 9 10 | hand 16 17
+boots 7 22 | chest 7 17 | left 3 17 | head -1 0 | eyes 9 10 | grid 8 15 | lens 12 9 | hand 19 16
+
+= work 6
+play 0 1 2 3 4 5 0 0
+boots 8 22 | chest 8 17 | head 0 0 | eyes 9 10 | gear 9 16 | hand 5 17 | hand 17 17
+boots 8 22 | chest 8 17 | head 0 0 | eyes 9 10 | gearB 9 15 | hand 5 16 | hand 17 16
+boots 8 22 | chest 8 17 | head 0 0 | eyes 9 10 | gear 9 14 | hand 5 15 | hand 17 15
+boots 8 22 | chest 8 17 | head 0 0 | happy 9 9 | gearB 9 13 | hand 5 14 | hand 17 14 | spark 18 11
+boots 8 22 | chest 8 17 | head 0 0 | happy 9 9 | gear 9 14 | hand 5 15 | hand 17 15
+boots 8 22 | chest 8 17 | head 0 0 | eyes 9 10 | gearB 9 15 | hand 5 16 | hand 17 16
+
+= ask 8
+times 4
+then wait
+play 0 1 2 3 4 3 2 5
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | eyes 9 9 | hand 18 16
+step 8 21 | chest 8 17 | left 4 17 | head 0 0 | surprise 8 8 | upRight 19 13 | mark 20 0
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | surprise 8 8 | upRight 20 11 | mark 20 0
+stepR 8 21 | chest 8 17 | left 4 17 | head 0 0 | surprise 8 8 | upRight 18 12 | mark 20 0
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | eyes 9 9 | upRight 20 11 | mark 20 0
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | eyes 9 9 | hand 18 15
+
+= wait 4
+play 0 0 1 1 0 2 4 3 3 4 4 2
+boots 8 22 | chest 8 17 | head 0 0 | eyes 9 9 | hand 6 17 | hand 15 17 | sand 10 16
+boots 8 22 | chest 8 17 | head 0 0 | eyes 8 9 | hand 6 17 | hand 15 17 | sand 10 16
+boots 8 22 | chest 8 17 | head 0 0 | shut 9 11 | hand 6 17 | hand 15 17 | sandB 10 16
+boots 8 22 | chest 8 17 | head 0 0 | eyes 10 9 | hand 6 17 | hand 15 17 | sandB 10 16
+boots 8 22 | chest 8 17 | head 0 0 | eyes 9 9 | hand 6 17 | hand 15 17 | sandB 10 16
+
+= done 8
+times 2
+then ball
+play 0 1 2 3 2 1 4 4 5 5 6 6
+boots 8 22 | chest 8 17 | head 0 0 | shut 9 11 | up 5 16 | upRight 15 16
+jump 8 22 | chest 8 17 | head 0 0 | happy 9 9 | up 3 14 | upRight 17 14 | spark 0 0 | spark 19 1
+step 8 21 | chest 8 17 | head 0 0 | happy 9 9 | up 1 12 | upRight 19 12 | flare 0 0 | flare 19 1
+stepR 8 21 | chest 8 17 | head 0 0 | happy 9 9 | up 2 11 | upRight 18 11 | spark 0 0 | spark 19 1
+boots 8 22 | chest 8 17 | head 0 0 | hearts 9 9 | up 4 14 | upRight 16 14 | heart 0 0 | heart 19 1
+boots 8 22 | chest 8 17 | head 0 0 | hearts 9 9 | up 5 15 | upRight 15 15 | spark 0 0 | spark 19 1
+boots 8 22 | chest 8 17 | head 0 0 | happy 9 9 | up 5 16 | upRight 15 16
+
+= ball 5
+play 0 0 1 0 1 2 3 4 4 4 3 5 6 6 0
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | eyes 10 9 | cup 16 16 | hand 14 18 | steam 20 12
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | eyes 10 9 | cup 16 16 | hand 14 18 | bubble 20 12
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | eyes 10 9 | cup 15 14 | hand 13 16
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | shut 9 11 | cup 14 12 | hand 12 14
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | shut 9 11 | cup 13 11 | hand 11 13
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | happy 9 9 | cup 15 14 | hand 13 16 | bubble 19 10
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | happy 9 9 | cup 16 16 | hand 14 18 | steam 20 12
+
+= fail 8
+play 0 1 2 1 2 3 3 3 4 4 4 4 4 4 5 5 5 0 0 0
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | surprise 8 8
+boots 7 22 | chest 7 17 | left 3 17 | right 17 17 | head -1 0 | band 8 9 | short 10 11
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | short 8 8 | band 8 11
+boots 8 22 | chest 8 17 | head 0 0 | error 9 9 | hand 4 14 | hand 18 14 | alert 21 0
+boots 8 22 | chest 8 17 | head 0 0 | surprise 8 8 | hand 5 15 | hand 17 15 | alert 21 0
+boots 8 22 | chest 8 17 | left 4 17 | right 18 17 | head 0 0 | shut 9 11
+
+= halt 8
+times 1
+then sit
+play 0 1 2 3 2 2 2 2 2 2 2 2 2 2 4 4
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | squint 10 9 | hand 17 15
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | shut 9 11 | upRight 20 13 | flash 1 0 | flashR 21 1
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | pause 10 8 | stop 16 15
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | pause 10 8 | stop 15 14
+boots 8 22 | chest 8 17 | left 4 17 | head 0 0 | eyes 9 9 | stop 16 15
+
+= sleep 4
+play 0 0 0 1 2 3 3 4 4 5 0 0
+blanket 15 16 | foot 19 20 | nap 1 8 | hand 15 20
+blanket 15 16 | foot 19 20 | nap 1 8 | hand 15 20 | z 13 5
+blanket 15 15 | foot 19 20 | nap 1 7 | hand 15 20 | z 15 3
+blanket 15 15 | foot 19 20 | nap 1 7 | hand 15 20 | bigZ 18 0
+blanket 15 15 | foot 19 20 | nap 1 7 | hand 15 20
+blanket 15 16 | foot 19 20 | nap 1 8 | hand 15 20 | z 14 4
+
+= leave 10
+times 1
+then gone
+play 0 1 2 1 2 1 0 3 4 5 6 7 8 9
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | happy 9 9 | up 2 12
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | happy 9 9 | out 0 12
+boots 8 22 | chest 8 17 | right 18 17 | head 0 0 | happy 9 9 | up 3 12
+boots 8 24 | chest 8 19 | right 18 19 | head 0 2 | happy 9 11 | up 2 14
+boots 8 27 | chest 8 22 | right 18 22 | head 0 5 | happy 9 14 | up 2 17
+boots 8 31 | chest 8 26 | right 18 26 | head 0 9 | happy 9 18 | up 2 21
+boots 8 36 | chest 8 31 | right 18 31 | head 0 14 | happy 9 23 | up 2 26
+boots 8 40 | chest 8 35 | right 18 35 | head 0 18 | happy 9 27 | up 2 30
+beam 10 22
+point 12 22
+
+= gone 1
+empty 0 0
+
+= puppy 6 12
+play 0 0 1 2 3 4 0 0 0 0
+mini 1 2 | paw 2 10 | paw 10 10
+mini 1 2 | paw 2 10 | paw 10 10 | miniBlink 3 6
+mini 1 1 | paw 2 9 | paw 10 9
+mini 1 0 | paw 2 7 | paw 10 7
+mini 1 1 | paw 2 8 | paw 10 8

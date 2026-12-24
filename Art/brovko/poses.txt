@@ -1,0 +1,127 @@
+# One block for each pose: its name, how many frames a second, and then what goes on top of what.
+# A frame is a list of parts with the place of their left top corner on the 24 by 24 grid.
+# play: the order of the frames when it is not simply one after another
+# times and then: how often it repeats before another pose takes over
+
+= enter 9
+times 1
+then sit
+body 4 20 | skull 4 12 | brow 4 10
+body 4 14 | skull 4 4 | eyes.wide 6 9 | nose 10 11 | bark 9 13 | brow.up 4 2
+tail.up 19 13 | body 4 11 | skull 4 0 | eyes.wide 6 5 | nose 10 7 | bark 9 9 | brow.up 4 -2
+tail.side 19 16 | body 4 14 | skull 4 4 | eyes 7 10 | nose 10 11 | smile 8 13 | brow 4 2
+tail.up 19 15 | body 4 14 | skull 3 3 | eyes.shut 6 9 | nose 9 10 | smile 7 12 | brow 1 1
+tail.side 19 16 | body 4 14 | skull 5 3 | eyes.shut 8 9 | nose 11 10 | smile 9 12 | brow 7 1
+tail.up 19 15 | body 4 14 | skull 3 3 | eyes.shut 6 9 | nose 9 10 | smile 7 12 | brow 1 1
+tail.side 19 16 | body 4 14 | skull 5 3 | eyes.shut 8 9 | nose 11 10 | smile 9 12 | brow 7 1
+tail.up 19 15 | body 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | smile 8 12 | brow 4 1
+
+= sit 3
+play 0 0 0 1 0 0 2 0 0 0 3 0
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | smile 8 12 | brow 4 1
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes.shut 7 10 | nose 10 10 | smile 8 12 | brow 4 1
+tail.up 19 15 | body 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | smile 8 12 | brow 4 1
+tail.side 19 16 | body 4 14 | skull 4 4 | eyes 7 10 | nose 10 11 | smile 8 13 | brow 4 2
+
+= think 3
+play 0 1 2 3 3 2
+tail.side 19 16 | body 4 14 | skull 3 4 | eyes.right 6 10 | nose 9 11 | brow 3 2
+tail.side 19 16 | body 4 14 | skull 3 4 | eyes.right 6 10 | nose 9 11 | brow 3 2 | dots.one 19 6
+tail.side 19 16 | body 4 14 | skull 2 4 | eyes.right 5 10 | nose 8 11 | brow 1 3 | dots.two 19 5
+tail.side 19 16 | body 4 14 | skull 2 4 | eyes.right 5 10 | nose 8 11 | brow 1 3 | dots.three 19 4
+
+= sniff 6
+side.tail.up 0 8 | side.torso 2 11 | legs.stand 2 17 | side.head 11 13
+side.tail.back 0 9 | side.torso 2 11 | legs.stand 2 17 | side.head 12 13
+side.tail.up 0 8 | side.torso 2 11 | legs.stand 2 17 | side.head 12 14
+side.tail.back 0 9 | side.torso 2 11 | legs.stand 2 17 | side.head 11 14
+
+= dig 10
+side.tail.up 0 6 | side.torso 2 9 | legs.front.dig 2 15 | side.paw 13 17 | side.head 11 9 | dirt.a 1 19
+side.tail.back 0 7 | side.torso 2 9 | legs.front.dig 2 15 | side.paw 10 18 | side.head 12 10 | dirt.b 0 16
+side.tail.up 0 6 | side.torso 2 10 | legs.front.dig 2 15 | side.paw 14 18 | side.head 12 10 | dirt.b 2 18
+side.tail.back 0 7 | side.torso 2 9 | legs.front.dig 2 15 | side.paw 11 17 | side.head 11 9 | dirt.a 0 14
+
+= run 10
+side.tail.back 0 7 | side.torso 2 10 | legs.far 2 16 | side.head 11 4
+side.tail.up 0 6 | side.torso 2 9 | legs.stand 2 15 | side.head 11 3
+side.tail.up 0 5 | side.torso 2 8 | legs.near 2 14 | side.head 11 3
+side.tail.back 0 6 | side.torso 2 9 | legs.stand 2 15 | side.head 11 4
+
+= look 2
+play 0 0 1 1 1 0 2 2
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes.right 7 8 | nose 10 10 | brow.up 4 1
+tail.side 19 16 | body.raised 4 14 | paw.up 16 9 | skull 4 3 | eyes.right 8 8 | nose 11 10 | brow.up 4 1
+tail.up 19 15 | body 4 14 | skull 4 3 | eyes.left 7 8 | nose 9 10 | brow.up 4 1
+
+= work 4
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | brow 4 1
+tail.up 19 15 | body 4 14 | skull 4 4 | eyes 7 10 | nose 10 11 | brow 4 2
+
+= ask 8
+times 5
+then wait
+tail.up 19 15 | body 4 14 | skull 4 3 | eyes.wide 6 7 | nose 10 10 | smile 8 12 | brow.up 4 0
+tail.side 19 16 | body.raised 4 14 | skull 4 2 | eyes.wide 6 6 | nose 10 9 | bark 9 11 | brow.up 4 -1 | paw.up 17 11 | noise.down 20 4 | noise 1 4
+tail.up 19 15 | body.raised 4 14 | skull 4 2 | eyes.wide 6 6 | nose 10 9 | bark 9 11 | brow.up 4 -1 | paw.up 17 9 | noise.down 20 4 | noise 1 4
+tail.side 19 16 | body.raised 4 14 | skull 4 3 | eyes.wide 6 7 | nose 10 10 | smile 8 12 | brow.up 4 0 | paw.up 17 11
+tail.up 19 15 | body.raised 4 14 | skull 4 3 | eyes.wide 6 7 | nose 10 10 | smile 8 12 | brow.up 4 0 | paw.up 17 9
+tail.side 19 16 | body.raised 4 14 | skull 4 3 | eyes.wide 6 7 | nose 10 10 | smile 8 12 | brow.up 4 0 | paw.up 17 11
+tail.up 19 15 | body 4 14 | skull 4 3 | eyes.wide 6 7 | nose 10 10 | smile 8 12 | brow.up 4 0
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes.wide 6 7 | nose 10 10 | smile 8 12 | brow.up 4 0
+
+= wait 2
+play 0 0 0 1 0 0 0 0 2 2
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes.wide 6 7 | nose 10 10 | smile 8 12 | brow.up 4 0
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes.shut 7 8 | nose 10 10 | smile 8 12 | brow.up 4 0
+tail.up 19 15 | body.raised 4 14 | skull 4 3 | eyes.wide 6 7 | nose 10 10 | smile 8 12 | brow.up 4 0 | paw.up 17 10
+
+= done 8
+times 5
+then ball
+tail.up 19 14 | body 4 14 | skull 4 2 | eyes 7 8 | nose 10 9 | ball 9 11 | brow 4 0
+tail.side 20 16 | body 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | ball 9 12 | brow 4 1
+tail.up 20 15 | body 4 14 | skull 4 2 | eyes 7 8 | nose 10 9 | ball 9 11 | brow 4 0
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | ball 9 12 | brow 4 1
+
+= ball 3
+play 0 0 0 1 0 2 0 2 0 0
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | smile 8 12 | tongue 11 14 | brow 4 1 | ball 0 19
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes.shut 7 10 | nose 10 10 | smile 8 12 | tongue 11 14 | brow 4 1 | ball 0 19
+tail.up 19 15 | body 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | smile 8 12 | tongue 11 14 | brow 4 1 | ball 0 19
+
+= fail 2
+play 0 0 0 1 1 1
+loaf 1 15 | skull 4 9 | eyes.shut 7 16 | frown 8 19 | brow 4 8 | paw.nose 8 17
+loaf 1 15 | skull 4 10 | eyes.shut 7 17 | frown 8 20 | brow 4 9 | paw.nose 8 18
+
+= halt 2
+times 3
+then sit
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes.left 7 8 | nose 9 10 | brow.up 4 1
+tail.side 19 16 | body 4 14 | skull 4 3 | eyes.right 7 8 | nose 11 10 | brow.up 4 1
+
+= sleep 1
+loaf 1 15 | skull 4 11 | eyes.shut 7 18 | nose 10 19 | brow 4 10
+loaf.breath 1 15 | skull 4 10 | eyes.shut 7 17 | nose 10 18 | brow 4 9 | z.small 18 6
+loaf.breath 1 15 | skull 4 10 | eyes.shut 7 17 | nose 10 18 | brow 4 9 | z.small 18 6 | z.big 19 1
+loaf 1 15 | skull 4 11 | eyes.shut 7 18 | nose 10 19 | brow 4 10 | z.big 19 0
+
+= leave 8
+play 0 1 0 1 0 1 0 1 2 3 4 5
+times 1
+then gone
+tail.up 19 15 | body.raised 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | smile 8 12 | brow 4 1 | paw.up 17 8
+tail.side 19 16 | body.raised 4 14 | skull 4 3 | eyes 7 9 | nose 10 10 | smile 8 12 | brow 4 1 | paw.up 19 9
+tail.side 19 19 | body 4 17 | skull 4 6 | eyes 7 12 | nose 10 13 | smile 8 15 | brow 4 4
+body 4 21 | skull 4 12 | eyes 7 18 | nose 10 19 | brow 4 10
+skull 4 18 | brow 4 16
+brow 4 21
+
+= gone 1
+brow 0 24
+
+= puppy 4 12
+play 0 0 1 0 0 1 1 0
+pup.body 1 3
+pup.up 1 2

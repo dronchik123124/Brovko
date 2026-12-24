@@ -1,0 +1,268 @@
+= skull
+....ffffffff....
+..ffffffffffff..
+.ffffffffffffff.
+dffffffffffffffd
+ddffffffffffffdd
+ddffffffffffffdd
+ddffffffffffffdd
+Ddffllllllllffdd
+DdfllllllllllfdD
+Dd.llllllllll.dD
+.D.fllllllllf.D.
+...lfllllllfl...
+.....l.ll.l.....
+
+= brow
+....k.kk.kkk.k..
+..kKkkkKkkkkKkk.
+.kkKkkkKkkKkkKkk
+kKkkkKkkkkKkkkKk
+kKkkkKkKkkkkKkKk
+kkkKkkkKkkKkKkkk
+.kkKkkkkkkKkkkk.
+..k.kkk.kk.kk.k.
+
+= brow.up
+..k..kk.kk.k.kk.
+.kkKkkkKkkkkKkk.
+kkkKkkKkkkKkKkkk
+kKkkkkKkkkKkkkKk
+kKk.kkk.kkkk.kKk
+.k...k...kk...k.
+
+= eyes
+pp......pp
+pp......pp
+
+= eyes.wide
+wpp......ppw
+ppp......ppp
+ppp......ppp
+
+= eyes.shut
+dd......dd
+
+= eyes.left
+ppw....ppw
+ppw....ppw
+
+= eyes.right
+wpp....wpp
+wpp....wpp
+
+= nose
+nnnn
+.nn.
+
+= smile
+.n....n.
+..nnnn..
+
+= frown
+..nnnn..
+.n....n.
+
+= bark
+.rrrr.
+.rttr.
+..tt..
+
+= tongue
+tt
+tt
+
+= body
+...ffllllff.....
+..ffflllllfff...
+.fffflllfffff...
+..ffffflffffff..
+.fdffffffffdff..
+ffdffff.ffffdff.
+ffdffff.ffffdff.
+fDdffff.ffffdDf.
+dflllld.dllllfd.
+
+= body.raised
+...ffllllff.....
+..ffflllllfff...
+.fffflllfffff...
+..ffffflffffff..
+.fdffffffff.....
+ffdffff.fff.....
+ffdffff.........
+fDdffff.........
+dflllld.........
+
+= paw.up
+.fff
+ffff
+llll
+.ll.
+
+= tail.up
+..ff
+.fff
+fff.
+ff..
+
+= tail.side
+....
+.fff
+ffff
+ff..
+
+= side.head
+..kk.kkkk...
+.kKkkkKkkkk.
+kkKkkKkkkKk.
+ddKkkKkkKkk.
+dddfkkKpKk..
+dddfffpplll.
+Dddfflllllnn
+.dDffllllll.
+.D..f.lll...
+
+= side.torso
+.ff.fffff.fff
+fffffffffffff
+fffffffffffff
+fffffffffffff
+.fffffflllll.
+f..f.llll.l..
+
+= legs.far
+.ff.......ff..
+ff.........ff.
+l...........l.
+
+= legs.near
+...ff...ff....
+....ff.ff.....
+.....l.l......
+
+= legs.stand
+.ff.d....ff.d.
+.ff.d....ff.d.
+.ll.d....ll.d.
+
+= legs.front.dig
+.ff.d.........
+.ff.d.........
+.ll.d.........
+
+= side.paw
+..ff
+.ff.
+ll..
+
+= side.tail.up
+ff..
+.ff.
+..ff
+..ff
+
+= side.tail.back
+....
+fff.
+.fff
+..ff
+
+= loaf
+......ffffffffff......
+...ffffffffffffffff...
+..ffffffffffffffffff..
+.ffffffffffffffffffff.
+.fdffffffffffffffffdf.
+ffdffffffffffffffffdff
+fffdffffffffffffffdfff
+.llllff........ffllll.
+
+= loaf.breath
+.....ffffffffffff.....
+..ffffffffffffffffff..
+.ffffffffffffffffffff.
+.ffffffffffffffffffff.
+.fdffffffffffffffffdf.
+ffdffffffffffffffffdff
+fffdffffffffffffffdfff
+.llllff........ffllll.
+
+= paw.nose
+dffffd
+dffffd
+dllll.
+.lll..
+
+= ball
+.bbb.
+bBbbb
+bbbbb
+bbbbb
+.bbb.
+
+= ball.small
+bBb
+bbb
+
+= dirt.a
+..o...
+o...o.
+.o.o..
+
+= dirt.b
+o...o.
+..o...
+o..o.o
+
+= z.big
+zzzz
+..z.
+.z..
+zzzz
+
+= z.small
+zzz
+.z.
+zzz
+
+= dots.one
+w
+
+= dots.two
+w.w
+
+= dots.three
+w.w.w
+
+= noise
+y..
+.y.
+..y
+
+= noise.down
+..y
+.y.
+y..
+
+= pup.body
+..k.kk....
+.kKkkKk...
+.kkKkkk...
+dkKkkKkd..
+ddpffpdd..
+.dfnnfd...
+.fllllf...
+.fflfff...
+.lf.fl....
+
+= pup.up
+..k.kk....
+.kKkkKk...
+.kkKkkk...
+dkKkkKkd..
+ddpffpdd..
+.dfnnfd...
+.fllllf...
+.fffffff..
+.l...l....

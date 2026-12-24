@@ -26,6 +26,10 @@ targets:
         buildPhase: resources
       - path: THIRD_PARTY_NOTICES.md
         buildPhase: resources
+      # Each character keeps its own folder, another one can be added without changing the code
+      - path: Characters
+        type: folder
+        buildPhase: resources
       # Views of the devices for the notices, made by scripts/devices.swift
       - path: Devices
         type: folder

@@ -29,6 +29,7 @@
 		6C3BB3EC04C1CFDAE33B57DF /* env.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A45624ECC0CE45EC0356EA5 /* env.m */; };
 		7585050CD2D432F87E1B73CA /* Devices in Resources */ = {isa = PBXBuildFile; fileRef = 3A9781DCA2FC5DF92D5B03FE /* Devices */; };
 		7D745CBF24F96124B2BAD136 /* speed.m in Sources */ = {isa = PBXBuildFile; fileRef = 9015F8D4C0306F99958BA071 /* speed.m */; };
+		83BE0BAD715C7879EC6194FC /* Characters in Resources */ = {isa = PBXBuildFile; fileRef = 2A061A9EC3D2DC0F7E9CFDF4 /* Characters */; };
 		88F23119148F0DFC5CB34956 /* commands.m in Sources */ = {isa = PBXBuildFile; fileRef = DB34DA74AFB0BFAC6B0D0176 /* commands.m */; };
 		8CFA8D814A7947694FB4AC78 /* globals.m in Sources */ = {isa = PBXBuildFile; fileRef = 2847D38EBB5052C57D56296C /* globals.m */; };
 		8D77D71DD8FC24341F43E874 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97C91A3C7A23FB99B3499B49 /* UniformTypeIdentifiers.framework */; };
@@ -125,6 +126,7 @@
 		1DD906D58F58075167CAE272 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
 		22199C8850239330C4939558 /* Brovko.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Brovko.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2847D38EBB5052C57D56296C /* globals.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = globals.m; sourceTree = "<group>"; };
+		2A061A9EC3D2DC0F7E9CFDF4 /* Characters */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Characters; sourceTree = SOURCE_ROOT; };
 		3A9781DCA2FC5DF92D5B03FE /* Devices */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Devices; sourceTree = SOURCE_ROOT; };
 		3FF4C9D62D83C594FFBFB5E3 /* MediaRemote.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaRemote.h; sourceTree = "<group>"; };
 		42957C99A0EE15D99CFBD366 /* NowPlayingTest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NowPlayingTest.h; sourceTree = "<group>"; };
@@ -389,6 +391,7 @@
 		EE74E380CCA4AA60E4DCD66E = {
 			isa = PBXGroup;
 			children = (
+				2A061A9EC3D2DC0F7E9CFDF4 /* Characters */,
 				3A9781DCA2FC5DF92D5B03FE /* Devices */,
 				12FEF12DC07C802281C61973 /* THIRD_PARTY_NOTICES.md */,
 				82900AF83A85C929CDBF1303 /* AdapterWatch */,
@@ -614,6 +617,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				83BE0BAD715C7879EC6194FC /* Characters in Resources */,
 				7585050CD2D432F87E1B73CA /* Devices in Resources */,
 				2CEFB56C42A5982461627352 /* THIRD_PARTY_NOTICES.md in Resources */,
 				F3F93054FD15622C5EA626BB /* mediaremote-adapter.pl in Resources */,
