@@ -16,7 +16,7 @@ enum AppInfo {
         }
         return """
         Live Notch \(version) (\(build))
-        macOS \(ProcessInfo.processInfo.operatingSystemVersionString)
+        macOS \(system)
         \(model), \(processor)
         Displays: \(displays.joined(separator: ", "))
         Language: \(language)
@@ -36,11 +36,20 @@ enum AppInfo {
         #endif
     }
 
-    private static var model: String {
+    /// The ready description from macOS comes in the language of the Mac.
+    private static var system: String {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        let numbers = [version.majorVersion, version.minorVersion, version.patchVersion].map(String.init).joined(separator: ".")
+        return numbers + (text("kern.osversion").map { " (\($0))" } ?? "")
+    }
+
+    private static var model: String { text("hw.model") ?? "Mac" }
+
+    private static func text(_ name: String) -> String? {
         var size = 0
-        guard sysctlbyname("hw.model", nil, &size, nil, 0) == 0, size > 0 else { return "Mac" }
-        var name = [UInt8](repeating: 0, count: size)
-        guard sysctlbyname("hw.model", &name, &size, nil, 0) == 0 else { return "Mac" }
-        return String(decoding: name.prefix { $0 != 0 }, as: UTF8.self)
+        guard sysctlbyname(name, nil, &size, nil, 0) == 0, size > 0 else { return nil }
+        var bytes = [UInt8](repeating: 0, count: size)
+        guard sysctlbyname(name, &bytes, &size, nil, 0) == 0 else { return nil }
+        return String(decoding: bytes.prefix { $0 != 0 }, as: UTF8.self)
     }
 }
