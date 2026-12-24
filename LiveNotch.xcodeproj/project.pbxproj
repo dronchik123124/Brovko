@@ -15,6 +15,7 @@
 		14DF94BA2786075CB94E357E /* libLiveNotchCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 995A75935930CF25A4159F5F /* libLiveNotchCore.a */; };
 		1B278D4FD132EDFE17603C94 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = 62267F9CFD68E6892720C6D7 /* THIRD_PARTY_NOTICES.md */; };
 		1ED6016689CD6E99943E98C3 /* MediaPlayer.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 68C2EA61ACEE482E8419F8AA /* MediaPlayer.framework */; };
+		25E27CEEF25F41CBE8F93EB5 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 6F122B8B48B16EB01B629388 /* LICENSE */; };
 		33094C6B5C8C4E1DCCC3AA47 /* MediaRemote.h in Headers */ = {isa = PBXBuildFile; fileRef = E6D6B8EA626C767C216A3032 /* MediaRemote.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		35C9B54F775E5066AEBCCBD0 /* helpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 6BA961088A0E4380B193CF77 /* helpers.m */; };
 		36F89F0E3605B9A9F10FAFFA /* keys.m in Sources */ = {isa = PBXBuildFile; fileRef = 0C24382451516DB22D170564 /* keys.m */; };
@@ -163,6 +164,7 @@
 		6BA961088A0E4380B193CF77 /* helpers.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = helpers.m; sourceTree = "<group>"; };
 		6D3E4566A9076E7451CF3B8E /* stream.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = stream.m; sourceTree = "<group>"; };
 		6E8ED5B61539A03F0515709B /* MediaRemoteAdapter.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = MediaRemoteAdapter.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F122B8B48B16EB01B629388 /* LICENSE */ = {isa = PBXFileReference; path = LICENSE; sourceTree = "<group>"; };
 		7DC0B530395BEB4AC316E8EF /* env.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = env.m; sourceTree = "<group>"; };
 		8B690EFE43BECC761B6F062A /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		995A75935930CF25A4159F5F /* libLiveNotchCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libLiveNotchCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -359,6 +361,7 @@
 			children = (
 				5E6B89879BC585B145E69CE3 /* Characters */,
 				AE70EAFA3CFD5D5B7191BD71 /* Devices */,
+				6F122B8B48B16EB01B629388 /* LICENSE */,
 				62267F9CFD68E6892720C6D7 /* THIRD_PARTY_NOTICES.md */,
 				DE7081E80D1B8EAC7EABF27E /* AdapterWatch */,
 				6EEB6551C3C4E3CB9D4440F3 /* Config */,
@@ -678,6 +681,7 @@
 			files = (
 				92274E0081591484C5CC584B /* Characters in Resources */,
 				D91D9A4A97B3767FDAA2F04D /* Devices in Resources */,
+				25E27CEEF25F41CBE8F93EB5 /* LICENSE in Resources */,
 				1B278D4FD132EDFE17603C94 /* THIRD_PARTY_NOTICES.md in Resources */,
 				AD6261E1F4B090B1CC4FD12C /* mediaremote-adapter.pl in Resources */,
 			);
@@ -933,7 +937,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Live Notch";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 dronchik";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 dronchik";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -987,7 +991,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Live Notch";
 				INFOPLIST_KEY_LSUIElement = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright (c) 2026 dronchik";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 dronchik";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				OTHER_LDFLAGS = (
 					"$(inherited)",

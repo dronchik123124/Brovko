@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var focus: FocusCenter?
     private var calendar: CalendarCenter?
     private var lockScreen: LockScreenCenter?
+    private var updates: UpdateCenter?
     #if DEBUG
     private var debugPanel: DebugPanel?
     private var debugRemote: DebugRemote?
@@ -72,11 +73,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             send: { [weak self] event in self?.center?.send(event) }
         )
         self.agents = agents
+        let updates = UpdateCenter(settings: settings)
+        self.updates = updates
         let settingsWindow = SettingsWindow(
             settings: settings, demo: demo, keys: keys, music: MusicPageModels(music: music.model, hub: hub, automation: automation),
-            agents: agents, calendar: calendar.model, notices: notices
+            agents: agents, calendar: calendar.model, notices: notices, updates: updates
         )
-        let menu = AppMenu(settings: settings) { settingsWindow.show() }
+        let menu = AppMenu(settings: settings, updates: updates) { settingsWindow.show($0) }
         let center = IslandCenter(
             settings: settings, music: music.model, agents: agents.model, calendar: calendar.model, notices: notices, menu: menu
         ) { settingsWindow.show() }
@@ -91,7 +94,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.debugPanel = debugPanel
         debugRemote = DebugRemote(
             settings: settings, center: center, settingsWindow: settingsWindow, player: fakePlayer, agents: agents, battery: battery,
-            devices: devices, focus: focus, calendar: calendar, lockScreen: lockScreen
+            devices: devices, focus: focus, calendar: calendar, lockScreen: lockScreen, updates: updates
         )
         menu.extras = [AppMenu.Extra(title: "Debug") { debugPanel.show() }]
         if UserDefaults.standard.bool(forKey: "showDebug") { debugPanel.show() }
@@ -106,6 +109,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         devices.start()
         focus.start()
         calendar.start()
+        updates.start()
         #if DEBUG
         // Not offered to anybody yet: only a copy started with "-lockScreen YES" has it
         if UserDefaults.standard.bool(forKey: "lockScreen") { lockScreen.start() }
@@ -120,6 +124,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         focus?.stop()
         calendar?.stop()
         lockScreen?.stop()
+        updates?.stop()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {

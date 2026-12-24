@@ -213,6 +213,16 @@
         }
       }
     },
+    "Anybody can read the code, change it and share it on the same terms." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код може читати, змінювати й поширювати будь-хто, на тих самих умовах."
+          }
+        }
+      }
+    },
     "Appears next to the one from macOS. Stays away while macOS adjusts the keyboard light by itself, because then it would come up all day long. Looks like the brightness indicator." : {
       "localizations" : {
         "uk" : {
@@ -353,169 +363,6 @@
         }
       }
     },
-    "Live Notch" : {
-      "shouldTranslate" : false
-    },
-    "Live Notch does not understand the file ~/.claude/settings.json and will not touch it. It may have a mistake in it." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch не розуміє файл ~/.claude/settings.json і не чіпатиме його. Можливо, у ньому помилка."
-          }
-        }
-      }
-    },
-    "Live Notch is an independent project, not affiliated with or endorsed by Anthropic or Apple." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch - незалежний проєкт, не пов'язаний з Anthropic чи Apple і не схвалений ними."
-          }
-        }
-      }
-    },
-    "Live Notch learns the name of the project folder, what happens, the name of the tool, the number of the step in Claude's plan and the app the session runs in. Your prompts, commands, files and the answers are dropped at once and go nowhere." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch дізнається назву теки проєкту, що відбувається, назву інструмента, номер кроку в плані Claude та програму, у якій іде сесія. Твої запити, команди, файли й відповіді одразу відкидаються і нікуди не потрапляють."
-          }
-        }
-      }
-    },
-    "Live Notch may control %@." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch може керувати програмою «%@»."
-          }
-        }
-      }
-    },
-    "Live Notch may control other apps, but not take the keys. In System Settings choose Override System Protections for it, Choose Apps is not enough." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch може керувати програмами, але не може забирати клавіші. У Системних параметрах вибери для нього повний обхід засобів безпеки системи, а не «Вибрати програми»."
-          }
-        }
-      }
-    },
-    "Live Notch may not control %@. In System Settings turn it on under Privacy & Security, Automation." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch не може керувати програмою «%@». Увімкни це в Системних параметрах: Приватність і безпека, Автоматизація."
-          }
-        }
-      }
-    },
-    "Live Notch may not see your events yet. macOS calls this full access to calendars." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch ще не бачить твоїх подій. macOS називає це повним доступом до календарів."
-          }
-        }
-      }
-    },
-    "Live Notch needs your permission to control %@." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Щоб керувати програмою «%@», Live Notch потрібен твій дозвіл."
-          }
-        }
-      }
-    },
-    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Override System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. У Системних параметрах додай його до списку «Дозвіл на обхід захисту системи та програм» і вибери повний обхід засобів безпеки системи, а не «Вибрати програми». Після цього macOS показує в рядку меню свою позначку."
-          }
-        }
-      }
-    },
-    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Accessibility." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. Увімкни його в Системних параметрах: Приватність і безпека, Доступність."
-          }
-        }
-      }
-    },
-    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Device Control and Data Access." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. Увімкни його в Системних параметрах: Приватність і безпека, Керування пристроями й доступ до даних."
-          }
-        }
-      }
-    },
-    "Live Notch Settings" : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Налаштування Live Notch"
-          }
-        }
-      }
-    },
-    "Live Notch shows in the island when this Focus turns on or off." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch показує в острівці, коли це зосередження вмикається чи вимикається."
-          }
-        }
-      }
-    },
-    "Live Notch takes the brightness keys, changes the brightness itself and shows only its own indicator. Without this both indicators appear. Works for the built-in display, all others stay with macOS." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch забирає клавіші яскравості, сам змінює яскравість і показує лише свій індикатор. Без цього з'являються обидва. Працює для вбудованого екрана, решта лишаються за macOS."
-          }
-        }
-      }
-    },
-    "Live Notch takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS. So does the mute key while an app uses the microphone, because it may mute the microphone." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS. Клавіша вимкнення звуку теж, поки якась програма користується мікрофоном, бо вона може вимикати мікрофон."
-          }
-        }
-      }
-    },
-    "Live Notch warns at this level and once more at 5%. macOS has its own warning at 10%, and no app can turn it off." : {
-      "localizations" : {
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Live Notch попередить на цьому рівні та ще раз на 5%. macOS має власне попередження на 10%, і жодна програма не може його вимкнути."
-          }
-        }
-      }
-    },
     "Built-in display" : {
       "localizations" : {
         "uk" : {
@@ -616,6 +463,46 @@
         }
       }
     },
+    "Check" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірити"
+          }
+        }
+      }
+    },
+    "Check automatically" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевіряти автоматично"
+          }
+        }
+      }
+    },
+    "Check for Updates..." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірити оновлення..."
+          }
+        }
+      }
+    },
+    "Checking..." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевіряю..."
+          }
+        }
+      }
+    },
     "Choose a mode" : {
       "localizations" : {
         "uk" : {
@@ -672,6 +559,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude Code на цьому Mac не знайдено."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрити"
           }
         }
       }
@@ -786,6 +683,26 @@
         }
       }
     },
+    "Copied" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Копіювати"
+          }
+        }
+      }
+    },
     "Copy link" : {
       "localizations" : {
         "uk" : {
@@ -822,6 +739,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Звичайний"
+          }
+        }
+      }
+    },
+    "Details for a report" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані для повідомлення"
           }
         }
       }
@@ -912,6 +839,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Готово, фонові завдання тривають"
+          }
+        }
+      }
+    },
+    "Download" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантажити"
           }
         }
       }
@@ -1186,6 +1123,16 @@
         }
       }
     },
+    "GitHub did not answer. Check the network and try again." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub не відповів. Перевір мережу і спробуй ще раз."
+          }
+        }
+      }
+    },
     "Gradient" : {
       "localizations" : {
         "uk" : {
@@ -1202,6 +1149,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Дозволити"
+          }
+        }
+      }
+    },
+    "Guide" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посібник"
           }
         }
       }
@@ -1232,6 +1189,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Навушники"
+          }
+        }
+      }
+    },
+    "Help" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Довідка"
           }
         }
       }
@@ -1376,6 +1343,16 @@
         }
       }
     },
+    "It is a native app written in Swift. Its movements behave like real springs, any of them can be caught halfway, and it never takes the keyboard away while you type." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це нативна програма, написана на Swift. Її рухи поводяться як справжні пружини, будь-який можна спіймати на півдорозі, і вона ніколи не забирає клавіатуру, поки ти друкуєш."
+          }
+        }
+      }
+    },
     "Join" : {
       "localizations" : {
         "uk" : {
@@ -1456,6 +1433,16 @@
         }
       }
     },
+    "License" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ліцензія"
+          }
+        }
+      }
+    },
     "Link" : {
       "localizations" : {
         "uk" : {
@@ -1472,6 +1459,199 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Живі активності"
+          }
+        }
+      }
+    },
+    "Live Notch" : {
+      "shouldTranslate" : false
+    },
+    "Live Notch does not understand the file ~/.claude/settings.json and will not touch it. It may have a mistake in it." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch не розуміє файл ~/.claude/settings.json і не чіпатиме його. Можливо, у ньому помилка."
+          }
+        }
+      }
+    },
+    "Live Notch goes online in two cases only: to ask GitHub about a new version, if you let it, and to get a cover from Spotify when it talks to Spotify directly." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch виходить у мережу лише у двох випадках: щоб запитати в GitHub про нову версію, якщо ти дозволиш, і щоб узяти обкладинку зі Spotify, коли звертається до нього напряму."
+          }
+        }
+      }
+    },
+    "Live Notch has not looked for a new version yet." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch ще не шукав нової версії."
+          }
+        }
+      }
+    },
+    "Live Notch is an independent project, not affiliated with or endorsed by Anthropic or Apple." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch - незалежний проєкт, не пов'язаний з Anthropic чи Apple і не схвалений ними."
+          }
+        }
+      }
+    },
+    "Live Notch learns the name of the project folder, what happens, the name of the tool, the number of the step in Claude's plan and the app the session runs in. Your prompts, commands, files and the answers are dropped at once and go nowhere." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch дізнається назву теки проєкту, що відбувається, назву інструмента, номер кроку в плані Claude та програму, у якій іде сесія. Твої запити, команди, файли й відповіді одразу відкидаються і нікуди не потрапляють."
+          }
+        }
+      }
+    },
+    "Live Notch may control %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch може керувати програмою «%@»."
+          }
+        }
+      }
+    },
+    "Live Notch may control other apps, but not take the keys. In System Settings choose Override System Protections for it, Choose Apps is not enough." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch може керувати програмами, але не може забирати клавіші. У Системних параметрах вибери для нього повний обхід засобів безпеки системи, а не «Вибрати програми»."
+          }
+        }
+      }
+    },
+    "Live Notch may not control %@. In System Settings turn it on under Privacy & Security, Automation." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch не може керувати програмою «%@». Увімкни це в Системних параметрах: Приватність і безпека, Автоматизація."
+          }
+        }
+      }
+    },
+    "Live Notch may not see your events yet. macOS calls this full access to calendars." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch ще не бачить твоїх подій. macOS називає це повним доступом до календарів."
+          }
+        }
+      }
+    },
+    "Live Notch needs your permission to control %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб керувати програмою «%@», Live Notch потрібен твій дозвіл."
+          }
+        }
+      }
+    },
+    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings add it to System & App Protection Override and choose Override System Protections, Choose Apps is not enough. After that macOS shows its own mark in the menu bar." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. У Системних параметрах додай його до списку «Дозвіл на обхід захисту системи та програм» і вибери повний обхід засобів безпеки системи, а не «Вибрати програми». Після цього macOS показує в рядку меню свою позначку."
+          }
+        }
+      }
+    },
+    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Accessibility." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. Увімкни його в Системних параметрах: Приватність і безпека, Доступність."
+          }
+        }
+      }
+    },
+    "Live Notch needs your permission to take the keys, until then both indicators appear. In System Settings turn it on under Privacy & Security, Device Control and Data Access." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб забирати клавіші, Live Notch потрібен твій дозвіл, а доти з'являються обидва індикатори. Увімкни його в Системних параметрах: Приватність і безпека, Керування пристроями й доступ до даних."
+          }
+        }
+      }
+    },
+    "Live Notch Settings" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Налаштування Live Notch"
+          }
+        }
+      }
+    },
+    "Live Notch shows in the island when this Focus turns on or off." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch показує в острівці, коли це зосередження вмикається чи вимикається."
+          }
+        }
+      }
+    },
+    "Live Notch takes the brightness keys, changes the brightness itself and shows only its own indicator. Without this both indicators appear. Works for the built-in display, all others stay with macOS." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch забирає клавіші яскравості, сам змінює яскравість і показує лише свій індикатор. Без цього з'являються обидва. Працює для вбудованого екрана, решта лишаються за macOS."
+          }
+        }
+      }
+    },
+    "Live Notch takes the volume keys, changes the volume itself and shows only its own indicator. Without this both indicators appear. Devices without a volume of their own, such as many displays, stay with macOS. So does the mute key while an app uses the microphone, because it may mute the microphone." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch забирає клавіші гучності, сам змінює гучність і показує лише свій індикатор. Без цього з'являються обидва. Пристрої, гучність яких не можна змінити, наприклад багато моніторів, лишаються за macOS. Клавіша вимкнення звуку теж, поки якась програма користується мікрофоном, бо вона може вимикати мікрофон."
+          }
+        }
+      }
+    },
+    "Live Notch turns the black gap at the top of the screen into a small island. It shows the music that plays, the volume and the brightness, the battery, your next event and what your Claude Code sessions are busy with. When there is nothing to say, it stays out of the way." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch перетворює чорний виріз угорі екрана на маленький острівець. Він показує музику, що грає, гучність і яскравість, батарею, найближчу подію та чим зайняті твої сесії Claude Code. А коли сказати нічого, він не заважає."
+          }
+        }
+      }
+    },
+    "Live Notch warns at this level and once more at 5%. macOS has its own warning at 10%, and no app can turn it off." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Notch попередить на цьому рівні та ще раз на 5%. macOS має власне попередження на 10%, і жодна програма не може його вимкнути."
           }
         }
       }
@@ -1906,6 +2086,16 @@
         }
       }
     },
+    "Once a day Live Notch asks GitHub for the number of the newest version. It sends nothing about you or this Mac and never installs anything by itself." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раз на день Live Notch питає в GitHub номер найновішої версії. Він нічого не розповідає про тебе чи цей Mac і нічого не встановлює сам."
+          }
+        }
+      }
+    },
     "One for each subagent, three at most." : {
       "localizations" : {
         "uk" : {
@@ -1952,6 +2142,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Відкрий програму «%@», щоб побачити, чи може Live Notch нею керувати."
+          }
+        }
+      }
+    },
+    "Open source" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкритий код"
           }
         }
       }
@@ -2106,6 +2306,16 @@
         }
       }
     },
+    "Privacy" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приватність"
+          }
+        }
+      }
+    },
     "Project names" : {
       "localizations" : {
         "uk" : {
@@ -2202,6 +2412,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Замінити системний індикатор"
+          }
+        }
+      }
+    },
+    "Report a problem" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повідомити про проблему"
           }
         }
       }
@@ -2466,6 +2686,16 @@
         }
       }
     },
+    "Source code" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код програми"
+          }
+        }
+      }
+    },
     "Speed" : {
       "localizations" : {
         "uk" : {
@@ -2552,6 +2782,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Субагенти"
+          }
+        }
+      }
+    },
+    "Suggest an idea" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запропонувати ідею"
           }
         }
       }
@@ -2756,6 +2996,16 @@
         }
       }
     },
+    "The notch of your MacBook, finally doing something useful." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виріз твого MacBook, від якого нарешті є користь."
+          }
+        }
+      }
+    },
     "The server does not answer" : {
       "localizations" : {
         "uk" : {
@@ -2782,6 +3032,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вичерпано ліміт використання"
+          }
+        }
+      }
+    },
+    "The versions of Live Notch and macOS, the model of this Mac and the size of its displays. No names and no serial numbers." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версії Live Notch і macOS, модель цього Mac і розміри його екранів. Без імен і серійних номерів."
           }
         }
       }
@@ -2936,12 +3196,52 @@
         }
       }
     },
+    "Update available" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Є оновлення"
+          }
+        }
+      }
+    },
+    "Update to %@..." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновити до %@..."
+          }
+        }
+      }
+    },
+    "Updates" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновлення"
+          }
+        }
+      }
+    },
     "Version %@" : {
       "localizations" : {
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версія %@"
+          }
+        }
+      }
+    },
+    "Version %@ is out." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вийшла версія %@."
           }
         }
       }
@@ -3022,6 +3322,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вебпошук"
+          }
+        }
+      }
+    },
+    "What is new" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Що нового"
           }
         }
       }
@@ -3116,6 +3426,16 @@
         }
       }
     },
+    "Work of other people" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Роботи інших людей"
+          }
+        }
+      }
+    },
     "Working" : {
       "localizations" : {
         "uk" : {
@@ -3142,6 +3462,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Працює у Spotify, Safari, Chrome і браузерах на його основі. У браузері Live Notch шукає вкладку за назвою, і macOS запитає тебе про це під час першого натискання. Для інших плеєрів замість неї буде перемішування або повтор."
+          }
+        }
+      }
+    },
+    "You have the latest version. Last checked %@." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У тебе остання версія. Перевірено %@."
+          }
+        }
+      }
+    },
+    "Your music, calendar, devices and sessions never leave this Mac." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Твоя музика, календар, пристрої та сесії ніколи не залишають цей Mac."
           }
         }
       }

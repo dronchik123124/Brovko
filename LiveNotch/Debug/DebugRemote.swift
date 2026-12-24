@@ -17,13 +17,14 @@ final class DebugRemote {
     private let focus: FocusCenter
     private let calendar: CalendarCenter
     private let lockScreen: LockScreenCenter
+    private let updates: UpdateCenter
     private var gadgets: [String: DeviceSighting] = [:]
     private var observer: NSObjectProtocol?
 
     init(
         settings: AppSettings, center: IslandCenter, settingsWindow: SettingsWindow, player: FakePlayer?, agents: AgentCenter,
         battery: BatteryCenter, devices: DeviceCenter, focus: FocusCenter, calendar: CalendarCenter,
-        lockScreen: LockScreenCenter
+        lockScreen: LockScreenCenter, updates: UpdateCenter
     ) {
         self.settings = settings
         self.center = center
@@ -35,6 +36,7 @@ final class DebugRemote {
         self.focus = focus
         self.calendar = calendar
         self.lockScreen = lockScreen
+        self.updates = updates
         let channel = UserDefaults.standard.string(forKey: "debugChannel") ?? "LiveNotch.debug"
         observer = DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name(channel), object: nil, queue: .main
@@ -103,6 +105,9 @@ final class DebugRemote {
         case "focus": agents.model.sessions.first.map(agents.model.focus)
         // Puts the panel of the lock screen above the desktop for so many seconds
         case "rehearse": lockScreen.rehearse(seconds: number ?? 2)
+        // update 1.2.0 makes one up, update none gets no answer, update alone asks GitHub
+        case "update":
+            if word.isEmpty { Task { await updates.check() } } else { updates.pretend(newest: AppVersion(word)) }
         case "ask": center.send(.attentionRequested)
         case "answer": center.send(.attentionResolved)
         default: Log.app.error("Unknown debug command: \(name, privacy: .public)")

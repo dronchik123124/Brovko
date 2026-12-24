@@ -12,10 +12,12 @@ final class AppMenu: NSObject, NSMenuItemValidation {
     var extras: [Extra] = []
 
     private let settings: AppSettings
-    private let openSettings: @MainActor () -> Void
+    private let updates: UpdateCenter
+    private let openSettings: @MainActor (SettingsPage?) -> Void
 
-    init(settings: AppSettings, openSettings: @escaping @MainActor () -> Void) {
+    init(settings: AppSettings, updates: UpdateCenter, openSettings: @escaping @MainActor (SettingsPage?) -> Void) {
         self.settings = settings
+        self.updates = updates
         self.openSettings = openSettings
     }
 
@@ -24,6 +26,8 @@ final class AppMenu: NSObject, NSMenuItemValidation {
         let localizer = settings.localizer
         menu.removeAllItems()
         menu.addItem(item(localizer("Settings..."), #selector(showSettings), key: ","))
+        let update: LocalizedStringResource = updates.newer.map { "Update to \($0.version.description)..." } ?? "Check for Updates..."
+        menu.addItem(item(localizer(update), #selector(showUpdates)))
         menu.addItem(item(localizer(settings.isPaused ? "Resume Live Notch" : "Pause Live Notch"), #selector(togglePause)))
         for (index, extra) in extras.enumerated() {
             let entry = item(extra.title, #selector(runExtra))
@@ -65,7 +69,11 @@ final class AppMenu: NSObject, NSMenuItemValidation {
         return item
     }
 
-    @objc private func showSettings() { openSettings() }
+    @objc private func showSettings() { openSettings(nil) }
+    @objc private func showUpdates() {
+        openSettings(.about)
+        if updates.newer == nil { Task { await updates.check() } }
+    }
     @objc private func togglePause() { settings.isPaused.toggle() }
     @objc private func runExtra(_ sender: NSMenuItem) { extras[sender.tag].run() }
     @objc private func quit() { NSApp.terminate(nil) }

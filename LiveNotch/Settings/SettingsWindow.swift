@@ -10,6 +10,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private let agents: AgentCenter
     private let calendar: CalendarModel
     private let notices: NoticeModel
+    private let updates: UpdateCenter
     private let route = SettingsRoute()
     private var window: NSWindow?
     private var titleUpdate: ObservedUpdate<String>?
@@ -18,7 +19,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
 
     init(
         settings: AppSettings, demo: NotchDemo, keys: MediaKeys, music: MusicPageModels, agents: AgentCenter, calendar: CalendarModel,
-        notices: NoticeModel
+        notices: NoticeModel, updates: UpdateCenter
     ) {
         self.settings = settings
         self.demo = demo
@@ -27,6 +28,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
         self.agents = agents
         self.calendar = calendar
         self.notices = notices
+        self.updates = updates
         super.init()
         remember(NSWorkspace.shared.frontmostApplication)
         appSwitch = NSWorkspace.shared.notificationCenter.addObserver(
@@ -114,6 +116,7 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
                 .environment(music.automation)
                 .environment(agents.model)
                 .environment(agents.connection)
+                .environment(updates)
                 .localized(by: settings.localizer)
         )
         // Otherwise the hidden title bar would be added to the height of the window

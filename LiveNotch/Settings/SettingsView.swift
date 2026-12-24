@@ -8,6 +8,7 @@ final class SettingsRoute {
 }
 
 struct SettingsView: View {
+    @Environment(UpdateCenter.self) private var updates
     let route: SettingsRoute
 
     static let size = CGSize(width: 620, height: 690)
@@ -44,7 +45,7 @@ struct SettingsView: View {
                             .accessibilityAddTraits(.isHeader)
                     }
                     ForEach(section.pages) { item in
-                        SidebarItem(page: item, isChosen: page == item) { route.page = item }
+                        SidebarItem(page: item, isChosen: page == item, hasNews: item == .about && updates.newer != nil) { route.page = item }
                     }
                 }
             }
@@ -100,6 +101,7 @@ struct SettingsView: View {
 private struct SidebarItem: View {
     let page: SettingsPage
     let isChosen: Bool
+    let hasNews: Bool
     let choose: () -> Void
 
     var body: some View {
@@ -113,6 +115,9 @@ private struct SidebarItem: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
                 Spacer(minLength: 0)
+                if hasNews {
+                    Circle().fill(.tint).frame(width: 7, height: 7).accessibilityLabel(localized: "Update available")
+                }
                 if !page.isReady {
                     LText("Soon")
                         .font(.system(size: 9, weight: .semibold))

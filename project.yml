@@ -26,6 +26,9 @@ targets:
         buildPhase: resources
       - path: THIRD_PARTY_NOTICES.md
         buildPhase: resources
+      # The license asks for a copy next to every copy of the program
+      - path: LICENSE
+        buildPhase: resources
       # Each character keeps its own folder, another one can be added without changing the code
       - path: Characters
         type: folder
@@ -66,7 +69,7 @@ targets:
       GENERATE_INFOPLIST_FILE: YES
       INFOPLIST_KEY_LSUIElement: YES
       INFOPLIST_KEY_CFBundleDisplayName: Live Notch
-      INFOPLIST_KEY_NSHumanReadableCopyright: Copyright (c) 2026 dronchik
+      INFOPLIST_KEY_NSHumanReadableCopyright: Copyright © 2026 dronchik
       LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/../Frameworks
       # The parts inside are signed before they are copied, so there is nothing left to strip
       COPY_PHASE_STRIP: NO
