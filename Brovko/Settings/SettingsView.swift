@@ -66,8 +66,14 @@ struct SettingsView: View {
                 case .motion: MotionPage()
                 case .display: DisplayPage()
                 case .sound: SoundPage()
+                case .nowPlaying: NowPlayingPage()
+                case .agentSessions: AgentSessionsPage()
+                case .battery: BatteryPage()
+                case .connectivity: ConnectivityPage()
+                case .focus: FocusPage()
+                case .calendar: CalendarPage()
                 case .about: AboutPage()
-                default: EmptyView()
+                case .lockScreen: EmptyView()
                 }
             }
             .padding(.horizontal, 17)

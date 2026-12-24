@@ -79,6 +79,21 @@ struct GeneralPage: View {
                 note: "Opens the card when the pointer rests on the notch, without a click.",
                 isOn: $settings.preferences.expandOnHover
             )
+            RowDivider()
+            SettingsRow(
+                "Idle activity",
+                note: "What the card shows when nothing goes on, and its last page when something does. Duo puts music and the calendar side by side. With nothing to show you see the date and the time."
+            ) {
+                OptionPicker("Idle activity", selection: $settings.preferences.idle) { idle in
+                    switch idle {
+                    case .mostRecent: "Most recent"
+                    case .nothing: "None"
+                    case .playing: "Now Playing"
+                    case .calendar: "Calendar"
+                    case .duo: "Duo"
+                    }
+                }
+            }
         }
 
         SettingsCard("Gestures") {
@@ -89,21 +104,20 @@ struct GeneralPage: View {
             )
             RowDivider()
             ToggleRow("Swipe to toggle open", isOn: $settings.preferences.swipeToToggle)
-            // Only the debug build has activities so far, elsewhere these would do nothing
-            #if DEBUG
             RowDivider()
             ToggleRow(
                 "Swipe to cycle activity",
-                note: "When the card is open and there is more than one activity, swipe down for the next one.",
+                note: "When the open card has more than one page, swipe down for the next one. The dots at its edge do the same.",
                 isOn: $settings.preferences.swipeToCycle
             )
             RowDivider()
             ToggleRow(
                 "Swipe to dismiss activity",
-                note: "Swipe up on the closed island to tuck an activity away until something new happens in it.",
+                note: "Swipe up on the closed island to tuck an activity away until something new happens in it. When there is no music, swipe left to tuck everything away and right to bring it back.",
                 isOn: $settings.preferences.swipeToDismiss
             )
-            #endif
+            RowDivider()
+            ToggleRow("Swipe to skip media", isOn: $settings.preferences.swipeToSkip)
         }
 
         SettingsCard("Tuning") {
@@ -122,7 +136,6 @@ struct GeneralPage: View {
                 step: 1,
                 text: "\(Int(settings.preferences.tuning.height)) pt"
             )
-            #if DEBUG
             RowDivider()
             SliderRow(
                 "Activity width on each side",
@@ -132,7 +145,6 @@ struct GeneralPage: View {
                 dots: 4,
                 text: "\(Int(settings.preferences.maximumWing)) pt"
             )
-            #endif
         }
     }
 

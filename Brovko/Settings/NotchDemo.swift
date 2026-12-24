@@ -7,9 +7,14 @@ import Observation
 final class NotchDemo {
     @ObservationIgnored let play: @MainActor (MotionKind) -> Void
     @ObservationIgnored let show: @MainActor (HUD, Double) -> Void
+    @ObservationIgnored let tell: @MainActor (AlertKind) -> Void
 
-    init(play: @escaping @MainActor (MotionKind) -> Void, show: @escaping @MainActor (HUD, Double) -> Void) {
+    init(
+        play: @escaping @MainActor (MotionKind) -> Void, show: @escaping @MainActor (HUD, Double) -> Void,
+        tell: @escaping @MainActor (AlertKind) -> Void
+    ) {
         self.play = play
         self.show = show
+        self.tell = tell
     }
 }

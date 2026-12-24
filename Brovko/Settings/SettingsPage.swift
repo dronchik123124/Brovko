@@ -30,12 +30,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var isReady: Bool {
-        switch self {
-        case .general, .motion, .display, .sound, .about: true
-        default: false
-        }
-    }
+    var isReady: Bool { self != .lockScreen }
 
     var title: LocalizedStringResource {
         switch self {

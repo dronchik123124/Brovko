@@ -7,31 +7,47 @@ struct CompactContent: View {
 
     var body: some View {
         Group {
-            #if DEBUG
-            if let kind = content.compact { SampleCompact(kind: kind) }
-            #endif
+            switch content.compact {
+            case .nowPlaying: MusicCompact()
+            case .agentSessions: AgentCompact()
+            case .calendar: CalendarCompact()
+            case nil: EmptyView()
+            }
+        }
+        .transition(.opacity)
+        .animation(.easeInOut(duration: Motion.fade), value: content.compact)
+        .foregroundStyle(.white)
+        .environment(\.colorScheme, .dark)
+    }
+}
+
+/// What a peek says under the closed island.
+struct LineContent: View {
+    @Environment(IslandContent.self) private var content
+
+    var body: some View {
+        Group {
+            switch content.line {
+            case .nowPlaying: MusicLine()
+            case .agentSessions: AgentLine()
+            case .calendar, nil: EmptyView()
+            }
         }
         .foregroundStyle(.white)
         .environment(\.colorScheme, .dark)
     }
 }
 
-struct NoticeContent: View {
-    let overlay: Overlay?
+struct PageContent: View {
+    let page: CardPage
 
     var body: some View {
-        #if DEBUG
-        SampleNotice(overlay: overlay)
-        #endif
-    }
-}
-
-struct ActivityCard: View {
-    let kind: ActivityKind
-
-    var body: some View {
-        #if DEBUG
-        SampleCard(kind: kind)
-        #endif
+        switch page {
+        case .clock: ClockCard()
+        case .activity(.nowPlaying): MusicCard()
+        case .activity(.agentSessions): AgentCard()
+        case .activity(.calendar): CalendarCard()
+        case .duo: DuoCard()
+        }
     }
 }

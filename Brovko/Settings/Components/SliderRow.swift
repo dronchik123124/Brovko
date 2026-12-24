@@ -3,6 +3,7 @@ import SwiftUI
 /// A slider with its value in a capsule and dots for the main steps.
 struct SliderRow: View {
     private let title: LocalizedStringResource
+    private let note: LocalizedStringResource?
     @Binding private var value: Double
     private let range: ClosedRange<Double>
     private let step: Double
@@ -12,6 +13,7 @@ struct SliderRow: View {
 
     init(
         _ title: LocalizedStringResource,
+        note: LocalizedStringResource? = nil,
         value: Binding<Double>,
         in range: ClosedRange<Double>,
         step: Double,
@@ -20,6 +22,7 @@ struct SliderRow: View {
         changed: @escaping () -> Void = {}
     ) {
         self.title = title
+        self.note = note
         _value = value
         self.range = range
         self.step = step
@@ -30,8 +33,9 @@ struct SliderRow: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            HStack {
+            HStack(spacing: 6) {
                 LText(title)
+                if let note { InfoButton(note) }
                 Spacer()
                 LText(text)
                     .monospacedDigit()

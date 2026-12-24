@@ -8,12 +8,14 @@ import SwiftUI
 final class DebugPanel {
     private let center: IslandCenter
     private let keys: MediaKeys
+    private let demo: NotchDemo
     private let journal = KeyJournal()
     private var window: NSWindow?
 
-    init(center: IslandCenter, keys: MediaKeys) {
+    init(center: IslandCenter, keys: MediaKeys, demo: NotchDemo) {
         self.center = center
         self.keys = keys
+        self.demo = demo
         keys.seen = { [journal] sighting in DispatchQueue.main.async { journal.add(sighting) } }
     }
 
@@ -34,7 +36,7 @@ final class DebugPanel {
         window.isReleasedWhenClosed = false
         window.level = .floating
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        window.contentView = NSHostingView(rootView: DebugView(center: center, keys: keys, journal: journal))
+        window.contentView = NSHostingView(rootView: DebugView(center: center, keys: keys, demo: demo, journal: journal))
         window.center()
         return window
     }
@@ -43,6 +45,7 @@ final class DebugPanel {
 private struct DebugView: View {
     let center: IslandCenter
     let keys: MediaKeys
+    let demo: NotchDemo
     let journal: KeyJournal
     @Bindable private var clock = IslandClock.shared
     @State private var level = 0.5
@@ -68,7 +71,14 @@ private struct DebugView: View {
                     row(kind.rawValue, [("Start", .activityStarted(kind)), ("Change", .activityChanged(kind)), ("End", .activityEnded(kind))])
                 }
                 row("Permission", [("Ask", .attentionRequested), ("Answer", .attentionResolved)])
-                row("Short", [("Peek", .overlay(.peek(.nowPlaying), seconds: 3)), ("Notice", .overlay(.alert(.device), seconds: 3))])
+                row("Short", [("Peek", .overlay(.peek(.nowPlaying), seconds: 3))])
+                HStack {
+                    Text(verbatim: "Notice")
+                    Spacer()
+                    button("Battery") { demo.tell(.battery) }
+                    button("Device") { demo.tell(.device) }
+                    button("Focus") { demo.tell(.focus) }
+                }
             }
             Section {
                 ForEach(HUD.Kind.allCases, id: \.self) { kind in

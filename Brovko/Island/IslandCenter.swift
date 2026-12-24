@@ -7,22 +7,42 @@ import Observation
 @Observable
 final class IslandCenter {
     private(set) var islands: [IslandController] = []
+    /// Whether somebody in front of the Mac could see an island now.
+    @ObservationIgnored private(set) var isInSight = true {
+        didSet { if isInSight != oldValue { sightChanged(isInSight) } }
+    }
+    @ObservationIgnored var sightChanged: @MainActor (Bool) -> Void = { _ in }
+    /// Where the player can go from here. A swipe that leads nowhere should not move the island.
+    @ObservationIgnored var skips: Set<IslandEffect.Skip> = [] {
+        didSet { if skips != oldValue { arrange() } }
+    }
 
     @ObservationIgnored private let settings: AppSettings
+    @ObservationIgnored private let music: MusicModel
+    @ObservationIgnored private let agents: AgentModel
+    @ObservationIgnored private let calendar: CalendarModel
+    @ObservationIgnored private let notices: NoticeModel
     @ObservationIgnored private let menu: AppMenu
     @ObservationIgnored private let openSettings: @MainActor () -> Void
     @ObservationIgnored private let spaces = SpaceProbe()
+    @ObservationIgnored private let space = IslandSpace()
 
+    @ObservationIgnored private var missionControl: MissionControlWatcher?
+    @ObservationIgnored private var sight: SightWatcher?
     @ObservationIgnored private var screens: ScreenWatcher?
     @ObservationIgnored private var update: ObservedUpdate<Wanted>?
     @ObservationIgnored private var pointerScreen: EventMonitor?
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     @ObservationIgnored private var placed: [Place] = []
+    /// What the next island begins with. While there is none, for example between the display that has gone
+    /// and the one that takes its place, this one hears what happens instead.
+    @ObservationIgnored private var memory = IslandState()
 
     /// A window with other values here has to be made again.
     private struct Place: Equatable {
         var display: CGDirectDisplayID
-        var hidesInMissionControl: Bool
+        /// Only without a Space of our own. In it the island hides by itself.
+        var isTransient: Bool
     }
 
     private struct Wanted {
@@ -30,8 +50,15 @@ final class IslandCenter {
         var isPaused: Bool
     }
 
-    init(settings: AppSettings, menu: AppMenu, openSettings: @escaping @MainActor () -> Void) {
+    init(
+        settings: AppSettings, music: MusicModel, agents: AgentModel, calendar: CalendarModel, notices: NoticeModel, menu: AppMenu,
+        openSettings: @escaping @MainActor () -> Void
+    ) {
         self.settings = settings
+        self.music = music
+        self.agents = agents
+        self.calendar = calendar
+        self.notices = notices
         self.menu = menu
         self.openSettings = openSettings
     }
@@ -43,8 +70,13 @@ final class IslandCenter {
         )
         pointerScreen = EventMonitor(.mouseMoved) { [unowned self] _ in followPointer() }
         let workspace = NSWorkspace.shared.notificationCenter
-        listen(workspace, NSWorkspace.activeSpaceDidChangeNotification) { [unowned self] in noticeFullscreen() }
+        listen(workspace, NSWorkspace.activeSpaceDidChangeNotification) { [unowned self] in conceal() }
         listen(workspace, NSWorkspace.accessibilityDisplayOptionsDidChangeNotification) { [unowned self] in arrange() }
+        space?.passingChanged = { [unowned self] in conceal() }
+        sight = SightWatcher { [unowned self] sight in
+            if sight.isClear { space?.renew() }
+            look()
+        }
         update = ObservedUpdate { [settings] in
             Wanted(preferences: settings.preferences, isPaused: settings.isPaused)
         } apply: { [unowned self] wanted in
@@ -53,6 +85,7 @@ final class IslandCenter {
     }
 
     func send(_ event: IslandEvent) {
+        if islands.isEmpty { _ = memory.handle(event, rules: settings.preferences.rules) }
         for island in islands { island.model.send(event) }
     }
 
@@ -81,10 +114,12 @@ final class IslandCenter {
     private func arrange(_ wanted: Wanted) {
         let preferences = wanted.preferences
         let chosen = NSScreen.chosen(by: preferences.display)
-        let places = chosen.map { Place(display: $0.displayID, hidesInMissionControl: preferences.hideInMissionControl) }
+        let places = chosen.map { Place(display: $0.displayID, isTransient: space == nil && preferences.hideInMissionControl) }
+        var rules = preferences.rules
+        rules.skips = skips
         let style = IslandStyle(
             motion: Motion(preferences.motion, reduceMotion: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion),
-            rules: preferences.rules,
+            rules: rules,
             maximumWing: preferences.maximumWing,
             hasOutline: preferences.contrastOutline,
             hasHaptics: preferences.hapticFeedback,
@@ -93,6 +128,8 @@ final class IslandCenter {
             indicators: Dictionary(uniqueKeysWithValues: HUD.Kind.allCases.map { ($0, preferences.indicator($0).look) })
         )
 
+        watchMissionControl(space != nil && preferences.hideInMissionControl)
+        remember()
         var old = Array(zip(placed, islands))
         islands = zip(chosen, places).map { screen, place in
             let geometry = NotchGeometry(
@@ -104,12 +141,13 @@ final class IslandCenter {
                 return island
             }
             // Starts hidden when it has to be, instead of showing up for a moment first
-            var state = IslandState()
+            var state = IslandState(after: memory)
             _ = state.handle(.paused(wanted.isPaused), rules: style.rules)
-            _ = state.handle(.concealed(isConcealed(on: place.display)), rules: style.rules)
+            _ = state.handle(concealment(on: place.display), rules: style.rules)
             return IslandController(
-                state: state, geometry: geometry, style: style, hidesInMissionControl: place.hidesInMissionControl,
-                localizer: settings.localizer, menu: menu, openSettings: openSettings
+                state: state, geometry: geometry, style: style, space: space, isTransient: place.isTransient,
+                localizer: settings.localizer, music: music, agents: agents, calendar: calendar, notices: notices, menu: menu,
+                openSettings: openSettings
             )
         }
         placed = places
@@ -118,10 +156,15 @@ final class IslandCenter {
         for island in islands where island.model.state.isPaused != wanted.isPaused {
             island.model.send(.paused(wanted.isPaused))
         }
-        noticeFullscreen()
+        conceal()
+    }
+
+    private func remember() {
+        if let island = islands.first { memory = island.model.state }
     }
 
     private func removeVanished() {
+        remember()
         let present = Set(NSScreen.screens.map(\.displayID))
         for (place, island) in zip(placed, islands) where !present.contains(place.display) { island.close() }
         let kept = zip(placed, islands).filter { present.contains($0.0.display) }
@@ -129,15 +172,34 @@ final class IslandCenter {
         islands = kept.map(\.1)
     }
 
-    private func noticeFullscreen() {
-        for (place, island) in zip(placed, islands) {
-            let isConcealed = isConcealed(on: place.display)
-            if island.model.state.isConcealed != isConcealed { island.model.send(.concealed(isConcealed)) }
+    private func watchMissionControl(_ isOn: Bool) {
+        space?.hidesInMissionControl = isOn
+        if isOn != (missionControl != nil) {
+            missionControl?.stop()
+            missionControl = isOn ? MissionControlWatcher { [unowned self] in conceal() } : nil
         }
+        missionControl?.place()
     }
 
-    private func isConcealed(on display: CGDirectDisplayID) -> Bool {
-        settings.preferences.hideInFullscreen && spaces?.isFullscreen(display: display) == true
+    private func conceal() {
+        // While Mission Control opens over a fullscreen window, macOS does not show anything new that is drawn
+        // in the other windows. The island could only leave in one leap after that, so its window fades away.
+        let isFrozen = space?.isOutranked == true || (missionControl?.isOpen == true && space?.isPassed == true)
+        for (place, island) in zip(placed, islands) {
+            island.model.send(concealment(on: place.display))
+            island.fade(isFrozen)
+        }
+        look()
+    }
+
+    private func look() {
+        let isCovered = islands.allSatisfy { $0.model.state.isConcealed || $0.model.state.isPaused }
+        isInSight = !isCovered && sight?.sight.isClear != false
+    }
+
+    private func concealment(on display: CGDirectDisplayID) -> IslandEvent {
+        let isFullscreen = settings.preferences.hideInFullscreen && spaces?.isFullscreen(display: display) == true
+        return .concealed(isFullscreen || missionControl?.isOpen == true, briefly: !isFullscreen)
     }
 
     private func followPointer() {
@@ -150,4 +212,18 @@ final class IslandCenter {
             MainActor.assumeIsolated { handle() }
         })
     }
+
+    #if DEBUG
+    /// Makes every island anew, the way another screen does.
+    func renew() {
+        remember()
+        for island in islands { island.close() }
+        islands = []
+        placed = []
+        arrange()
+    }
+
+    /// What happens after an unlock.
+    func renewSpace() { space?.renew() }
+    #endif
 }

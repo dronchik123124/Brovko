@@ -6,16 +6,27 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     private let settings: AppSettings
     private let demo: NotchDemo
     private let keys: MediaKeys
+    private let music: MusicPageModels
+    private let agents: AgentCenter
+    private let calendar: CalendarModel
+    private let notices: NoticeModel
     private let route = SettingsRoute()
     private var window: NSWindow?
     private var titleUpdate: ObservedUpdate<String>?
     private var otherApp: NSRunningApplication?
     private var appSwitch: NSObjectProtocol?
 
-    init(settings: AppSettings, demo: NotchDemo, keys: MediaKeys) {
+    init(
+        settings: AppSettings, demo: NotchDemo, keys: MediaKeys, music: MusicPageModels, agents: AgentCenter, calendar: CalendarModel,
+        notices: NoticeModel
+    ) {
         self.settings = settings
         self.demo = demo
         self.keys = keys
+        self.music = music
+        self.agents = agents
+        self.calendar = calendar
+        self.notices = notices
         super.init()
         remember(NSWorkspace.shared.frontmostApplication)
         appSwitch = NSWorkspace.shared.notificationCenter.addObserver(
@@ -38,6 +49,15 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     /// The same without taking the keyboard away from anyone, so that a script can photograph a page.
     func reveal(_ page: SettingsPage?) { open(page).orderFrontRegardless() }
     func close() { window?.close() }
+
+    func scrollToEnd() {
+        guard let content = window?.contentView, let page = Self.scrollViews(in: content).max(by: { $0.frame.width < $1.frame.width }) else { return }
+        page.documentView?.scroll(NSPoint(x: 0, y: page.documentView?.isFlipped == true ? CGFloat.greatestFiniteMagnitude : 0))
+    }
+
+    private static func scrollViews(in view: NSView) -> [NSScrollView] {
+        view.subviews.flatMap { ($0 as? NSScrollView).map { [$0] } ?? scrollViews(in: $0) }
+    }
     #endif
 
     private func open(_ page: SettingsPage?) -> NSWindow {
@@ -48,7 +68,10 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
     }
 
     // A background app stays active after its last window goes away, and then the keyboard belongs to nobody
-    func windowWillClose(_ notification: Notification) { returnToOtherApp() }
+    func windowWillClose(_ notification: Notification) {
+        agents.preview(nil)
+        returnToOtherApp()
+    }
     func windowDidMiniaturize(_ notification: Notification) { returnToOtherApp() }
 
     private func returnToOtherApp() {
@@ -83,7 +106,14 @@ final class SettingsWindow: NSObject, NSWindowDelegate {
             rootView: SettingsView(route: route)
                 .environment(settings)
                 .environment(demo)
+                .environment(calendar)
+                .environment(notices)
                 .environment(keys)
+                .environment(music.music)
+                .environment(music.hub)
+                .environment(music.automation)
+                .environment(agents.model)
+                .environment(agents.connection)
                 .localized(by: settings.localizer)
         )
         // Otherwise the hidden title bar would be added to the height of the window

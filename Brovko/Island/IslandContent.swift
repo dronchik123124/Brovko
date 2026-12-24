@@ -9,28 +9,46 @@ import Observation
 final class IslandContent {
     private(set) var compact: ActivityKind?
     private(set) var overlay: Overlay?
-    /// The indicator under the open card.
-    private(set) var row: HUD?
-    private(set) var isCardShown = false
-    private(set) var cardActivity: ActivityKind?
+    /// The indicator or the notice under the open card.
+    private(set) var row: Overlay?
+    /// Whose news a peek writes under the compact content.
+    private(set) var line: ActivityKind?
+    private(set) var page: CardPage?
+    private(set) var cardSize = CGSize.zero
+    /// Everything the open card can turn to.
+    private(set) var pages: [CardPage] = []
+    /// A session waits for an answer.
+    private(set) var isAwaited = false
     private(set) var camera = CGSize.zero
     private(set) var level = 0.0
     private(set) var stretch = 0.0
     var looks: [HUD.Kind: IndicatorLook] = [:]
 
+    /// Something in the card is being dragged, and the pointer may leave the card with it.
+    @ObservationIgnored var isHeld = false {
+        didSet { if isHeld != oldValue { heldChanged() } }
+    }
+
+    @ObservationIgnored var heldChanged: () -> Void = {}
     @ObservationIgnored var clicked: () -> Void = {}
+    @ObservationIgnored var turn: (CardPage) -> Void = { _ in }
+    @ObservationIgnored var close: () -> Void = {}
     @ObservationIgnored var openSettings: () -> Void = {}
 
-    func show(_ state: IslandState, in layout: IslandLayout) {
+    func show(_ state: IslandState, in layout: IslandLayout, rules: IslandRules) {
         if camera != layout.camera { camera = layout.camera }
+        if layout.line != nil, case .peek(let kind) = state.overlay { line = kind }
         switch layout.content {
         case .none: break
-        case .compact: compact = state.visibleActivity
+        case .compact: compact = state.compactActivity
         case .overlay: overlay = state.overlay
         case .card:
-            isCardShown = true
-            cardActivity = if case .activity(let kind) = state.cardPage { kind } else { nil }
-            if case .hud(let hud) = state.overlay { row = hud }
+            if cardSize != layout.contentFrame.size { cardSize = layout.contentFrame.size }
+            if page != state.cardPage { page = state.cardPage }
+            let all = state.cardPages(rules)
+            if pages != all { pages = all }
+            if isAwaited != (state.attention != .none) { isAwaited.toggle() }
+            if layout.row != nil { row = state.overlay }
         }
     }
 
@@ -48,9 +66,7 @@ final class IslandContent {
         if layout.content != .compact, compact != nil { compact = nil }
         if layout.content != .overlay, overlay != nil { overlay = nil }
         if layout.row == nil, row != nil { row = nil }
-        if layout.content != .card, isCardShown {
-            isCardShown = false
-            cardActivity = nil
-        }
+        if layout.line == nil, line != nil { line = nil }
+        if layout.content != .card, page != nil { page = nil }
     }
 }

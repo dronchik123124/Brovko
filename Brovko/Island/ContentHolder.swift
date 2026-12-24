@@ -64,7 +64,7 @@ final class ContentHolder: NSView {
     }
 }
 
-/// The panel is almost never the key window, and without this the first click would only be swallowed.
-private final class FirstMouseHost<Content: View>: NSHostingView<Content> {
+/// Our panels are almost never the key window, and without this the first click would only be swallowed.
+final class FirstMouseHost<Content: View>: NSHostingView<Content> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 }

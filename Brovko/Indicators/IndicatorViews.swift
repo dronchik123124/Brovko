@@ -30,24 +30,23 @@ struct IndicatorWings: View {
 
 /// The same under an open card, where there is room for a long bar.
 struct IndicatorRow: View {
+    let hud: HUD
     @Environment(IslandContent.self) private var content
 
     var body: some View {
-        if let hud = content.row {
-            HStack(spacing: 10) {
-                IndicatorPicture(hud: hud)
-                IndicatorBar(level: content.level, look: content.look(of: hud)).frame(height: 6)
-                if content.look(of: hud).showsPercent {
-                    IndicatorPercent(hud: hud).frame(width: 34, alignment: .trailing)
-                }
+        HStack(spacing: 10) {
+            IndicatorPicture(hud: hud)
+            IndicatorBar(level: content.level, look: content.look(of: hud)).frame(height: 6)
+            if content.look(of: hud).showsPercent {
+                IndicatorPercent(hud: hud).frame(width: 34, alignment: .trailing)
             }
-            .padding(.horizontal, 26)
-            .padding(.bottom, 10)
-            .frame(maxHeight: .infinity)
-            .foregroundStyle(.white)
-            .environment(\.colorScheme, .dark)
-            .indicatorAccessibility(hud)
         }
+        .padding(.horizontal, 26)
+        .padding(.bottom, 10)
+        .frame(maxHeight: .infinity)
+        .foregroundStyle(.white)
+        .environment(\.colorScheme, .dark)
+        .indicatorAccessibility(hud)
     }
 }
 
@@ -84,7 +83,7 @@ struct IndicatorBar: View {
                 .fill(.white.opacity(0.22))
                 .overlay(alignment: .leading) {
                     Rectangle()
-                        .fill(paint)
+                        .fill(look.paint)
                         .frame(width: space.size.width)
                         .mask(alignment: .leading) {
                             Capsule().frame(width: space.size.width * min(max(level, 0), 1))
@@ -93,15 +92,15 @@ struct IndicatorBar: View {
                 .clipShape(Capsule())
         }
     }
+}
 
-    private var paint: AnyShapeStyle {
-        switch look.style {
+extension IndicatorLook {
+    var paint: AnyShapeStyle {
+        switch style {
         case .monochrome: AnyShapeStyle(.white)
-        case .colored: AnyShapeStyle(Color(look.colors.single))
+        case .colored: AnyShapeStyle(Color(colors.single))
         case .gradient:
-            AnyShapeStyle(LinearGradient(
-                colors: [Color(look.colors.start), Color(look.colors.end)], startPoint: .leading, endPoint: .trailing
-            ))
+            AnyShapeStyle(LinearGradient(colors: [Color(colors.start), Color(colors.end)], startPoint: .leading, endPoint: .trailing))
         }
     }
 }

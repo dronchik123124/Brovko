@@ -3,27 +3,84 @@ import SwiftUI
 
 struct CardContent: View {
     @Environment(IslandContent.self) private var content
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        if content.isCardShown {
-            Group {
-                if let activity = content.cardActivity {
-                    ActivityCard(kind: activity)
-                } else {
-                    IdleCard()
-                }
+        if let page = content.page {
+            let size = content.cardSize
+            ZStack(alignment: .top) {
+                PageContent(page: page)
+                    .frame(width: size.width, height: size.height)
+                    .id(page)
+                    .transition(turning)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(width: size.width, height: size.height, alignment: .top)
             .contentShape(Rectangle())
             .onTapGesture { content.clicked() }
+            .overlay(alignment: .trailing) {
+                // The clock is no page of its own, so from there even a single one needs its dot
+                if content.pages.contains(where: { $0 != page }) { PageDots(pages: content.pages, page: page) }
+            }
+            .animation(.easeInOut(duration: Motion.fade), value: page)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .foregroundStyle(.white)
             .environment(\.colorScheme, .dark)
         }
     }
+
+    /// The pages go down like the fingers that turn them.
+    private var turning: AnyTransition {
+        let distance: CGFloat = reduceMotion ? 0 : 16
+        return .asymmetric(
+            insertion: .offset(y: -distance).combined(with: .opacity),
+            // Leaves faster than the next one comes, or two texts lie on top of each other
+            removal: .offset(y: distance).combined(with: .opacity).animation(.easeOut(duration: Motion.fade / 2))
+        )
+    }
 }
 
-/// What the card shows when nothing is going on.
-struct IdleCard: View {
+/// One dot for each page along the edge of the card. A click is the way for a mouse that cannot swipe.
+private struct PageDots: View {
+    @Environment(IslandContent.self) private var content
+    let pages: [CardPage]
+    let page: CardPage
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(pages, id: \.self) { item in
+                let isShown = item == page
+                // The open card stays where it is, so the question calls from its dot
+                let isCalling = content.isAwaited && item == .activity(.agentSessions)
+                Button { content.turn(item) } label: {
+                    Capsule()
+                        .fill(isCalling ? .orange : .white.opacity(isShown ? 0.9 : 0.3))
+                        .frame(width: 5, height: isShown ? 12 : 5)
+                        .frame(width: 18, height: isShown ? 20 : 16)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(localized: item.title)
+                .accessibilityAddTraits(isShown ? .isSelected : [])
+            }
+        }
+        .animation(.easeInOut(duration: Motion.fade), value: page)
+    }
+}
+
+private extension CardPage {
+    var title: LocalizedStringResource {
+        switch self {
+        case .clock: "Date and time"
+        case .activity(.nowPlaying): "Now Playing"
+        case .activity(.agentSessions): "Agent Sessions"
+        case .activity(.calendar): "Calendar"
+        case .duo: "Duo"
+        }
+    }
+}
+
+/// What the card shows when there is nothing else.
+struct ClockCard: View {
     @Environment(IslandContent.self) private var content
     @Environment(\.locale) private var locale
 
