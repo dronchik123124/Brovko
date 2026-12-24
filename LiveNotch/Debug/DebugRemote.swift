@@ -105,6 +105,10 @@ final class DebugRemote {
         case "focus": agents.model.sessions.first.map(agents.model.focus)
         // Puts the panel of the lock screen above the desktop for so many seconds
         case "rehearse": lockScreen.rehearse(seconds: number ?? 2)
+        // tap window 300 420, tap sheet 40 20, tap popover 80 200
+        case "tap":
+            let numbers = words.dropFirst(2).compactMap(Double.init)
+            if numbers.count == 2 { DebugMouse.click(word, at: CGPoint(x: numbers[0], y: numbers[1])) }
         // update 1.2.0 makes one up, update none gets no answer, update alone asks GitHub
         case "update":
             if word.isEmpty { Task { await updates.check() } } else { updates.pretend(newest: AppVersion(word)) }
