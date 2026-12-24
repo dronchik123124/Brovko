@@ -16,6 +16,9 @@ public struct DemoScript: Sendable {
     public var toggle: DemoToggle?
     public var rules = IslandRules()
 
+    /// For a stage that is told what to do as it goes.
+    public static let nothing = DemoScript(rest: 0, [])
+
     init(
         _ opening: [DemoAction] = [], toggle: DemoToggle? = nil, rules: IslandRules = IslandRules(), rest: Double,
         _ steps: [(pause: Double, action: DemoAction)]

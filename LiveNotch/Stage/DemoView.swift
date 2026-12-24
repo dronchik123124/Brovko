@@ -22,6 +22,7 @@ struct DemoView: View {
         }
         .onDisappear {
             player?.stop()
+            player?.island.stop()
             player = nil
         }
     }

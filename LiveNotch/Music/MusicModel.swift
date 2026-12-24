@@ -38,6 +38,8 @@ final class MusicModel {
     @ObservationIgnored var wave: (any WaveSource)?
     @ObservationIgnored var hearAgain: () -> Void = {}
     @ObservationIgnored let outputs = OutputList()
+    /// The made-up player of a demonstration must not move the real sound somewhere else.
+    @ObservationIgnored var canChooseOutput = true
 
     private static let answerDuration = 1.6
     @ObservationIgnored private var answerEnd: Task<Void, Never>?

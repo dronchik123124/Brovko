@@ -4,16 +4,23 @@ import SwiftUI
 /// Shows the island of the stage with the middle of its top edge in the middle of the view.
 struct StageIslandView: NSViewRepresentable {
     let island: StageIsland
-    let scale: CGFloat
+    var scale: CGFloat = 1
+    /// Whether the island answers to the person. Otherwise it is only a picture, and the drawn pointer is the one that clicks.
+    var isLive = false
 
     func makeNSView(context: Context) -> StageIslandHost { StageIslandHost(island: island.view, scale: scale) }
-    func updateNSView(_ host: StageIslandHost, context: Context) { host.scale = scale }
+
+    func updateNSView(_ host: StageIslandHost, context: Context) {
+        host.scale = scale
+        host.isLive = isLive
+    }
 }
 
 final class StageIslandHost: NSView {
     var scale: CGFloat {
         didSet { if scale != oldValue { needsLayout = true } }
     }
+    var isLive = false
     private let island: IslandView
 
     init(island: IslandView, scale: CGFloat) {
@@ -38,6 +45,8 @@ final class StageIslandHost: NSView {
         layer?.sublayerTransform = CATransform3DScale(shift, scale, scale, 1)
     }
 
-    /// Only a picture here: the drawn pointer is the one that clicks.
-    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        guard isLive, let view = super.hitTest(point), view !== self else { return nil }
+        return view
+    }
 }

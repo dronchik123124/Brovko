@@ -21,6 +21,7 @@ final class StagePlayer {
 
     let island: StageIsland
     let script: DemoScript
+    @ObservationIgnored var felt: (IslandEffect.Haptic) -> Void = { _ in }
 
     private(set) var place = DemoAction.Place.away
     private(set) var isPressed = false
@@ -47,32 +48,51 @@ final class StagePlayer {
             if case .turn(let isOn) = action { turn(isOn) }
             for cue in action.cues { island.send(cue.event) }
         }
-        island.settle()
+        if !script.opening.isEmpty { island.settle() }
         island.asked = { [weak self] effect in
             guard let self else { return }
-            if case .haptic = effect { taps += 1 }
+            if case .haptic(let haptic) = effect {
+                taps += 1
+                felt(haptic)
+            }
             if let answer = DemoAction(answering: effect) { begin(answer) }
         }
     }
 
     func play() {
-        // It goes on for ever, so it must not be what keeps the player alive
-        tasks[0] = Task { [weak self, script, playsOnce] in
+        // It goes on for ever, so between the rounds nothing here may keep the player alive
+        tasks[0] = Task { [weak self, playsOnce] in
             repeat {
-                for step in script.steps {
-                    try await IslandClock.shared.wait(step.pause)
-                    guard let self else { return }
-                    begin(step.action)
-                }
-                try await IslandClock.shared.wait(script.rest)
+                guard let self else { return }
+                try await perform(script)
             } while !playsOnce
         }
     }
 
+    /// Once from the beginning to the end.
+    func perform(_ script: DemoScript) async throws {
+        for step in script.steps {
+            try await IslandClock.shared.wait(step.pause)
+            begin(step.action)
+        }
+        try await IslandClock.shared.wait(script.rest)
+    }
+
+    /// Everything that was about to happen will not.
     func stop() {
         for task in tasks.values { task.cancel() }
         tasks = [:]
-        island.stop()
+        fingers.isDown = false
+        isPressed = false
+        isKeyDown = false
+    }
+
+    /// The fingers alone, while the island waits for the real ones.
+    func hint(_ direction: SwipeDirection) { run { try await $0.drag(direction, isFelt: false) } }
+
+    /// The fingers of the person on the drawn trackpad.
+    func show(_ fingers: Fingers) {
+        if fingers.isDown == self.fingers.isDown { self.fingers = fingers } else { withAnimation(.easeOut(duration: 0.15)) { self.fingers = fingers } }
     }
 
     private func run(_ work: @escaping @MainActor (StagePlayer) async throws -> Void) {
@@ -85,7 +105,7 @@ final class StagePlayer {
         }
     }
 
-    private func begin(_ action: DemoAction) {
+    func begin(_ action: DemoAction) {
         island.prepare(action)
         for cue in action.cues {
             guard cue.delay > 0 else {
@@ -122,7 +142,7 @@ final class StagePlayer {
         withAnimation(.easeOut(duration: 0.16)) { isPressed = false }
     }
 
-    private func drag(_ direction: SwipeDirection) async throws {
+    private func drag(_ direction: SwipeDirection, isFelt: Bool = true) async throws {
         let isNatural = script.toggle != .naturalSwipes || isSwitchOn
         fingers = Fingers(direction: isNatural ? direction : direction.opposite)
         withAnimation(.easeOut(duration: DemoAction.touch.landing)) { fingers.isDown = true }
@@ -131,10 +151,10 @@ final class StagePlayer {
         // The shape is pulled until the swipe counts, the way it is under real fingers
         let frames = 9
         for frame in 1...frames {
-            island.pull(direction, by: 40 * Double(frame) / Double(frames))
+            if isFelt { island.pull(direction, by: 40 * Double(frame) / Double(frames)) }
             try await IslandClock.shared.wait(DemoAction.touch.travel * 0.7 / Double(frames))
         }
-        island.release()
+        if isFelt { island.release() }
         try await IslandClock.shared.wait(DemoAction.touch.travel * 0.5)
         withAnimation(.easeOut(duration: 0.22)) { fingers.isDown = false }
     }

@@ -20,6 +20,7 @@ final class StageIsland {
     private let reduceMotion: Bool
     private var presentation: IslandPresentation
     private var driver: FrameDriver?
+    private var swipes = SwipeRecognizer()
     private var song = 0
 
     private static let notched = ScreenMetrics(
@@ -39,9 +40,11 @@ final class StageIsland {
         presentation = IslandPresentation(layout: IslandLayout(state: IslandState(), geometry: Self.geometry(settings, hasNotch: hasNotch)))
         view = IslandView(content: content, music: music, agents: agents, calendar: calendar, notices: notices, localizer: settings.localizer)
         agents.characters = characters
+        music.canChooseOutput = false
         model.rules = rules
         model.stateChanged = { [weak self] old, new in self?.follow(old, new) }
         model.perform = { [weak self] effect in self?.perform(effect) }
+        view.clicked = { [weak self] in self?.send(.clicked) }
         content.clicked = { [weak self] in self?.send(.clicked) }
         content.turn = { [weak self] page in self?.send(.pagePicked(page)) }
         content.close = { [weak self] in self?.send(.clickedOutside) }
@@ -106,6 +109,35 @@ final class StageIsland {
     }
 
     func send(_ event: IslandEvent) { model.send(event) }
+
+    func reset() { model.reset() }
+
+    /// The pointer of the person, counted from the middle of the top edge.
+    func follow(pointer: CGPoint) {
+        let region = PointerRegion(drawn: presentation.frame.contour, layout: presentation.layout)
+        let wasInside = model.state.isPointerInside
+        let isInside = region.contains(pointer, wasInside: wasInside)
+        if isInside != wasInside { model.send(isInside ? .pointerEntered : .pointerExited) }
+    }
+
+    /// The fingers of the person, the way the real island reads them.
+    /// - Returns: the swipe once it counts.
+    func follow(_ sample: SwipeRecognizer.Sample) -> SwipeDirection? {
+        let state = model.state
+        let rules = model.rules
+        var done: SwipeDirection?
+        switch swipes.handle(sample, accepts: { state.responds(to: $0, rules: rules) }) {
+        case .ignored: return nil
+        case .dragging(let direction, let distance): presentation.pull(direction, by: distance)
+        case .released: presentation.release()
+        case .swiped(let direction):
+            model.send(.swiped(direction))
+            presentation.release()
+            done = direction
+        }
+        driver?.start()
+        return done
+    }
 
     /// The shape follows the fingers before the swipe counts.
     func pull(_ direction: SwipeDirection, by distance: Double) {

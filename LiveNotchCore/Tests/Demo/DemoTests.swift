@@ -2,7 +2,7 @@ import Testing
 @testable import LiveNotchCore
 
 /// Goes through a script the way the stage does, only without waiting for anything.
-private struct Performance {
+struct Performance {
     private struct Entry {
         var time: Double
         var order: Int

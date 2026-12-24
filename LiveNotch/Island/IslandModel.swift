@@ -34,6 +34,14 @@ final class IslandModel {
         timers = [:]
     }
 
+    /// Back to an empty island, whatever it was busy with.
+    func reset() {
+        stop()
+        let old = state
+        state = IslandState()
+        if old != state { stateChanged?(old, state) }
+    }
+
     private func start(_ timer: IslandTimer, seconds: Double) {
         timers[timer]?.cancel()
         timers[timer] = Task { [weak self] in

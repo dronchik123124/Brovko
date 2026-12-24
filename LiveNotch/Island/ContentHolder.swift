@@ -16,6 +16,8 @@ final class ContentHolder: NSView {
         wantsLayer = true
         layerUsesCoreImageFilters = true
         let host = FirstMouseHost(rootView: content)
+        // The island of the introduction hangs from the top of a window, and the title bar there must not push the content down
+        host.safeAreaRegions = []
         host.sizingOptions = []
         host.autoresizingMask = [.width, .height]
         addSubview(host)

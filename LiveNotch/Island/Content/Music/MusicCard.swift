@@ -146,6 +146,7 @@ private struct OutputButton: View {
             SmallIcon(symbol: music.outputs.current?.symbol ?? "speaker.wave.2.fill", color: .white.opacity(0.5))
         }
         .buttonStyle(.pressable)
+        .disabled(!music.canChooseOutput)
         .background(MenuAnchor(place: place))
         .accessibilityLabel(localized: "Sound output")
         .accessibilityValue(Text(verbatim: music.outputs.current?.name ?? ""))
