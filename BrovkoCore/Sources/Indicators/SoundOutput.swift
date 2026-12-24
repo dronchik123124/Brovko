@@ -47,21 +47,28 @@ public enum SoundOutput: String, CaseIterable, Sendable {
     }
 }
 
+extension SoundOutput {
+    public var symbol: String {
+        switch self {
+        case .speaker: "speaker.wave.2.fill"
+        case .headphones: "headphones"
+        case .airPods: "airpods"
+        case .airPodsPro: "airpodspro"
+        case .airPodsMax: "airpodsmax"
+        }
+    }
+}
+
 extension HUD {
     /// The name of an SF Symbol that exists on every supported macOS.
     public var symbol: String {
         switch kind {
-        case .brightness: level < 0.5 ? "sun.min.fill" : "sun.max.fill"
-        case .keyboardLight: level == 0 ? "light.min" : "light.max"
-        case .volume where isMuted || level == 0: "speaker.slash.fill"
+        case .brightness: return level < 0.5 ? "sun.min.fill" : "sun.max.fill"
+        case .keyboardLight: return level == 0 ? "light.min" : "light.max"
+        case .volume where isMuted || level == 0: return "speaker.slash.fill"
         case .volume:
-            switch output {
-            case .speaker: level < 0.34 ? "speaker.wave.1.fill" : level < 0.67 ? "speaker.wave.2.fill" : "speaker.wave.3.fill"
-            case .headphones: "headphones"
-            case .airPods: "airpods"
-            case .airPodsPro: "airpodspro"
-            case .airPodsMax: "airpodsmax"
-            }
+            guard output == .speaker else { return output.symbol }
+            return level < 0.34 ? "speaker.wave.1.fill" : level < 0.67 ? "speaker.wave.2.fill" : "speaker.wave.3.fill"
         }
     }
 
